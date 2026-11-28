@@ -1,18 +1,33 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue'
-import { arrowCell, lineCells, SIZE } from '../../study/quiz/games/game-wordsearch.js'
+import { arrowCell, lineCells } from '../../study/quiz/games/game-wordsearch.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
 
+const gridEl = ref(null)
 const dragStart = ref(null)
 const dragCells = ref([])
+const foundCells = ref([])
 const cursor = ref(0)
 
 function tap(index) {
-  store.send('quiz.tap', { index })
+  const prevStart = state.value.selStart
+  const prevFound = state.value.found.length
+  const res = store.send('quiz.tap', { index })
+  if (state.value.found.length > prevFound && prevStart != null) {
+    const cells = lineCells(prevStart, index) ?? []
+    foundCells.value = [...new Set([...foundCells.value, ...cells])]
+    const buttons = gridEl.value?.querySelectorAll('.wordsearch-cell')
+    if (buttons && cells.length) {
+      const mid = buttons[cells[Math.floor(cells.length / 2)]]
+      fx.react(mid, res)
+    }
+  }
 }
 
 function indexFromPoint(clientX, clientY) {
@@ -86,7 +101,7 @@ onBeforeUnmount(() => {
         {{ word.zh }}
       </span>
     </div>
-    <div class="wordsearch-grid">
+    <div ref="gridEl" class="wordsearch-grid">
       <button
         v-for="(ch, at) in state.layout.grid"
         :key="at"
@@ -94,6 +109,7 @@ onBeforeUnmount(() => {
         :class="{
           'wordsearch-cell--start': state.selStart === at,
           'wordsearch-cell--preview': isPreview(at),
+          'wordsearch-cell--found': foundCells.includes(at),
           'wordsearch-cell--hint': effect?.kind === 'cells' && effect.cells.includes(at),
         }"
         type="button"

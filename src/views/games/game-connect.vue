@@ -3,8 +3,10 @@ import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { faceOf } from '../../study/quiz/faces.js'
 import { cellFontClass } from '../../study/quiz/cell-font.js'
 import { connectPathPoints } from '../../study/quiz/connect-path.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
@@ -48,12 +50,21 @@ watch(
   { immediate: true },
 )
 
+// The winning path: sparks at both ends, and the line fades before the pair clears.
 watch(
   () => [state.value?.locked, state.value?.path],
   () => {
     pathFading.value = false
     const current = state.value
     if (!current || !current.locked || !current.path) return
+    const cells = boardEl.value?.querySelectorAll('.connect-cell')
+    if (cells) {
+      const first = cells[current.path[0]]
+      const last = cells[current.path[current.path.length - 1]]
+      fx.arcEls(first, last, { tone: 'accent' })
+      fx.burstEl(first, { count: 10, spread: 80 })
+      fx.burstEl(last, { count: 10, spread: 80 })
+    }
     setTimeout(() => {
       pathFading.value = true
     }, 420)
@@ -67,7 +78,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="board">
+  <div class="board board--connect">
     <div ref="boardEl" class="connect-board">
       <div class="connect-grid">
         <button

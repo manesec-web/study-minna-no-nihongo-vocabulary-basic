@@ -1,20 +1,24 @@
 <script setup>
 import { computed, inject } from 'vue'
 import { faceLabel } from '../../study/quiz/faces.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
 
-function choose(index) {
-  store.send('quiz.choose', { index })
+function choose(index, event) {
+  const el = event?.currentTarget
+  const res = store.send('quiz.choose', { index })
+  fx.react(el, res)
 }
 </script>
 
 <template>
   <div class="board">
-    <p class="prompt">
+    <p class="prompt prompt--card">
       <span class="prompt-face">{{ faceLabel(state.question.promptFace) }}</span>
       <span class="prompt-text">{{ state.question.prompt }}</span>
     </p>
@@ -22,12 +26,13 @@ function choose(index) {
       <button
         v-for="(choice, at) in state.question.choices"
         :key="at"
-        class="choice"
+        class="choice choice--with-mark"
         :class="{ 'choice--hint': effect?.kind === 'choice' && effect.index === at }"
         type="button"
-        @click="choose(at)"
+        @click="choose(at, $event)"
       >
-        {{ choice.text }}
+        <span class="choice-badge" aria-hidden="true">{{ String.fromCharCode(65 + at) }}</span>
+        <span class="choice-text">{{ choice.text }}</span>
       </button>
     </div>
   </div>

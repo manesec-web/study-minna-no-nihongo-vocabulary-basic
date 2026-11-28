@@ -84,6 +84,17 @@ export default defineConfig({
   build: {
     outDir: 'output',
     emptyOutDir: true,
+    // Phaser is large and only the quiz play screen needs it: it is imported
+    // dynamically and split into its own chunk so boot never downloads it.
+    chunkSizeWarningLimit: 1600,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/phaser')) return 'phaser'
+          return undefined
+        },
+      },
+    },
   },
   test: {
     environment: 'node',

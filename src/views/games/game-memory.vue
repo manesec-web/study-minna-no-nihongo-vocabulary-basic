@@ -1,12 +1,16 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
 import { faceOf } from '../../study/quiz/faces.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const phase = computed(() => state.value?.phase)
 const effect = computed(() => props.round.hintEffect)
+
+const slotsEl = ref(null)
 
 // How many of the three slots have been dealt during the `reveal` phase. The
 // pile tap is the one user gesture; everything after it is timed in the view
@@ -72,6 +76,12 @@ watch(
     } else if (p === 'check') {
       // Hold the flip long enough to read, then advance or retry the group.
       const allCorrect = state.value?.slots?.every((slot) => slot.correct)
+      const els = slotsEl.value?.querySelectorAll('.memory-slot') ?? []
+      els.forEach((el, at) => {
+        if (state.value?.slots?.[at]?.correct) fx.burstEl(el, { count: 10, spread: 90, tone: 'success' })
+        else fx.missEl(el)
+      })
+      if (allCorrect) fx.floatEl(slotsEl.value, '3 / 3 !', { tone: 'gold', scale: 1.3 })
       timers.push(setTimeout(() => store.send('quiz.confirm'), allCorrect ? 1300 : 2000))
     }
   },
@@ -82,7 +92,7 @@ onBeforeUnmount(() => clearTimers())
 </script>
 
 <template>
-  <div class="board">
+  <div class="board board--memory">
     <p class="memory-status">
       <template v-if="phase === 'stack'">點一下牌堆，翻開三張單詞</template>
       <template v-else-if="phase === 'deal'">記住翻開的單詞</template>
@@ -91,7 +101,7 @@ onBeforeUnmount(() => clearTimers())
       <template v-else-if="phase === 'check'">檢查答案</template>
     </p>
 
-    <div class="memory-slots">
+    <div ref="slotsEl" class="memory-slots">
       <div
         v-for="(slot, at) in state.slots"
         :key="at"
@@ -105,6 +115,7 @@ onBeforeUnmount(() => clearTimers())
           'memory-slot--wrong': phase === 'check' && !slot.correct,
         }"
       >
+        <span class="memory-slot-number" aria-hidden="true">{{ at + 1 }}</span>
         <span class="memory-slot-inner">
           <span class="memory-slot-face memory-slot-front">
             <template v-if="wordVisible(at)">{{ faceText(slot) }}</template>

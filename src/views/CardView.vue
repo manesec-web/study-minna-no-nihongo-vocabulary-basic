@@ -387,6 +387,7 @@ function openSettings() {
 
 .card-back {
   transform: rotateY(180deg);
+  color: var(--ink);
 }
 
 .card-face,
@@ -416,7 +417,7 @@ function openSettings() {
 .gloss {
   margin: 0;
   font-size: 1.05rem;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .pills {

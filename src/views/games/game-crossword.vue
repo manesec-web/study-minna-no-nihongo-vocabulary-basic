@@ -1,8 +1,10 @@
 <script setup>
 import { computed, inject } from 'vue'
 import { CROSSWORD_KANA } from '../../study/quiz/games/game-crossword.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
@@ -27,8 +29,10 @@ function backspace() {
   store.send('quiz.act', { type: 'backspace' })
 }
 
-function check() {
-  store.send('quiz.act', { type: 'check' })
+function check(event) {
+  const el = event?.currentTarget
+  const res = store.send('quiz.act', { type: 'check' })
+  fx.react(el, res)
 }
 
 function hintText() {
@@ -42,7 +46,7 @@ function hintText() {
 
 <template>
   <div class="board" v-if="state.layout">
-    <p class="crossword-hint">{{ hintText() }}</p>
+    <p class="crossword-hint crossword-hint--card">{{ hintText() }}</p>
     <div
       class="crossword-grid"
       :style="{ gridTemplateColumns: `repeat(${state.layout.cells[0].length}, 1fr)` }"
@@ -68,7 +72,7 @@ function hintText() {
     </div>
     <div class="wordle-toolbar">
       <button class="button ghost" type="button" @click="backspace">退格</button>
-      <button class="button primary" type="button" @click="check">檢查完成</button>
+      <button class="button primary" type="button" @click="check($event)">檢查完成</button>
     </div>
     <div class="wordle-pad">
       <button

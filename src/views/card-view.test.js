@@ -12,4 +12,13 @@ describe('practice flashcard page', () => {
     expect(css).toMatch(/\.word\s*\{[^}]*text-align:\s*center/)
     expect(css).toMatch(/\.word\s+:deep\(\.ruby-word\)\s*\{[^}]*justify-content:\s*center/)
   })
+
+  it('keeps the flipped card text in primary ink rather than muted grey', () => {
+    const source = readView('./CardView.vue')
+    const css = source.split(/<style[^>]*>/)[1] ?? ''
+    const quizCss = readView('../styles/quiz-games.css')
+    expect(quizCss).not.toMatch(/\.card-back\s*\{/)
+    expect(css).toMatch(/\.card-back\s*\{[^}]*color:\s*var\(--ink\)/)
+    expect(css).toMatch(/\.gloss\s*\{[^}]*color:\s*var\(--ink\)/)
+  })
 })

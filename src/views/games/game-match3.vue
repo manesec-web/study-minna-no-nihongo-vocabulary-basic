@@ -1,12 +1,16 @@
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { faceOf } from '../../study/quiz/faces.js'
 import { cellFontClass } from '../../study/quiz/cell-font.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
+
+const gridEl = ref(null)
 
 function faceText(cell) {
   const word = props.round.faces?.[cell?.word]
@@ -17,14 +21,31 @@ function tap(index) {
   if (state.value?.locked) return
   store.send('quiz.tap', { index })
 }
+
+// A cleared group shatters: a burst on every tile in it, and a combo callout.
+watch(
+  () => state.value?.phase,
+  (phase) => {
+    if (phase !== 'clear' || !gridEl.value) return
+    const els = gridEl.value.querySelectorAll('.match3-cell')
+    const pending = state.value.pending ?? []
+    for (const at of pending) fx.burstEl(els[at], { count: 8, spread: 90, tone: pending.length >= 4 ? 'gold' : 'accent' })
+    const last = els[pending[pending.length - 1]]
+    fx.floatEl(last, state.value.combo > 1 ? `COMBO ×${state.value.combo}` : `+${pending.length}`, { tone: state.value.combo > 1 ? 'fire' : 'gold' })
+  },
+)
 </script>
 
 <template>
-  <div class="board">
+  <div class="board board--match3">
+    <div class="game-meter">
+      <span>已消除 {{ state.clearCount }} / 10 組</span>
+      <span v-if="state.combo > 1" class="combo-chip">COMBO ×{{ state.combo }}</span>
+    </div>
     <p class="quiz-mode-hint">
       點相鄰的 3 張或以上同一單詞即可消除（日文、中文、假名都算同一詞）；消除 10 組完成本回合
     </p>
-    <div class="match3-grid">
+    <div ref="gridEl" class="match3-grid">
       <button
         v-for="(cell, at) in state.cells"
         :key="cell.key"

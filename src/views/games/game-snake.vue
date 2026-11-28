@@ -3,6 +3,8 @@ import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue'
 import { attachDirectionInput } from '../../study/quiz/direction-input.js'
 import { COLS, ROWS } from '../../study/quiz/games/game-snake.js'
 import { createRespawnTimers } from '../../study/quiz/respawn-timer.js'
+import PhaserStage from '../../components/PhaserStage.vue'
+import { createSnakeScene } from '../../study/quiz/phaser/scenes/SnakeScene.js'
 
 const store = inject('store')
 const props = defineProps({ round: { type: Object, required: true } })
@@ -24,6 +26,18 @@ const progress = computed(() => {
   const chars = Array.from(currentWord().kana)
   return chars.map((ch, at) => (at < state.value.targetIndex ? ch : '＿')).join('')
 })
+
+// What the stage draws: the serpent, the food beacon, the hint ring, and a
+// compact map of which cells hold a kana (2 = a kana of the current word).
+const snapshot = computed(() => ({
+  snake: [...state.value.snake],
+  dir: state.value.dir,
+  foodAt: state.value.foodAt,
+  hintAt: effect.value?.kind === 'index' ? effect.value.index : null,
+  cells: state.value.grid.map((cell) => (cell ? (cell.target ? 2 : 1) : 0)),
+  position: state.value.position,
+  tickMs: TICK_MS,
+}))
 
 function dir(value) {
   store.send('quiz.act', { type: 'dir', value })
@@ -52,28 +66,31 @@ onBeforeUnmount(() => {
 
 <template>
   <div ref="boardEl" class="board snake-board">
-    <p class="prompt">
+    <p class="prompt prompt--card">
       <span class="prompt-text">{{ currentWord().zh }}</span>
     </p>
-    <p class="quiz-mode-hint">依順序吃出讀音：{{ progress }}</p>
-    <div
-      class="snake-grid"
-      :style="{ '--snake-cols': COLS, '--snake-rows': ROWS }"
-    >
+    <p class="quiz-mode-hint snake-progress">依順序吃出讀音：{{ progress }}</p>
+    <div class="snake-stage">
+      <PhaserStage fill :factory="createSnakeScene" :state="snapshot" />
       <div
-        v-for="(cell, at) in state.grid"
-        :key="at"
-        class="snake-cell"
-        :class="{
-          'snake-cell--empty': !cell,
-          'snake-cell--kana': cell,
-          'snake-cell--head': state.snake[0] === at,
-          'snake-cell--body': state.snake.includes(at) && state.snake[0] !== at,
-          'snake-cell--food': at === state.foodAt,
-          'snake-cell--hint': effect?.kind === 'index' && effect.index === at,
-        }"
+        class="snake-grid"
+        :style="{ '--snake-cols': COLS, '--snake-rows': ROWS }"
       >
-        {{ cell ? cell.char : '' }}
+        <div
+          v-for="(cell, at) in state.grid"
+          :key="at"
+          class="snake-cell"
+          :class="{
+            'snake-cell--empty': !cell,
+            'snake-cell--kana': cell,
+            'snake-cell--head': state.snake[0] === at,
+            'snake-cell--body': state.snake.includes(at) && state.snake[0] !== at,
+            'snake-cell--food': at === state.foodAt,
+            'snake-cell--hint': effect?.kind === 'index' && effect.index === at,
+          }"
+        >
+          {{ cell ? cell.char : '' }}
+        </div>
       </div>
     </div>
     <div class="snake-pad">

@@ -55,6 +55,32 @@
   --ease-slide: cubic-bezier(0.4, 0.3, 0.5, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-turn: cubic-bezier(0.4, 0, 0.2, 1);
+  /* Game stage tokens (docs/theme.md → Game stage). Blue-led, with a gold
+     reward accent and a few scene materials for the Phaser stages. */
+  --game-stage-bg: #ebf3fb;
+  --game-stage-deep: #0e2242;
+  --game-stage-mid: #173a6b;
+  --game-stage-border: rgba(29, 106, 223, 0.22);
+  --game-gold: #d98a18;
+  --game-gold-tint: rgba(217, 138, 24, 0.16);
+  --game-success: #0d9488;
+  --game-success-tint: rgba(13, 148, 136, 0.14);
+  --game-danger-tint: rgba(220, 38, 38, 0.12);
+  --game-fire: #ea580c;
+  --game-meadow: #2f855a;
+  --game-meadow-deep: #226344;
+  --game-burrow: #5c3d28;
+  --game-burrow-rim: #8c5e3c;
+  --game-mole: #9b6b43;
+  --game-mole-belly: #f3dfc1;
+  --game-wood: #b67c46;
+  --game-wood-dark: #845429;
+  --game-belt: #334155;
+  --game-plate-rim: #1d6adf;
+  --game-card-shine: rgba(255, 255, 255, 0.65);
+  --game-tile-bevel: #c5d6ea;
+  --game-shadow-arcade: 0 3px 0 #c5d6ea, 0 8px 16px rgba(16, 40, 80, 0.1);
+  --game-shadow-glow: 0 0 0 3px rgba(29, 106, 223, 0.2), 0 8px 20px rgba(29, 106, 223, 0.22);
   font-family: 'Hiragino Sans', 'Noto Sans TC', 'Noto Sans JP', sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -109,6 +135,30 @@
     --progress-to: #5ec8e6;
     --error-strong: #ff9a9a;
     --link-strong: #9ec5ff;
+    --game-stage-bg: #0f1a2d;
+    --game-stage-deep: #081120;
+    --game-stage-mid: #102442;
+    --game-stage-border: rgba(126, 182, 255, 0.24);
+    --game-gold: #fbbf24;
+    --game-gold-tint: rgba(251, 191, 36, 0.2);
+    --game-success: #2dd4bf;
+    --game-success-tint: rgba(45, 212, 191, 0.18);
+    --game-danger-tint: rgba(255, 112, 112, 0.18);
+    --game-fire: #fb923c;
+    --game-meadow: #1e4d3a;
+    --game-meadow-deep: #153628;
+    --game-burrow: #3a2618;
+    --game-burrow-rim: #64432a;
+    --game-mole: #b68356;
+    --game-mole-belly: #e6cca4;
+    --game-wood: #7c512c;
+    --game-wood-dark: #52341b;
+    --game-belt: #1e293b;
+    --game-plate-rim: #60a5fa;
+    --game-card-shine: rgba(231, 238, 248, 0.12);
+    --game-tile-bevel: #0c1422;
+    --game-shadow-arcade: 0 3px 0 #0a101d, 0 8px 18px rgba(0, 0, 0, 0.42);
+    --game-shadow-glow: 0 0 0 3px rgba(126, 182, 255, 0.24), 0 8px 22px rgba(0, 0, 0, 0.5);
     --grain-opacity: 0.16;
     --page-background:
       radial-gradient(1200px 700px at 15% 10%, #14386e 0%, transparent 60%),
@@ -157,6 +207,30 @@
   --progress-to: #5ec8e6;
   --error-strong: #ff9a9a;
   --link-strong: #9ec5ff;
+  --game-stage-bg: #0f1a2d;
+  --game-stage-deep: #081120;
+  --game-stage-mid: #102442;
+  --game-stage-border: rgba(126, 182, 255, 0.24);
+  --game-gold: #fbbf24;
+  --game-gold-tint: rgba(251, 191, 36, 0.2);
+  --game-success: #2dd4bf;
+  --game-success-tint: rgba(45, 212, 191, 0.18);
+  --game-danger-tint: rgba(255, 112, 112, 0.18);
+  --game-fire: #fb923c;
+  --game-meadow: #1e4d3a;
+  --game-meadow-deep: #153628;
+  --game-burrow: #3a2618;
+  --game-burrow-rim: #64432a;
+  --game-mole: #b68356;
+  --game-mole-belly: #e6cca4;
+  --game-wood: #7c512c;
+  --game-wood-dark: #52341b;
+  --game-belt: #1e293b;
+  --game-plate-rim: #60a5fa;
+  --game-card-shine: rgba(231, 238, 248, 0.12);
+  --game-tile-bevel: #0c1422;
+  --game-shadow-arcade: 0 3px 0 #0a101d, 0 8px 18px rgba(0, 0, 0, 0.42);
+  --game-shadow-glow: 0 0 0 3px rgba(126, 182, 255, 0.24), 0 8px 22px rgba(0, 0, 0, 0.5);
   --grain-opacity: 0.16;
   --page-background:
     radial-gradient(1200px 700px at 15% 10%, #14386e 0%, transparent 60%),

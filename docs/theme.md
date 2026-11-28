@@ -23,6 +23,11 @@ The brand is blue. Light and dark are both blue. The katsuyou palette — indigo
 | `--knob` and the `--shadow-*` tokens | Switch knob and elevation |
 | `--mahjong-veil`, `--mahjong-blocked-ink`, `--mahjong-side` | 單字麻將 covered tiles: the frost veil over a blocked face, the dimmed type on it, and the darker 3D side of a covered tile. They keep covered tiles peekable without see-through text |
 | `--shadow-tile` | The small layer shadow that separates a covered 單字麻將 tile from the tiles stacked on it |
+| `--game-stage-bg`, `--game-stage-deep`, `--game-stage-mid`, `--game-stage-border` | Framed quiz boards and Phaser stage sky/arena/grid backdrops + borders |
+| `--game-gold`, `--game-gold-tint`, `--game-success`, `--game-success-tint`, `--game-danger-tint`, `--game-fire` | Reward/combo/hint gold, match/clear teal, wrong-state wash, and boss/meteor flame accents |
+| `--game-meadow`, `--game-meadow-deep`, `--game-burrow`, `--game-burrow-rim`, `--game-mole`, `--game-mole-belly` | 打地鼠 Phaser meadow stripes, dirt burrows, and mole palette |
+| `--game-wood`, `--game-wood-dark`, `--game-belt`, `--game-plate-rim` | 迴轉壽司 wooden counter, conveyor belt slats, and ceramic plate rim |
+| `--game-card-shine`, `--game-tile-bevel`, `--game-shadow-arcade`, `--game-shadow-glow` | Tactile 3D button bevels, card highlights, and active/hint glow elevation |
 | `--progress-from`, `--progress-to` | Loading bar. Blue to cyan |
 | `--link-strong` | Text links |
 | `--page-background` | The desktop gradient behind the column. Both stops are blue |
@@ -75,6 +80,30 @@ The brand is blue. Light and dark are both blue. The katsuyou palette — indigo
   --progress-to: #3db7e8;
   --error-strong: #8a2f3a;
   --link-strong: #1d4ed8;
+  --game-stage-bg: #ebf3fb;
+  --game-stage-deep: #0e2242;
+  --game-stage-mid: #173a6b;
+  --game-stage-border: rgba(29, 106, 223, 0.22);
+  --game-gold: #d98a18;
+  --game-gold-tint: rgba(217, 138, 24, 0.16);
+  --game-success: #0d9488;
+  --game-success-tint: rgba(13, 148, 136, 0.14);
+  --game-danger-tint: rgba(220, 38, 38, 0.12);
+  --game-fire: #ea580c;
+  --game-meadow: #2f855a;
+  --game-meadow-deep: #226344;
+  --game-burrow: #5c3d28;
+  --game-burrow-rim: #8c5e3c;
+  --game-mole: #9b6b43;
+  --game-mole-belly: #f3dfc1;
+  --game-wood: #b67c46;
+  --game-wood-dark: #845429;
+  --game-belt: #334155;
+  --game-plate-rim: #1d6adf;
+  --game-card-shine: rgba(255, 255, 255, 0.65);
+  --game-tile-bevel: #c5d6ea;
+  --game-shadow-arcade: 0 3px 0 #c5d6ea, 0 8px 16px rgba(16, 40, 80, 0.1);
+  --game-shadow-glow: 0 0 0 3px rgba(29, 106, 223, 0.2), 0 8px 20px rgba(29, 106, 223, 0.22);
   --grain-opacity: 0.18;
   --grain-image:
     repeating-radial-gradient(circle at 18% 27%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px),
@@ -137,6 +166,30 @@ color-scheme: dark;
 --progress-to: #5ec8e6;
 --error-strong: #ff9a9a;
 --link-strong: #9ec5ff;
+--game-stage-bg: #0f1a2d;
+--game-stage-deep: #081120;
+--game-stage-mid: #102442;
+--game-stage-border: rgba(126, 182, 255, 0.24);
+--game-gold: #fbbf24;
+--game-gold-tint: rgba(251, 191, 36, 0.2);
+--game-success: #2dd4bf;
+--game-success-tint: rgba(45, 212, 191, 0.18);
+--game-danger-tint: rgba(255, 112, 112, 0.18);
+--game-fire: #fb923c;
+--game-meadow: #1e4d3a;
+--game-meadow-deep: #153628;
+--game-burrow: #3a2618;
+--game-burrow-rim: #64432a;
+--game-mole: #b68356;
+--game-mole-belly: #e6cca4;
+--game-wood: #7c512c;
+--game-wood-dark: #52341b;
+--game-belt: #1e293b;
+--game-plate-rim: #60a5fa;
+--game-card-shine: rgba(231, 238, 248, 0.12);
+--game-tile-bevel: #0c1422;
+--game-shadow-arcade: 0 3px 0 #0a101d, 0 8px 18px rgba(0, 0, 0, 0.42);
+--game-shadow-glow: 0 0 0 3px rgba(126, 182, 255, 0.24), 0 8px 22px rgba(0, 0, 0, 0.5);
 --grain-opacity: 0.16;
 --page-background:
   radial-gradient(1200px 700px at 15% 10%, #14386e 0%, transparent 60%),

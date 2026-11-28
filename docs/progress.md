@@ -406,6 +406,21 @@ Tag IDs, and the colour tokens are unchanged.
   lessons); `node scripts/browser-check.mjs` — 218 checks pass. Review
   screenshots (390px, light + dark) under `/tmp/quiz-refs/shots/gb-*.png`.
 
+## Follow-up (2026-11-28, Phaser 3 game overhaul across all 24 quiz modes)
+
+- **Phaser 3 presentation layer (`phaser@3.90.0`)**: dynamically imported only on `quiz-play` (`src/study/quiz/phaser/loader.js`) and split into a dedicated `phaser` chunk in `vite.config.js` so initial boot never downloads it. `src/study/quiz/phaser/host.js` mounts `Phaser.CANVAS` with `ResizeObserver` and clean teardown; `src/study/quiz/phaser/palette.js` bridges CSS custom properties in `src/styles/app.css` (new `--game-*` tokens in light and dark blocks) so zero colour literals exist outside `app.css`.
+- **Global FX overlay (`QuizFxOverlay.vue` + `fx-stage.js` + `fx-api.js`)**: viewport-wide particle bursts, floating score/combo popups, lightning arcs between matched cards, miss sparks, pulsing hint beacons, draw-reveal starbursts, and round/victory confetti fireworks wired across all 24 game modes and `QuizPlayView.vue`.
+- **6 dedicated Phaser stages (`PhaserStage.vue` + `src/study/quiz/phaser/scenes/`)**:
+  - `BossScene`: Daruma-oni boss arena, orbiting shield shards, rage aura on `短時`, slash & crit effects, counter-lunge, K.O. explosion.
+  - `FallingScene`: scrolling starfield, city skyline, glowing energy shield, 3 turrets firing lasers, rotating flaming asteroid synced with `.falling-meteor`.
+  - `WhackScene`: striped meadow lawn, 9 sculpted burrows behind `.whack-grid`, popping moles with `Back.easeOut` bounce, toy mallet smash + dizzy stars.
+  - `SnakeScene`: neon arcade grid behind `.snake-grid`, shimmering wrap-around warp edges, smooth interpolated serpent with eyes & flickering tongue, pulsing food beacon & eat bursts.
+  - `SushiScene`: wooden sushi counter, 60fps scrolling conveyor belt, ceramic nigiri plate with steam synced with `.sushi-plate`, chopstick swoop + `おいしい！` burst, eaten-plate stack.
+  - `HangmanScene`: night shrine torii + swaying paper lantern, progressive 6-part samurai, lantern glow on hits, celebration / fall on completion.
+- **Upgraded 24-mode tactile UI (`quiz-games.css` + `game-*.vue` + `QuizPlayView.vue`)**: HUD score/life pills, escalating combo badges, delayed boss HP ghost bar, 3D beveled cards/tiles, Wordle per-key guess status, Wordsearch found-cell highlights, Kanatrap progress pips, and result showcase cards — preserving every rule, test selector, and accessibility check.
+- **Docs**: updated `README.md`, `AGENTS.md`, `docs/spec.md`, `docs/architecture.md`, `docs/theme.md`, `docs/development.md`, `docs/roadmap.md`, `docs/changelog.md`, and this file.
+- **Checks**: `node scripts/write-sha256.mjs --check` (`manifest ok: 50 lessons`, `vol/` unchanged); `npm test` — 44 files, 343 tests passed (including `palette.test.js`, `scenes.test.js`, `color-literal.test.js`, `quiz-view.test.js`); `npm run build` — offline build succeeded (`output/dict/vol.bin` 50 lessons, separate `phaser` chunk); `node scripts/browser-check.mjs` — all checks passed with zero `pageerror`; light/dark 390×844 visual QA screenshots inspected.
+
 ## Checks run (final)
 
 Review A (2026-11-27) completed the previously-noted gaps: wordsearch drag +

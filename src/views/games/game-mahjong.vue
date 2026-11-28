@@ -1,13 +1,17 @@
 <script setup>
-import { computed, inject } from 'vue'
+import { computed, inject, ref, watch } from 'vue'
 import { faceOf } from '../../study/quiz/faces.js'
 import { boardRatio, tileRect } from '../../study/quiz/games/game-mahjong.js'
+import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
+const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const board = computed(() => state.value?.board)
 const effect = computed(() => props.round.hintEffect)
+const trayEl = ref(null)
+
 // The pile box's height as a percentage of its width (padding-top), so the
 // box never depends on aspect-ratio support.
 const ratio = computed(() => (board.value ? boardRatio(state.value) : 100))
@@ -46,6 +50,15 @@ const traySlots = computed(() => {
   })
 })
 
+const clearedCount = computed(() => (state.value?.tiles ?? []).filter((t) => t.cleared).length)
+
+watch(clearedCount, (now, prev) => {
+  if (now > prev && trayEl.value) {
+    fx.burstEl(trayEl.value, { tone: 'gold', count: 22, spread: 140 })
+    fx.floatEl(trayEl.value, '三連消除！', { tone: 'gold' })
+  }
+})
+
 function trayCount() {
   return state.value?.tray.length ?? 0
 }
@@ -54,8 +67,10 @@ function pct(value) {
   return `${value}%`
 }
 
-function tap(index) {
-  store.send('quiz.tap', { index })
+function tap(index, event) {
+  const el = event?.currentTarget
+  const res = store.send('quiz.tap', { index })
+  if (res?.ok) fx.burstEl(el, { count: 6, spread: 60 })
 }
 </script>
 
@@ -84,13 +99,13 @@ function tap(index) {
           }"
           type="button"
           :disabled="!entry.tile.free"
-          @click="tap(entry.index)"
+          @click="tap(entry.index, $event)"
         >
           <span class="mahjong-tile-text">{{ faceText(entry.tile) }}</span>
         </button>
       </div>
       <p class="mahjong-tray-label">托盤 {{ trayCount() }} / {{ TRAY_MAX }}</p>
-      <div class="mahjong-tray" role="group" :aria-label="`托盤 ${trayCount()} / ${TRAY_MAX}`">
+      <div ref="trayEl" class="mahjong-tray" role="group" :aria-label="`托盤 ${trayCount()} / ${TRAY_MAX}`">
         <span
           v-for="(slot, at) in traySlots"
           :key="at"

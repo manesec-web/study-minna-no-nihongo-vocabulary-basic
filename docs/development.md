@@ -12,6 +12,7 @@ Node.js `^20.19.0` or `>=22.12.0` (Vite 7). Stack to install, and nothing else a
 | `lucide-vue-next` | icons named in the spec |
 | `unzipit` | read `dict/vol.bin` |
 | `opencc-js` `^1.4.2` | the 字形對照 details page's `簡` column (Traditional → Simplified) |
+| `phaser` `3.90.0` | quiz game stages (`BossScene`, `FallingScene`, `WhackScene`, `SnakeScene`, `SushiScene`, `HangmanScene`) and global particle/FX overlay (`Phaser.CANVAS`, lazy-loaded into a separate chunk) |
 | `@vitejs/plugin-vue`, `vite` `^7` | build |
 | `vitest` `^3` | unit tests |
 | `fake-indexeddb` | boot tests |

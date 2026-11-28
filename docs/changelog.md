@@ -1,5 +1,47 @@
 # Changelog
 
+## 2026-11-28 — Phaser 3 overhaul for all 24 quiz modes
+
+Upgraded all 24 quiz game modes and the `quiz-play` shell from minimal
+wireframe styling to a polished game experience powered by **Phaser 3**
+(`phaser@3.90.0`), while preserving every pure engine rule, command contract,
+light/dark blue theme harmony, and automated check (`vol/` and analytics IDs
+stay untouched):
+
+- **Lazy Phaser 3 runtime & CSS-token palette bridge.** `phaser@3.90.0` is
+  dynamically loaded only when entering `quiz-play`
+  (`src/study/quiz/phaser/loader.js`) and isolated into its own Vite `phaser`
+  chunk (`vite.config.js`), so initial app boot and Node SSR never load it.
+  `src/study/quiz/phaser/host.js` mounts `Phaser.CANVAS` with `ResizeObserver`
+  and clean teardown; `src/study/quiz/phaser/palette.js` reads computed CSS
+  custom properties (including the new `--game-*` tokens in `src/styles/app.css`
+  and `docs/theme.md`) so zero colour literals live outside `app.css`.
+- **Global Phaser FX overlay (`QuizFxOverlay.vue`, `fx-stage.js`, `fx-api.js`).**
+  A transparent viewport canvas overlays `quiz-play` to fire radial star/orb
+  bursts, floating score & combo popups, lightning arcs between matched cards,
+  crimson miss sparks, golden pulsing hint beacons, a draw-reveal starburst,
+  and round-clear / victory confetti fountains across all 24 modes (respecting
+  `prefers-reduced-motion: reduce`).
+- **Six bespoke Phaser 3 stage scenes (`src/study/quiz/phaser/scenes/`).**
+  `BossScene` (`Boss 戰`), `FallingScene` (`隕石防禦`), `WhackScene` (`打地鼠`),
+  `SnakeScene` (`單字貪食蛇`), `SushiScene` (`迴轉壽司`), and `HangmanScene`
+  (`五十音劊子手`) render animated backgrounds, characters, particles, and
+  animations aligned with crisp DOM CJK typography and tap targets.
+- **Redesigned 24-mode game UI & shell (`QuizPlayView.vue`, `game-*.vue`,
+  `quiz-games.css`).** Added HUD pill counters with score/life feedback,
+  escalating combo badges, delayed boss HP ghost bar, 3D tactile beveled
+  buttons/cards/pads, Wordle per-key status colours, Wordsearch found-cell
+  highlights, Kanatrap progress pips, and celebratory result cards. Verified
+  light/dark 390×844 screenshots and tightened `SushiScene` belt bounds
+  (`16%`–`84%`), `FallingScene` lane bounds, and `BossScene` emblem placement so
+  long words never clip.
+- **Tests & verification.** Added `src/study/quiz/phaser/palette.test.js` (9
+  tests) and `src/study/quiz/phaser/scenes.test.js` (5 tests, including full
+  24-mode SSR rendering). `node scripts/write-sha256.mjs --check` passes;
+  `npm test` — 44 files, 343 tests pass; `npm run build` emits `output/dict/vol.bin`
+  (50 lessons) and the separate `phaser` chunk; `node scripts/browser-check.mjs`
+  passes all checks with zero `pageerror`.
+
 ## 2026-11-27 — Boss 戰 marks, 極速是非 ⭕/❌, 找出內鬼 list, 6×6 kana pads
 
 Four quiz UX changes from the user's list, on the uncommitted tree on top of

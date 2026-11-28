@@ -1,13 +1,20 @@
 <script setup>
-import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, provide, ref, watch } from 'vue'
 import { ArrowLeft } from 'lucide-vue-next'
 import { MODE_LABELS } from '../study/quiz/modes.js'
 import { playDrawCard } from '../study/quiz/draw-animation.js'
 import { GAME_COMPONENTS } from './games/index.js'
 import { HINT_DELAY_MS } from '../study/quiz/hint.js'
+import QuizFxOverlay from '../components/QuizFxOverlay.vue'
+import { createFxApi } from '../study/quiz/phaser/fx-api.js'
+import { QUIZ_FX_KEY } from '../ui/quiz-fx.js'
 
 const store = inject('store')
 const session = store.session
+
+const fxRef = ref(null)
+const fx = createFxApi((method, ...args) => fxRef.value?.send(method, ...args))
+provide(QUIZ_FX_KEY, fx)
 
 const run = computed(() => session.quiz?.run ?? null)
 const round = computed(() => run.value?.round ?? null)
@@ -25,8 +32,42 @@ const lastHistory = computed(() => {
 
 const hint = computed(() => round.value?.hint ?? null)
 
-function doHint() {
+const scoreBump = ref(false)
+const lifeFlash = ref(false)
+let hudTimer = null
+
+watch(score, (now, prev) => {
+  if (now > prev) {
+    scoreBump.value = false
+    nextTick(() => {
+      scoreBump.value = true
+      clearTimeout(hudTimer)
+      hudTimer = setTimeout(() => (scoreBump.value = false), 320)
+    })
+  }
+})
+
+watch(
+  () => run.value?.lives,
+  (now, prev) => {
+    if (typeof now === 'number' && typeof prev === 'number' && now < prev) {
+      lifeFlash.value = true
+      setTimeout(() => (lifeFlash.value = false), 380)
+    }
+  },
+)
+
+watch(phase, (now) => {
+  if ((now === 'done' && lastHistory.value?.cleared) || (now === 'over' && run.value?.reason === 'cleared')) {
+    nextTick(() => fx.celebrate())
+  }
+})
+
+async function doHint() {
   store.send('quiz.hint')
+  await nextTick()
+  const target = document.querySelector('.quiz-round [class*="--hint"]')
+  if (target) fx.hintEl(target)
 }
 
 function back() {
@@ -68,7 +109,12 @@ async function draw(index, event) {
       modeLabel: modeLabelFor(mode),
       reducedMotion: reducedMotion(),
       shouldCancel: () => drawCancelled,
-      onComplete: () => store.send('quiz.tap', { index }),
+      onComplete: () => {
+        if (typeof window !== 'undefined') {
+          fx.burstPoint(window.innerWidth / 2, window.innerHeight / 2, { tone: 'gold', count: 24, spread: 160 })
+        }
+        store.send('quiz.tap', { index })
+      },
     })
   } finally {
     drawBusy.value = false
@@ -212,6 +258,7 @@ watch(
 
 onBeforeUnmount(() => {
   drawCancelled = true
+  clearTimeout(hudTimer)
   clearClockTimer()
   clearAdvanceTimer()
   clearResolveTimer()
@@ -221,6 +268,8 @@ onBeforeUnmount(() => {
 
 <template>
   <section class="quiz-play">
+    <QuizFxOverlay ref="fxRef" />
+
     <header class="bar bar--sticky quiz-hudbar">
       <button class="icon-button" type="button" aria-label="返回" @click="back">
         <ArrowLeft :size="22" aria-hidden="true" />
@@ -235,8 +284,8 @@ onBeforeUnmount(() => {
         >
           提示
         </button>
-        <span class="hud-item">生命 {{ livesText }}</span>
-        <span class="hud-item">{{ score }} 分</span>
+        <span class="hud-item hud-pill" :class="{ 'hud-pill--danger': lifeFlash }">生命 {{ livesText }}</span>
+        <span class="hud-item hud-pill hud-pill--score" :class="{ 'hud-pill--bump': scoreBump }">{{ score }} 分</span>
       </div>
     </header>
 
@@ -275,7 +324,14 @@ onBeforeUnmount(() => {
     <div v-else-if="phase === 'round' && round" class="quiz-round">
       <div class="quiz-round-head">
         <span class="quiz-mode-label">{{ modeLabel }}</span>
-        <span v-if="round.streak > 0" class="quiz-streak">連擊 {{ round.streak }}</span>
+        <span
+          v-if="round.streak > 0"
+          class="quiz-streak"
+          :class="{
+            'quiz-streak--hot': round.streak >= 3 && round.streak < 5,
+            'quiz-streak--fever': round.streak >= 5,
+          }"
+        >連擊 {{ round.streak }}</span>
       </div>
 
       <component :is="gameComponent" v-if="gameComponent" :round="round" />
@@ -287,21 +343,25 @@ onBeforeUnmount(() => {
     </div>
 
     <div v-else-if="phase === 'done' && lastHistory" class="quiz-done">
-      <p class="quiz-done-emoji">{{ lastHistory.cleared ? '🎉' : '😅' }}</p>
-      <p class="quiz-done-title">
-        {{ lastHistory.cleared ? '本回合完成' : '本回合結束' }}
-      </p>
-      <p class="quiz-done-score">本回合得分 {{ lastHistory.score }}</p>
-      <button class="button primary" type="button" @click="nextRound">下一回合</button>
+      <div class="quiz-result-card">
+        <p class="quiz-done-emoji">{{ lastHistory.cleared ? '🎉' : '😅' }}</p>
+        <p class="quiz-done-title">
+          {{ lastHistory.cleared ? '本回合完成' : '本回合結束' }}
+        </p>
+        <p class="quiz-done-score">本回合得分 {{ lastHistory.score }}</p>
+        <button class="button primary" type="button" @click="nextRound">下一回合</button>
+      </div>
     </div>
 
     <div v-else-if="phase === 'over'" class="quiz-over">
-      <p class="quiz-over-emoji">{{ run.reason === 'cleared' ? '🎉' : '💔' }}</p>
-      <h2 class="quiz-over-title">
-        {{ run.reason === 'cleared' ? '恭喜，完成所有回合！' : '測驗結束' }}
-      </h2>
-      <p class="quiz-over-score">最終得分 {{ score }}</p>
-      <button class="button primary" type="button" @click="back">返回主頁</button>
+      <div class="quiz-result-card">
+        <p class="quiz-over-emoji">{{ run.reason === 'cleared' ? '🎉' : '💔' }}</p>
+        <h2 class="quiz-over-title">
+          {{ run.reason === 'cleared' ? '恭喜，完成所有回合！' : '測驗結束' }}
+        </h2>
+        <p class="quiz-over-score">最終得分 {{ score }}</p>
+        <button class="button primary" type="button" @click="back">返回主頁</button>
+      </div>
     </div>
   </section>
 </template>
@@ -319,23 +379,50 @@ onBeforeUnmount(() => {
 
 .quiz-hud {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
 }
 
 .hud-item {
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--ink-soft);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
+.hud-pill {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-weight: 600;
+  transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.hud-pill--score {
+  color: var(--accent);
+  border-color: var(--game-stage-border);
+  background: var(--accent-tint);
+}
+
+.hud-pill--bump {
+  transform: scale(1.12);
+}
+
+.hud-pill--danger {
+  color: var(--error);
+  border-color: var(--error);
+  background: var(--game-danger-tint);
+  transform: scale(1.06);
+}
+
 .quiz-clock {
-  height: 8px;
+  height: 9px;
   margin-top: 8px;
   border-radius: 999px;
   background: var(--track);
   overflow: hidden;
+  box-shadow: inset 0 1px 2px var(--line);
 }
 
 .quiz-clock-fill {
@@ -359,7 +446,7 @@ onBeforeUnmount(() => {
 .quiz-done,
 .quiz-over {
   flex: 1;
-  padding: 20px 0 24px;
+  padding: 16px 0 24px;
 }
 
 .quiz-draw-hint {
@@ -373,23 +460,53 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .quiz-mode-label {
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  border: 1px solid var(--game-stage-border);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--accent);
 }
 
 .quiz-streak {
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.78rem;
+  font-weight: 700;
   color: var(--ink-soft);
+}
+
+.quiz-streak--hot {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  color: var(--game-gold);
+}
+
+.quiz-streak--fever {
+  border-color: var(--game-fire);
+  background: var(--game-gold-tint);
+  color: var(--game-fire);
+  box-shadow: var(--game-shadow-glow);
 }
 
 .quiz-reveal {
   margin-top: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--error);
+  border-radius: 16px;
+  background: var(--game-danger-tint);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -399,6 +516,7 @@ onBeforeUnmount(() => {
 .quiz-reveal-text {
   margin: 0;
   font-size: 1rem;
+  font-weight: 600;
 }
 
 .quiz-done,
@@ -407,6 +525,18 @@ onBeforeUnmount(() => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.quiz-result-card {
+  width: 100%;
+  padding: 28px 20px;
+  border: 1px solid var(--game-stage-border);
+  border-radius: 22px;
+  background: linear-gradient(160deg, var(--surface), var(--game-stage-bg));
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 12px;
   text-align: center;
 }
@@ -414,26 +544,31 @@ onBeforeUnmount(() => {
 .quiz-done-emoji,
 .quiz-over-emoji {
   margin: 0;
-  font-size: 3.4rem;
+  font-size: 3.6rem;
   line-height: 1;
 }
 
 .quiz-done-title,
 .quiz-over-title {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
+  font-size: 1.3rem;
+  font-weight: 700;
 }
 
 .quiz-done-score,
 .quiz-over-score {
-  margin: 0;
-  color: var(--ink-soft);
+  margin: 0 0 4px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--game-gold-tint);
+  color: var(--game-gold);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .quiz-done .button,
 .quiz-over .button {
-  min-width: 180px;
+  min-width: 190px;
   min-height: 50px;
 }
 </style>
