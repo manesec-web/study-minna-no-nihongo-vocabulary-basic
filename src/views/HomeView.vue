@@ -1,5 +1,6 @@
 <script setup>
 import { inject, ref } from 'vue'
+import { HouseHeart } from 'lucide-vue-next'
 import SiteHead from '../components/SiteHead.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import BuildFooter from '../components/BuildFooter.vue'
@@ -19,6 +20,15 @@ function openQuiz() {
 
 <template>
   <section class="home">
+    <a
+      class="icon-button home-portal"
+      href="/"
+      aria-label="返回應用首頁"
+      title="返回應用首頁"
+    >
+      <HouseHeart :size="22" aria-hidden="true" />
+    </a>
+
     <div class="home-head">
       <SiteHead>
         <template #aside>
@@ -42,6 +52,7 @@ function openQuiz() {
 
 <style scoped>
 .home {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -50,8 +61,15 @@ function openQuiz() {
   gap: 32px;
 }
 
+.home-portal {
+  position: absolute;
+  top: 0;
+  right: 0;
+  text-decoration: none;
+}
+
 .home-head {
-  margin-top: 8vh;
+  margin-top: max(48px, 8vh);
 }
 
 .home-actions {

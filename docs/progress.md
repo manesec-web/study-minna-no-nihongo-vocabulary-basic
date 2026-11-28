@@ -435,6 +435,11 @@ Tag IDs, and the colour tokens are unchanged.
 - **Instant-retry multiple-choice (`engine.js`, `games/*.js`, `BossScene.js`, `QuizPlayView.vue`, `game-{choice,boss,nokanji,kanatrap,fillblank,oddone,spottypo}.vue`)**: removed 3s wrong auto-advance / immediate reveal on wrong click; wrong choices mark red `✗`, disable only that button, deduct 1 life, log mistakes, and stay in `phase === 'ask'` for immediate retry (`timeout` still advances).
 - **Checks**: `node scripts/write-sha256.mjs --check` (`manifest ok: 50 lessons`, `vol/` unchanged); `npm test` — 47 test files, 364 tests passed (including `color-literal.test.js`, `kana-pad.test.js`, `progress.test.js`, `quiz-view.test.js`); `npm run build` — succeeded (`output/dict/vol.bin` 50 lessons). `scripts/browser-check.mjs` was updated for the new HUD, 5-col 50-on KanaPad, and Boss wrong-retry assertions (Chromium run pending).
 
+## Follow-up (2026-11-29, home top-right portal link)
+
+- **Home top-right `HouseHeart` portal link (`HomeView.vue`, `home-view.test.js`)**: added a 48×48 `.icon-button.home-portal` `<a href="/">` with Lucide `HouseHeart` (`size="22"`) pinned at the top-right content corner of `.home` (matching the Settings button position in `ReaderView` / `CardView`), absent on `loading`, and verified to preserve literal `href="/"` in the built bundle.
+- **Checks**: `node scripts/write-sha256.mjs --check` (`manifest ok: 50 lessons`, `vol/` unchanged); `npm test` — 48 test files, 371 tests passed (including `src/views/home-view.test.js` and `src/styles/color-literal.test.js`); `npm run build` — succeeded (`output/dict/vol.bin` 50 lessons); targeted Playwright verification against `vite preview` at `390×844` and `1024×800` confirmed `loading` has no `.home-portal`, `.home-portal` is `48×48` matching `ReaderView` Settings coordinates (`20px`/`16px` mobile, `24px`/`24px` desktop) with no title overlap, and clicking triggers navigation to `/`. Full `node scripts/browser-check.mjs` aborted later at pre-existing line 911 (`livesText()` waiting for `.hud-item` after `mahjong` finished `本回合完成`).
+
 ## Checks run (final)
 
 Review A (2026-11-27) completed the previously-noted gaps: wordsearch drag +

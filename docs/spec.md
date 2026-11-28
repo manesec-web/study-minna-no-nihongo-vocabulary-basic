@@ -39,6 +39,8 @@ A failure names the file, for example `載入失敗（lesson_2.json）`, prints 
 
 ### Home
 
+A 48×48 icon-only `HouseHeart` link (`<a href="/">`, `aria-label="返回應用首頁"`) sits at the top-right corner of the home content area, matching the right-most top-bar button slot in the reader and flashcards. Clicking it navigates to `/`. The loading screen does not show this link.
+
 The head is three lines above the entries: the large title `大家の日本語`, the medium subtitle `單詞練習` under it, and the line `涵蓋初級 1 – 50 課的單詞` under that. The theme switch sits on the subtitle line. Three large buttons, stacked, in this order, with these exact labels:
 
 1. `單詞` — `nav.go` to `picker` with mode `words`

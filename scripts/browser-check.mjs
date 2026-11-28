@@ -153,6 +153,7 @@ try {
   )
   check('loading has no bug line', (await page.locator('.loading .footer-feedback').count()) === 0)
   check('loading has no theme switch', (await page.locator('.loading .theme-toggle').count()) === 0)
+  check('loading has no home portal link', (await page.locator('.loading .home-portal').count()) === 0)
 
   await page.waitForSelector('.home-actions', { timeout: 30000 })
   check('reaches home after boot', true)
@@ -183,6 +184,49 @@ try {
   for (const forbidden of ['學習', '翻卡練習', '字典']) {
     check(`the string ${forbidden} is absent`, !bodyText.includes(forbidden), forbidden)
   }
+
+  // Top-right HouseHeart portal link on home: aligned with ReaderView's Settings slot and links to `/`.
+  check('home shows the top-right portal link', (await page.locator('.home .home-portal').count()) === 1)
+  const portalInfo = await page.evaluate(() => {
+    const portal = document.querySelector('.home .home-portal')
+    const column = document.querySelector('.column')
+    const title = document.querySelector('.site-title')
+    if (!portal || !column || !title) return null
+    const style = getComputedStyle(column)
+    const p = portal.getBoundingClientRect()
+    const c = column.getBoundingClientRect()
+    const t = title.getBoundingClientRect()
+    return {
+      tag: portal.tagName,
+      href: portal.getAttribute('href'),
+      ariaLabel: portal.getAttribute('aria-label'),
+      hasSvg: Boolean(portal.querySelector('svg')),
+      width: Math.round(p.width),
+      height: Math.round(p.height),
+      topDelta: Math.round(p.top - c.top - parseFloat(style.paddingTop)),
+      rightDelta: Math.round(c.right - p.right - parseFloat(style.paddingRight)),
+      overlapsTitle: !(p.bottom <= t.top || p.top >= t.bottom || p.right <= t.left || p.left >= t.right),
+    }
+  })
+  check(
+    'the home portal link is an <a> to / with HouseHeart icon and aria-label',
+    Boolean(portalInfo) &&
+      portalInfo.tag === 'A' &&
+      portalInfo.href === '/' &&
+      Boolean(portalInfo.ariaLabel) &&
+      portalInfo.hasSvg,
+    JSON.stringify(portalInfo),
+  )
+  check(
+    'the home portal link is 48x48 at the top-right content corner and clears the title',
+    Boolean(portalInfo) &&
+      portalInfo.width === 48 &&
+      portalInfo.height === 48 &&
+      Math.abs(portalInfo.topDelta) <= 2 &&
+      Math.abs(portalInfo.rightDelta) <= 2 &&
+      !portalInfo.overlapsTitle,
+    JSON.stringify(portalInfo),
+  )
 
   // Theme switch on home: it sits on the 單詞練習 subtitle line, not the title.
   check('home shows the theme switch', (await page.locator('.theme-toggle').count()) === 1)
