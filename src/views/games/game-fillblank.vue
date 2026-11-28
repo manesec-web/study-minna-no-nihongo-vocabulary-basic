@@ -31,11 +31,16 @@ function choose(index, event) {
         v-for="(option, at) in state.options"
         :key="at"
         class="choice"
-        :class="{ 'choice--hint': effect?.kind === 'choice' && effect.index === at }"
+        :class="{
+          'choice--hint': effect?.kind === 'choice' && effect.index === at,
+          'choice--picked-wrong': (state.wrongIndices ?? []).includes(at),
+        }"
         type="button"
+        :disabled="state.phase !== 'ask' || (state.wrongIndices ?? []).includes(at)"
         @click="choose(at, $event)"
       >
-        {{ option }}
+        <span>{{ option }}</span>
+        <span v-if="(state.wrongIndices ?? []).includes(at)" class="choice-mark choice-mark--wrong" aria-hidden="true">✗</span>
       </button>
     </div>
   </div>

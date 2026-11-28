@@ -13,7 +13,7 @@
 //     left, and the same on the other three edges; only the snake's own body
 //     costs a life and resets the snake (the board keeps its progress);
 //   - direction input is queued so a fast reversal cannot self-collide.
-import { rng01, shuffled } from './shared.js'
+import { fillQueue, rng01 } from './shared.js'
 
 export const usesPool = false
 export const usesRng = true
@@ -21,9 +21,13 @@ export const usesRng = true
 export const COLS = 13
 export const ROWS = 17
 export const START_LENGTH = 3
-// How many wrong kana are scattered per level (the walk itself stays empty).
-const DISTRACTOR_MIN = 22
-const DISTRACTOR_MAX = 28
+// How many wrong kana are scattered initially (half the old default) and
+// added incrementally on each completed word.
+export const DISTRACTOR_MIN = 11
+export const DISTRACTOR_MAX = 14
+const STEP_DISTRACTOR_MIN = 3
+const STEP_DISTRACTOR_MAX = 5
+const MIN_OPEN_CELLS = 16
 
 const KANA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん'
 
@@ -53,10 +57,89 @@ function startCells() {
   return Array.from({ length: START_LENGTH }, (_v, i) => head - i)
 }
 
-function resetSnake(state) {
+function aheadCells(state, steps = 2) {
+  const avoid = new Set()
+  if (!state.snake.length) return avoid
+  const vec = DIRVEC[state.pendingDir ?? state.dir]
+  let r = Math.floor(state.snake[0] / COLS)
+  let c = state.snake[0] % COLS
+  for (let i = 0; i < steps; i += 1) {
+    r = (r + vec.dr + ROWS) % ROWS
+    c = (c + vec.dc + COLS) % COLS
+    avoid.add(cellIndex(r, c))
+  }
+  return avoid
+}
+
+function countEmptyCells(state) {
+  const snakeSet = new Set(state.snake)
+  let count = 0
+  for (let i = 0; i < state.grid.length; i += 1) {
+    if (state.grid[i] == null && !snakeSet.has(i)) count += 1
+  }
+  return count
+}
+
+function pickCellForPlacement(
+  state,
+  rng,
+  { preferAvoid = new Set(), allowReplaceDistractor = false, forceReplaceDistractor = false, exclude = new Set() } = {},
+) {
+  const snakeSet = new Set(state.snake)
+  if (!forceReplaceDistractor) {
+    const emptyPreferred = []
+    const emptyAny = []
+    for (let i = 0; i < state.grid.length; i += 1) {
+      if (state.grid[i] != null || snakeSet.has(i) || exclude.has(i)) continue
+      emptyAny.push(i)
+      if (!preferAvoid.has(i)) emptyPreferred.push(i)
+    }
+    const emptyPool = emptyPreferred.length > 0 ? emptyPreferred : emptyAny
+    if (emptyPool.length > 0) {
+      return emptyPool[Math.floor(rng01(rng) * emptyPool.length)]
+    }
+  }
+
+  if (allowReplaceDistractor || forceReplaceDistractor) {
+    const distPreferred = []
+    const distAny = []
+    for (let i = 0; i < state.grid.length; i += 1) {
+      const cell = state.grid[i]
+      if (!cell || cell.target || snakeSet.has(i) || exclude.has(i)) continue
+      distAny.push(i)
+      if (!preferAvoid.has(i)) distPreferred.push(i)
+    }
+    const distPool = distPreferred.length > 0 ? distPreferred : distAny
+    if (distPool.length > 0) {
+      return distPool[Math.floor(rng01(rng) * distPool.length)]
+    }
+  }
+
+  return null
+}
+
+function resetSnake(state, rng) {
   state.snake = startCells()
   state.dir = 'right'
   state.pendingDir = null
+  for (const at of state.snake) {
+    const displaced = state.grid[at]
+    if (!displaced) continue
+    state.grid[at] = null
+    if (displaced.target && rng) {
+      const dest = pickCellForPlacement(state, rng, { allowReplaceDistractor: true })
+      if (dest != null) {
+        state.grid[dest] = displaced
+        state.targets = state.targets.map((idx) => (idx === at ? dest : idx))
+      } else {
+        state.targets = state.targets.filter((idx) => idx !== at)
+      }
+      markFood(state)
+    } else if (!displaced.target && rng && countEmptyCells(state) > 0) {
+      const dest = pickCellForPlacement(state, rng, { allowReplaceDistractor: false })
+      if (dest != null) state.grid[dest] = displaced
+    }
+  }
 }
 
 // A kana of the current word. `target` tells the rule from the distractors;
@@ -88,13 +171,13 @@ function pruneTargets(state) {
   state.targets = kept
 }
 
-function buildLevel(state, rng) {
+function buildInitialLevel(state, rng) {
   const chars = currentChars(state)
   state.grid = new Array(COLS * ROWS).fill(null)
   state.targets = []
   state.targetIndex = 0
   state.respawn = []
-  resetSnake(state)
+  resetSnake(state, rng)
 
   // The reserved walk: head → each kana in turn, two or three cells apart,
   // turning down one row at a wall and drifting down a row now and then. It
@@ -143,9 +226,88 @@ function buildLevel(state, rng) {
   markFood(state)
 }
 
+function appendNextWord(state, rng) {
+  state.targets = []
+  state.targetIndex = 0
+  state.route = []
+
+  const chars = currentChars(state)
+  const wordChars = new Set(chars)
+  const pool = Array.from(KANA).filter((ch) => !wordChars.has(ch))
+  const avoid = aheadCells(state, 2)
+  const snakeSet = new Set(state.snake)
+
+  // Promote existing distractors matching the new word's kana where possible,
+  // and swap any remaining matching distractors so wrong kana stay wrong.
+  const targets = new Array(chars.length).fill(null)
+  const claimed = new Set()
+  for (let k = 0; k < chars.length; k += 1) {
+    let fallbackIdx = null
+    let preferredIdx = null
+    for (let i = 0; i < state.grid.length; i += 1) {
+      const cell = state.grid[i]
+      if (!cell || cell.target || cell.char !== chars[k] || claimed.has(i) || snakeSet.has(i)) continue
+      if (fallbackIdx == null) fallbackIdx = i
+      if (!avoid.has(i)) {
+        preferredIdx = i
+        break
+      }
+    }
+    const chosen = preferredIdx ?? fallbackIdx
+    if (chosen != null) {
+      state.grid[chosen] = { char: chars[k], target: true }
+      targets[k] = chosen
+      claimed.add(chosen)
+    }
+  }
+
+  for (let i = 0; i < state.grid.length; i += 1) {
+    const cell = state.grid[i]
+    if (cell && !cell.target && wordChars.has(cell.char)) {
+      state.grid[i] = { char: pool[Math.floor(rng01(rng) * pool.length)], target: false }
+    }
+  }
+
+  state.respawn = state.respawn.map((ch) =>
+    wordChars.has(ch) ? pool[Math.floor(rng01(rng) * pool.length)] : ch,
+  )
+
+  for (let k = 0; k < chars.length; k += 1) {
+    if (targets[k] != null) continue
+    const at = pickCellForPlacement(state, rng, {
+      preferAvoid: avoid,
+      allowReplaceDistractor: true,
+      forceReplaceDistractor: false,
+    })
+    if (at != null) {
+      state.grid[at] = { char: chars[k], target: true }
+      targets[k] = at
+    }
+  }
+  state.targets = targets.filter((at) => at != null)
+
+  // Incrementally add a few distractors; replace existing distractors when crowded/full.
+  const stepCount = STEP_DISTRACTOR_MIN + Math.floor(rng01(rng) * (STEP_DISTRACTOR_MAX - STEP_DISTRACTOR_MIN + 1))
+  const added = new Set()
+  for (let i = 0; i < stepCount; i += 1) {
+    const crowded = countEmptyCells(state) <= MIN_OPEN_CELLS
+    const at = pickCellForPlacement(state, rng, {
+      preferAvoid: avoid,
+      allowReplaceDistractor: true,
+      forceReplaceDistractor: crowded,
+      exclude: added,
+    })
+    if (at == null) break
+    state.grid[at] = { char: pool[Math.floor(rng01(rng) * pool.length)], target: false }
+    added.add(at)
+  }
+
+  markFood(state)
+}
+
 export function create(round, faces, _poolFaces, rng) {
   round.state = {
-    queue: shuffled(eligibleWords(faces), rng),
+    queue: fillQueue(eligibleWords(faces), faces.length, rng),
     position: 0,
     grid: [],
     targets: [],
@@ -158,7 +320,7 @@ export function create(round, faces, _poolFaces, rng) {
     respawn: [],
     phase: 'play',
   }
-  buildLevel(round.state, rng)
+  buildInitialLevel(round.state, rng)
 }
 
 function noop() {
@@ -176,19 +338,23 @@ export function act(round, action) {
   }
 
   if (action.type === 'respawn') {
-    // One queued wrong kana returns in a random empty cell (never under the
-    // snake, never on a cell that already holds a kana).
-    const ch = state.respawn.shift()
+    // One queued wrong kana returns in an empty cell (never under the snake),
+    // replacing an existing distractor if the board has no empty cell left.
+    let ch = state.respawn.shift()
     if (ch == null) return noop()
-    const empty = []
-    for (let at = 0; at < state.grid.length; at += 1) {
-      if (state.grid[at] == null && !state.snake.includes(at)) empty.push(at)
+    const wordChars = new Set(currentChars(state))
+    if (wordChars.has(ch)) {
+      const pool = Array.from(KANA).filter((k) => !wordChars.has(k))
+      ch = pool[Math.floor(rng01(round.rng) * pool.length)]
     }
-    if (empty.length === 0) {
+    const at = pickCellForPlacement(state, round.rng, {
+      allowReplaceDistractor: true,
+      forceReplaceDistractor: false,
+    })
+    if (at == null) {
       state.respawn.unshift(ch)
       return noop()
     }
-    const at = empty[Math.floor(rng01(round.rng) * empty.length)]
     state.grid[at] = { char: ch, target: false }
     return noop()
   }
@@ -209,8 +375,9 @@ export function act(round, action) {
     const next = cellIndex(nr, nc)
     if (state.snake.includes(next)) {
       round.streak = 0
-      resetSnake(state)
-      return { life: -1, score: 0, clock: null, message: '撞到自己' }
+      resetSnake(state, round.rng)
+      const current = state.queue[state.position]
+      return { life: -1, score: 0, clock: null, message: '撞到自己', mistakes: current ? [current] : [] }
     }
 
     const cell = state.grid[next]
@@ -232,7 +399,7 @@ export function act(round, action) {
           return { life: 0, score: 25 + round.streak * 5, clock: 'stop', message: '吃完' }
         }
         round.streak += 1
-        buildLevel(state, round.rng)
+        appendNextWord(state, round.rng)
         return { life: 0, score: 10 + round.streak * 5, clock: 'reset', message: '吃完整詞' }
       }
       pruneTargets(state)
@@ -249,7 +416,8 @@ export function act(round, action) {
       if (state.snake.length > 1) state.snake.pop()
       state.respawn.push(cell.char)
       round.streak = 0
-      return { life: 0, score: 0, clock: null, message: '吃到干擾字', respawn: true }
+      const current = state.queue[state.position]
+      return { life: 0, score: 0, clock: null, message: '吃到干擾字', respawn: true, mistakes: current ? [current] : [] }
     }
 
     // Empty cell: plain move.
@@ -262,7 +430,8 @@ export function act(round, action) {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    const current = state.queue[state.position]
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: current ? [current] : [] }
   }
   return noop()
 }

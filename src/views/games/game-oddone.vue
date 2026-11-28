@@ -23,13 +23,18 @@ function tap(index, event) {
         v-for="(group, at) in state.groups"
         :key="at"
         class="oddone-group"
-        :class="{ 'oddone-group--hint': effect?.kind === 'index' && effect.index === at }"
+        :class="{
+          'oddone-group--hint': effect?.kind === 'index' && effect.index === at,
+          'oddone-group--picked-wrong': (state.wrongIndices ?? []).includes(at),
+        }"
         type="button"
+        :disabled="state.phase !== 'ask' || (state.wrongIndices ?? []).includes(at)"
         @click="tap(at, $event)"
       >
         <em class="oddone-num" aria-hidden="true">{{ String(at + 1).padStart(2, '0') }}</em>
         <strong>{{ group.japanese }}</strong>
         <span>{{ group.chinese }}</span>
+        <span v-if="(state.wrongIndices ?? []).includes(at)" class="choice-mark choice-mark--wrong" aria-hidden="true">✗</span>
       </button>
     </div>
   </div>

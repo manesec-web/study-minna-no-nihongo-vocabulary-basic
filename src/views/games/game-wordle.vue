@@ -1,6 +1,9 @@
 <script setup>
 import { computed, inject, onBeforeUnmount, onMounted } from 'vue'
+import KanaPad from '../../components/KanaPad.vue'
+import { toHiragana } from '../../dict/ruby.js'
 import { attachKeyboard } from '../../study/quiz/keyboard.js'
+import { isPadChar } from '../../study/quiz/kana-pad.js'
 import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
@@ -9,7 +12,7 @@ const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
 
-const keys = computed(() => state.value.pad ?? [])
+const extraChars = computed(() => Array.from(state.value.target ?? ''))
 
 const keyStates = computed(() => {
   const rank = { muted: 1, yellow: 2, green: 3 }
@@ -42,7 +45,8 @@ let detach = () => {}
 onMounted(() => {
   detach = attachKeyboard({
     onChar: (ch) => {
-      if (keys.value.includes(ch)) input(ch)
+      const normalized = toHiragana(ch)
+      if (isPadChar(normalized, extraChars.value)) input(normalized)
     },
     onBackspace: backspace,
     onSubmit: () => submit(null),
@@ -53,7 +57,7 @@ onBeforeUnmount(() => detach())
 
 <template>
   <div class="board">
-    <p class="quiz-mode-hint">猜 {{ state.length }} 個假名，最多 {{ state.maxGuesses }} 次。</p>
+    <p class="quiz-mode-hint">第 {{ state.index + 1 }} / {{ state.total }} 題 ・ 猜 {{ state.length }} 個假名，最多 {{ state.maxGuesses }} 次。</p>
     <p v-if="effect?.kind === 'letter'" class="quiz-hint-text">提示：第一個假名是「{{ effect.letter }}」</p>
     <div class="wordle-rows">
       <div v-for="(guess, g) in state.guesses" :key="g" class="wordle-row">
@@ -77,23 +81,15 @@ onBeforeUnmount(() => detach())
       </div>
     </div>
     <div class="wordle-toolbar">
-      <button class="button ghost" type="button" @click="backspace">退格</button>
-      <button class="button primary" type="button" @click="submit($event)">送出</button>
+      <button class="button ghost" type="button" :disabled="state.phase !== 'play'" @click="backspace">退格</button>
+      <button class="button primary" type="button" :disabled="state.phase !== 'play'" @click="submit($event)">送出</button>
     </div>
-    <div class="wordle-pad">
-      <button
-        v-for="ch in keys"
-        :key="ch"
-        class="wordle-key"
-        :class="[
-          keyStates[ch] ? `wordle-key--${keyStates[ch]}` : '',
-          { 'wordle-key--hint': effect?.kind === 'letter' && effect.letter === ch },
-        ]"
-        type="button"
-        @click="input(ch)"
-      >
-        {{ ch }}
-      </button>
-    </div>
+    <KanaPad
+      :disabled="state.phase !== 'play'"
+      :extra-chars="extraChars"
+      :key-states="keyStates"
+      :hint-char="effect?.kind === 'letter' ? effect.letter : null"
+      @input="input"
+    />
   </div>
 </template>

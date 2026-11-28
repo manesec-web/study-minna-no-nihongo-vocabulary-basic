@@ -78,7 +78,7 @@ export function act(round, action) {
     round.streak = 0
     round.flash = 'wrong'
     state.phase = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '判斷錯誤' }
+    return { life: -1, score: 0, clock: 'stop', message: '判斷錯誤', mistakes: [round.faces[state.question.word]] }
   }
   if (action.type === 'next' && (state.phase === 'correct' || state.phase === 'wrong')) {
     advance(round, round.faces, round.rng)
@@ -90,7 +90,7 @@ export function act(round, action) {
     round.streak = 0
     round.flash = 'wrong'
     state.phase = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [round.faces[state.question.word]] }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

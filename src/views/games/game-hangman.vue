@@ -1,5 +1,6 @@
 <script setup>
 import { computed, inject } from 'vue'
+import KanaPad from '../../components/KanaPad.vue'
 import PhaserStage from '../../components/PhaserStage.vue'
 import { createHangmanScene } from '../../study/quiz/phaser/scenes/HangmanScene.js'
 import { useQuizFx } from '../../ui/quiz-fx.js'
@@ -9,8 +10,6 @@ const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
-
-const keys = computed(() => state.value.pad ?? [])
 
 const snapshot = computed(() => ({
   wrong: state.value.wrong,
@@ -38,20 +37,15 @@ function guess(ch, event) {
         <span class="hangman-slot" :class="{ 'hangman-slot--open': state.guessed.includes(ch) }">{{ state.guessed.includes(ch) ? ch : '＿' }}</span>
       </template>
     </p>
-    <p class="reaction-progress">錯誤 {{ state.wrong }}/{{ state.maxWrong }}</p>
+    <p class="reaction-progress">第 {{ state.index + 1 }} / {{ state.total }} 題 ・ 錯誤 {{ state.wrong }}/{{ state.maxWrong }}</p>
     <p v-if="effect?.kind === 'letter'" class="quiz-hint-text">提示：其中一個假名是「{{ effect.letter }}」</p>
-    <div class="wordle-pad">
-      <button
-        v-for="ch in keys"
-        :key="ch"
-        class="wordle-key"
-        :class="{ 'tile--used': state.guessed.includes(ch), 'wordle-key--hint': effect?.kind === 'letter' && effect.letter === ch, 'wordle-key--wrong': state.wrongAt === ch }"
-        type="button"
-        :disabled="state.guessed.includes(ch)"
-        @click="guess(ch, $event)"
-      >
-        {{ ch }}
-      </button>
-    </div>
+    <KanaPad
+      :disabled="state.phase !== 'play'"
+      :extra-chars="state.target"
+      :used-chars="state.guessed"
+      :wrong-char="state.wrongAt"
+      :hint-char="effect?.kind === 'letter' ? effect.letter : null"
+      @input="guess"
+    />
   </div>
 </template>

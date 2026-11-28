@@ -160,12 +160,12 @@ export function createBossScene(Phaser) {
 
     sync(s) {
       const p = this.prev
-      this.prev = { hp: s.hp, phase: s.phase }
+      this.prev = { hp: s.hp, phase: s.phase, wrongCount: s.wrongCount ?? 0 }
       if (!this.boss) return
       if (Boolean(s.modifier === 'short') !== Boolean(this.rage)) this.drawAura(s.modifier === 'short')
       if (!p) return
       if (s.hp < p.hp) this.onHit(p.hp - s.hp, s.streak >= 3, s.hp)
-      else if (s.phase === 'wrong' && p.phase !== 'wrong') this.onCounter()
+      else if ((s.wrongCount ?? 0) > (p.wrongCount ?? 0) || (s.phase === 'wrong' && p.phase !== 'wrong')) this.onCounter()
     }
 
     slash(flip) {

@@ -44,6 +44,18 @@ export function chunk(items, size) {
   return out
 }
 
+export function fillQueue(items, count, rng) {
+  if (!items.length || count <= 0) return []
+  const out = []
+  while (out.length < count) {
+    for (const item of shuffled(items, rng)) {
+      if (out.length >= count) break
+      out.push(item)
+    }
+  }
+  return out
+}
+
 // A no-change action result. `life` is a delta (0 or -1), `score` a delta,
 // `clock` one of 'start' | 'stop' | 'reset' | null.
 export function noop() {
@@ -79,6 +91,8 @@ export function advanceQuestion(round, faces, poolFaces, rng, build) {
   round.state.index += 1
   round.flash = null
   round.reveal = null
+  round.state.chosenIndex = null
+  round.state.wrongIndices = []
   if (round.state.index >= faces.length) {
     round.done = true
     round.cleared = true

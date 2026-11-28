@@ -1,6 +1,6 @@
 <script setup>
 import { computed, inject } from 'vue'
-import { CROSSWORD_KANA } from '../../study/quiz/games/game-crossword.js'
+import KanaPad from '../../components/KanaPad.vue'
 import { useQuizFx } from '../../ui/quiz-fx.js'
 
 const store = inject('store')
@@ -9,7 +9,16 @@ const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
 const effect = computed(() => props.round.hintEffect)
 
-const keys = Array.from(CROSSWORD_KANA)
+const extraChars = computed(() => {
+  const rows = state.value.layout?.cells ?? []
+  const chars = []
+  for (const row of rows) {
+    for (const cell of row) {
+      if (cell.char) chars.push(cell.char)
+    }
+  }
+  return chars
+})
 
 function hintedCell(row, col) {
   const e = effect.value
@@ -46,6 +55,7 @@ function hintText() {
 
 <template>
   <div class="board" v-if="state.layout">
+    <p v-if="state.boardTotal > 1" class="reaction-progress">第 {{ state.boardIndex + 1 }} / {{ state.boardTotal }} 輪</p>
     <p class="crossword-hint crossword-hint--card">{{ hintText() }}</p>
     <div
       class="crossword-grid"
@@ -74,16 +84,6 @@ function hintText() {
       <button class="button ghost" type="button" @click="backspace">退格</button>
       <button class="button primary" type="button" @click="check($event)">檢查完成</button>
     </div>
-    <div class="wordle-pad">
-      <button
-        v-for="ch in keys"
-        :key="ch"
-        class="wordle-key"
-        type="button"
-        @click="input(ch)"
-      >
-        {{ ch }}
-      </button>
-    </div>
+    <KanaPad :disabled="state.phase !== 'play'" :extra-chars="extraChars" @input="input" />
   </div>
 </template>

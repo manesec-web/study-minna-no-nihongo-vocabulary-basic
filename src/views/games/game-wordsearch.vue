@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { arrowCell, lineCells } from '../../study/quiz/games/game-wordsearch.js'
 import { useQuizFx } from '../../ui/quiz-fx.js'
 
@@ -14,6 +14,15 @@ const dragStart = ref(null)
 const dragCells = ref([])
 const foundCells = ref([])
 const cursor = ref(0)
+
+watch(
+  () => state.value.boardIndex,
+  () => {
+    foundCells.value = []
+    dragCells.value = []
+    dragStart.value = null
+  },
+)
 
 function tap(index) {
   const prevStart = state.value.selStart
@@ -89,6 +98,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="board" v-if="state.layout">
+    <p v-if="state.boardTotal > 1" class="reaction-progress">第 {{ state.boardIndex + 1 }} / {{ state.boardTotal }} 輪</p>
     <p class="quiz-mode-hint">在 7×7 盤上找出中文線索對應的假名（可直可橫）。可拖曳劃線、點起點再點終點，或方向鍵＋Enter。</p>
     <div class="wordsearch-clues">
       <span

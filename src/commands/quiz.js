@@ -6,6 +6,7 @@ import { CONCRETE_MODES, COUNT_OPTIONS, LIVES_OPTIONS, TIME_OPTIONS } from '../s
 import { applyQuizPatch, validateQuizPatch } from '../study/quiz/setup.js'
 import { act, beginNext, buildQuizRun, createRound, drawModeAt, timeSeconds } from '../study/quiz/engine.js'
 import { applyHint, hintRule } from '../study/quiz/hint.js'
+import { recordMistakes } from '../study/quiz/progress.js'
 
 export function specs(deps = {}) {
   const library = deps.library
@@ -46,6 +47,7 @@ export function specs(deps = {}) {
     const run = session.quiz.run
     const round = run.round
     if (!round || !event) return
+    if (event.mistakes?.length) recordMistakes(run, event.mistakes)
     if (event.life < 0 && run.lives !== null) run.lives = Math.max(0, run.lives + event.life)
     const score = event.score || 0
     run.score += score

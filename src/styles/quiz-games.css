@@ -498,6 +498,7 @@
   border: 1px solid var(--game-stage-border);
   border-radius: 18px;
   background: var(--game-stage-bg);
+  overflow: visible;
 }
 
 .memory-status {
@@ -521,6 +522,10 @@
   perspective: 900px;
 }
 
+.memory-slot--deal {
+  z-index: 4;
+}
+
 .memory-slot-number {
   position: absolute;
   top: 6px;
@@ -537,15 +542,31 @@
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 320ms cubic-bezier(0.3, 0.9, 0.3, 1.08);
+  transition: transform 340ms var(--ease-turn);
+  will-change: transform;
+}
+
+.memory-slot--waiting .memory-slot-inner {
+  transition: none;
 }
 
 .memory-slot--deal .memory-slot-inner {
-  animation: memory-slot-deal 340ms cubic-bezier(0.3, 1.08, 0.3, 1.08) both;
+  animation: memory-slot-deal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.memory-slot--flip-down .memory-slot-inner {
+  transform: rotateY(180deg);
+  transition-delay: var(--flip-delay, 0ms);
+}
+
+.memory-slot--empty .memory-slot-inner {
+  transform: rotateY(180deg);
+  transition-delay: 0ms;
 }
 
 .memory-slot--checked .memory-slot-inner {
   transform: rotateY(180deg);
+  transition-delay: var(--check-delay, 0ms);
 }
 
 .memory-slot-face {
@@ -574,6 +595,7 @@
   color: var(--ink);
 }
 
+.memory-slot--waiting .memory-slot-front,
 .memory-slot--empty .memory-slot-front {
   background: var(--tint);
   border-style: dashed;
@@ -589,6 +611,28 @@
   background: var(--surface);
   color: var(--ink);
   transform: rotateY(180deg);
+}
+
+.memory-slot-back--card {
+  border-color: var(--accent);
+  background: linear-gradient(150deg, var(--accent), var(--highlight));
+  color: var(--accent-ink);
+}
+
+.memory-slot-back--card .memory-slot-number {
+  color: var(--accent-ink);
+}
+
+.memory-card-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  height: 76%;
+  border: 1px solid var(--game-card-shine);
+  border-radius: 9px;
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 .memory-slot--correct .memory-slot-back {
@@ -618,8 +662,15 @@
 }
 
 @keyframes memory-slot-deal {
-  from { transform: rotateY(90deg) scale(0.9); opacity: 0; }
-  to { transform: rotateY(0deg) scale(1); opacity: 1; }
+  0% {
+    transform: translate(var(--deal-dx, 0px), var(--deal-dy, 140px)) scale(0.84) rotate(-6deg) rotateY(180deg);
+  }
+  55% {
+    transform: translate(calc(var(--deal-dx, 0px) * 0.2), calc(var(--deal-dy, 140px) * 0.2 - 14px)) scale(1.05) rotate(0deg) rotateY(70deg);
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg) rotateY(0deg);
+  }
 }
 
 .memory-pile {
@@ -637,8 +688,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.memory-pile:active .memory-pile-stack {
+.memory-pile:active:not(:disabled) .memory-pile-stack {
   transform: scale(0.96);
+}
+
+.memory-pile--dealing {
+  cursor: default;
 }
 
 .memory-pile-stack {
@@ -651,10 +706,27 @@
 .memory-pile-card {
   position: absolute;
   inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--accent);
   border-radius: 14px;
   background: linear-gradient(150deg, var(--accent), var(--highlight));
   box-shadow: var(--shadow-card);
+}
+
+.memory-pile-card::after {
+  content: '?';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 72%;
+  height: 76%;
+  border: 1px solid var(--game-card-shine);
+  border-radius: 9px;
+  color: var(--accent-ink);
+  font-size: 1.5rem;
+  font-weight: 800;
 }
 
 .memory-pile-card:nth-child(1) {
@@ -684,19 +756,27 @@
 }
 
 .memory-countdown-fill {
+  width: 100%;
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--progress-from), var(--progress-to));
-  animation: memory-countdown-drain 2s linear forwards;
+  transform-origin: left center;
+  animation: memory-countdown-drain 3s linear forwards;
 }
 
 @keyframes memory-countdown-drain {
-  from { width: 100%; }
-  to { width: 0%; }
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
 
 .memory-options {
   margin-top: 6px;
+  transition: opacity 200ms ease;
+}
+
+.memory-options--locked {
+  opacity: 0.35;
+  pointer-events: none;
 }
 
 .memory-option--used {
@@ -945,6 +1025,7 @@
 }
 
 .oddone-group {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -959,12 +1040,12 @@
   transition: border-color 140ms ease, transform 120ms ease, background 140ms ease;
 }
 
-.oddone-group:hover {
+.oddone-group:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--game-stage-bg);
 }
 
-.oddone-group:active {
+.oddone-group:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: none;
 }
@@ -1047,6 +1128,7 @@
 }
 
 .fillblank-options .choice {
+  position: relative;
   padding: 8px 6px;
   min-height: 54px;
   font-size: 1.25rem;
@@ -1105,19 +1187,32 @@
   color: var(--muted);
 }
 
+.kana-pad-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 78px;
+  gap: 8px;
+  align-items: start;
+}
+
 .wordle-pad {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 5px;
 }
 
+.kana-pad-spacer {
+  min-height: 36px;
+  pointer-events: none;
+}
+
 .wordle-key {
-  min-height: 38px;
+  min-height: 36px;
+  padding: 0;
   border: 1px solid var(--line);
   border-radius: 10px;
   background: var(--surface);
   color: var(--ink);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 600;
   cursor: pointer;
   box-shadow: var(--game-shadow-arcade);
@@ -1127,6 +1222,11 @@
 .wordle-key:active:not(:disabled) {
   transform: translateY(2px);
   box-shadow: none;
+}
+
+.wordle-key--symbol {
+  background: var(--tint);
+  color: var(--ink-soft);
 }
 
 .wordle-key--green {
@@ -1145,6 +1245,74 @@
   background: var(--tint);
   color: var(--muted);
   box-shadow: none;
+}
+
+.kana-pad-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.kana-pad-mode {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 46px;
+  padding: 6px 4px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--game-shadow-arcade);
+  transition: transform 100ms ease, background 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.kana-pad-mode:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.kana-pad-mode-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.kana-pad-mode-sample {
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.kana-pad-mode-divider {
+  height: 1px;
+  margin: 2px 4px;
+  background: var(--line);
+}
+
+.kana-pad-mode--active {
+  background: var(--accent-tint);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.kana-pad-mode--active .kana-pad-mode-sample {
+  color: var(--accent);
+}
+
+.kana-pad-mode--hint {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  color: var(--game-gold);
+}
+
+.kana-pad-mode--hint .kana-pad-mode-sample {
+  color: var(--game-gold);
 }
 
 .wordle-toolbar {
@@ -1357,8 +1525,9 @@
   font-weight: 700;
 }
 
-/* 單字麻將 (preserved containment & solid-tile + frost-veil rules) */
+/* 單字麻將 (jade felt Phaser table + 3D ivory/jade tiles + wooden rack) */
 .mahjong-frame {
+  position: relative;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -1367,16 +1536,22 @@
   max-width: 100%;
   margin: 0 auto;
   padding: 8px 8px 10px;
-  border: 2px solid var(--thumb);
+  border: 3px solid var(--game-wood-dark);
   border-radius: 18px;
-  background: var(--game-stage-bg);
+  background: var(--mahjong-felt-deep);
   box-shadow: var(--shadow-card);
   overflow: hidden;
   container-type: inline-size;
 }
 
-.mahjong-board {
+.mahjong-board,
+.mahjong-tray-head,
+.mahjong-tray {
   position: relative;
+  z-index: 1;
+}
+
+.mahjong-board {
   width: 100%;
 }
 
@@ -1386,24 +1561,37 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4px;
-  padding: 0.8cqw;
+  padding: 5px 4px 4px;
+  padding: 1.1cqw 0.8cqw 0.8cqw;
   overflow: hidden;
-  border: 1px solid var(--line);
-  border-bottom-width: 3px;
-  border-bottom-width: 0.7cqw;
+  border: 1px solid var(--game-tile-bevel);
+  border-top-width: 3px;
+  border-top-color: var(--accent);
+  border-bottom-width: 4px;
+  border-bottom-width: 0.9cqw;
+  border-bottom-color: var(--mahjong-lip);
   border-radius: 14%;
-  background: var(--surface);
+  background: var(--mahjong-face);
   color: var(--ink);
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.78rem;
   font-size: clamp(0.72rem, 3.3cqw, 1.05rem);
   line-height: 1.1;
   text-align: center;
   cursor: pointer;
-  box-shadow: var(--shadow-pop);
+  box-shadow: 0.45cqw 0.55cqw 0 var(--mahjong-lip), var(--shadow-pop);
   transition: top 220ms ease, transform 120ms ease, opacity 160ms ease, background 160ms ease;
+}
+
+.mahjong-tile--face-kana,
+.mahjong-tray-face--kana {
+  border-top-color: var(--game-success);
+}
+
+.mahjong-tile--face-zh,
+.mahjong-tray-face--zh {
+  border-top-color: var(--game-gold);
 }
 
 .mahjong-tile-text {
@@ -1415,25 +1603,13 @@
   overflow-wrap: anywhere;
 }
 
-.mahjong-tile::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 14%;
-  border: 1px solid var(--line);
-  background: var(--surface-strong);
-  transform: translate(6%, 6%);
-  z-index: -1;
-}
-
-.mahjong-tile--blocked::after {
-  background: var(--mahjong-side);
-}
-
 .mahjong-tile--blocked {
+  border-color: var(--mahjong-side);
+  border-top-color: var(--mahjong-side);
+  border-bottom-color: var(--mahjong-side);
   background: var(--surface-strong);
   color: var(--mahjong-blocked-ink);
-  box-shadow: var(--shadow-tile);
+  box-shadow: 0.35cqw 0.45cqw 0 var(--mahjong-side), var(--shadow-tile);
 }
 
 .mahjong-tile--blocked::before {
@@ -1449,27 +1625,40 @@
 }
 
 .mahjong-tile:not(:disabled):active {
-  transform: scale(0.97);
+  transform: scale(0.96);
 }
 
 .mahjong-tile:disabled {
   cursor: default;
 }
 
-.mahjong-tray-label {
+.mahjong-tray-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.mahjong-tray-label,
+.mahjong-remain {
   margin: 0;
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ink-soft);
+  font-weight: 700;
+  color: var(--game-mole-belly);
   letter-spacing: 0.08em;
 }
 
 .mahjong-tray {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 6px;
-  gap: 1.4cqw;
+  gap: 5px;
+  gap: 1.2cqw;
   width: 100%;
+  padding: 6px;
+  border: 1px solid var(--game-wood);
+  border-radius: 12px;
+  background: var(--mahjong-rack-bg);
+  box-shadow: inset 0 2px 5px var(--overlay);
 }
 
 .mahjong-tray-slot {
@@ -1478,13 +1667,26 @@
   box-sizing: border-box;
   width: 100%;
   padding-top: 115%;
-  border: 1px dashed var(--line);
+  border: 1px solid var(--game-tile-bevel);
   border-radius: 12%;
-  background: var(--surface);
+  background: var(--mahjong-face);
+  animation: mahjong-slot-pop 180ms cubic-bezier(0.22, 1.2, 0.36, 1) both;
 }
 
 .mahjong-tray-slot--empty {
+  border: 1px dashed var(--mahjong-rack-slot);
   background: transparent;
+  animation: none;
+}
+
+.mahjong-tray-slot--pair {
+  border-color: var(--game-gold);
+  box-shadow: 0 0 0 2px var(--game-gold);
+}
+
+@keyframes mahjong-slot-pop {
+  from { transform: scale(0.8); }
+  to { transform: scale(1); }
 }
 
 .mahjong-tray-face {
@@ -1498,13 +1700,18 @@
   overflow: hidden;
   font-size: 0.72rem;
   font-size: clamp(0.68rem, 3.2cqw, 1rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.1;
   text-align: center;
   color: var(--ink);
-  border-bottom: 3px solid var(--mahjong-side);
+  border-top: 3px solid var(--accent);
+  border-bottom: 3px solid var(--mahjong-lip);
   border-bottom-width: 0.6cqw;
   border-radius: 12%;
+}
+
+.mahjong-tray-slot--empty .mahjong-tray-face {
+  border: 0;
 }
 
 /* 迴轉壽司 (Phaser wooden counter + moving belt + ceramic nigiri plate) */
@@ -1732,22 +1939,16 @@
 /* --- 10s hint highlights --- */
 
 .quiz-hint-button {
-  min-height: 32px;
-  padding: 4px 12px;
-  border: 1px solid var(--game-gold);
-  border-radius: 999px;
-  background: var(--game-gold-tint);
   color: var(--game-gold);
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  box-shadow: var(--game-shadow-glow);
+  transition: background 140ms ease, transform 140ms ease;
+}
+
+.quiz-hint-button:hover {
+  background: var(--game-gold-tint);
 }
 
 .quiz-hint-button:active {
-  transform: scale(0.96);
+  transform: scale(0.94);
 }
 
 .choice--hint,
@@ -1803,12 +2004,13 @@
 
   .mahjong-tile,
   .falling-meteor,
-  .sushi-plate {
+  .sushi-plate,
+  .memory-slot-inner {
     transition: none !important;
   }
 
   .memory-countdown-fill {
-    animation-duration: 2s !important;
+    animation-duration: 3s !important;
   }
 }
 
@@ -1842,8 +2044,16 @@
   white-space: nowrap;
 }
 
-.choice-mark--wrong {
+.choice-mark.choice-mark--wrong {
   color: var(--error);
+}
+
+.fillblank-options .choice .choice-mark--wrong,
+.spottypo-card .choice-mark--wrong {
+  right: 6px;
+  top: 6px;
+  transform: none;
+  font-size: 0.85rem;
 }
 
 .choice--picked-correct {
@@ -1851,9 +2061,13 @@
   background: var(--game-success-tint);
 }
 
-.choice--picked-wrong {
+.choice--picked-wrong,
+.oddone-group--picked-wrong {
   border-color: var(--error);
   background: var(--game-danger-tint);
+  opacity: 0.72;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 .swipe-actions .button {

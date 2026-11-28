@@ -79,6 +79,7 @@ function buildQuestion(target, words, rng) {
     options.push(candidate)
   }
   return {
+    word: target,
     prompt: target.kanji,
     options: shuffled(options, rng),
     correct,
@@ -104,6 +105,8 @@ function showQuestion(state) {
   state.prompt = question.prompt
   state.options = question.options
   state.correct = question.correct
+  state.chosenIndex = null
+  state.wrongIndices = []
 }
 
 function advance(round) {
@@ -124,7 +127,7 @@ function advance(round) {
 
 export function create(round, faces, _poolFaces, rng) {
   const words = eligibleWords(faces)
-  const targets = targetsFor(words, QUESTIONS_PER_ROUND, rng)
+  const targets = targetsFor(words, Math.max(QUESTIONS_PER_ROUND, faces.length), rng)
   const questions = targets.map((target) => buildQuestion(target, words, rng))
   round.state = {
     index: 0,
@@ -133,6 +136,8 @@ export function create(round, faces, _poolFaces, rng) {
     prompt: '',
     options: [],
     correct: '',
+    chosenIndex: null,
+    wrongIndices: [],
     phase: 'ask',
   }
   showQuestion(round.state)
@@ -143,17 +148,21 @@ export function act(round, action) {
   if (action.type === 'choose' && state.phase === 'ask') {
     const option = state.options[action.index]
     if (!option) return { life: 0, score: 0, clock: null, message: null }
+    if ((state.wrongIndices ?? []).includes(action.index)) {
+      return { life: 0, score: 0, clock: null, message: null }
+    }
     if (option === state.correct) {
+      state.chosenIndex = action.index
       round.streak += 1
       round.flash = null
       state.phase = 'correct'
       return { life: 0, score: 15 + round.streak * 5, clock: 'stop', message: '排雷成功' }
     }
+    state.wrongIndices = [...(state.wrongIndices ?? []), action.index]
     round.streak = 0
     round.flash = 'wrong'
-    round.reveal = { text: state.correct }
-    state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '踩雷' }
+    const word = state.questions[state.index]?.word
+    return { life: -1, score: 0, clock: null, message: '踩雷', mistakes: word ? [word] : [] }
   }
   if (action.type === 'next' && state.phase === 'correct') {
     const done = advance(round)
@@ -168,7 +177,8 @@ export function act(round, action) {
     round.flash = 'wrong'
     round.reveal = { text: state.correct }
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    const word = state.questions[state.index]?.word
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: word ? [word] : [] }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

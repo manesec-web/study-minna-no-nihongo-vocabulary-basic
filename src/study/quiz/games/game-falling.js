@@ -73,19 +73,20 @@ export function act(round, action) {
     round.streak = 0
     round.flash = 'wrong'
     state.wrongIndex = action.index
-    return { life: -1, score: 0, clock: null, message: '打錯砲台' }
+    return { life: -1, score: 0, clock: null, message: '打錯砲台', mistakes: [round.faces[state.meteor.word]] }
   }
   if (action.type === 'tick') {
     if (!state.meteor) return { life: 0, score: 0, clock: null, message: null }
     state.meteor.y += 8
     if (state.meteor.y >= 100) {
+      const missed = round.faces[state.meteor.word]
       round.streak = 0
       round.flash = 'wrong'
       const spawned = spawnMeteor(round, round.faces, round.rng)
       if (!spawned) {
-        return { life: -1, score: 0, clock: 'stop', message: round.cleared ? '防禦成功' : '防禦結束' }
+        return { life: -1, score: 0, clock: 'stop', message: round.cleared ? '防禦成功' : '防禦結束', mistakes: [missed] }
       }
-      return { life: -1, score: 0, clock: null, message: '隕石落地' }
+      return { life: -1, score: 0, clock: null, message: '隕石落地', mistakes: [missed] }
     }
     return { life: 0, score: 0, clock: null, message: null }
   }
@@ -93,7 +94,7 @@ export function act(round, action) {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: state.meteor ? [round.faces[state.meteor.word]] : [] }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

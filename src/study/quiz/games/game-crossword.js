@@ -1,6 +1,7 @@
 // 迷你十字填字 (crossword): a real, connected crossword built from 4–6 words
 // that share kana. The generator is bounded and backtracking, never loops
 // forever, and rejects disconnected or conflicting layouts.
+import { toHiragana } from '../../../dict/ruby.js'
 import { rng01, shuffled } from './shared.js'
 
 export const usesPool = false
@@ -34,9 +35,23 @@ function candidateWords(faces) {
     if (chars.length < 2 || chars.length > 6) continue
     if (!face.zh || seen.has(face.kana)) continue
     seen.add(face.kana)
-    out.push({ kana: face.kana, zh: face.zh })
+    out.push({ kana: face.kana, zh: face.zh, face })
   }
   return out
+}
+
+function uncompletedWordFaces(layout) {
+  if (!layout?.cells || !layout?.words) return []
+  const bad = new Set()
+  for (const row of layout.cells) {
+    for (const cell of row) {
+      if (!cell.char || cell.filled === cell.char) continue
+      for (const wordIndex of cell.words ?? []) bad.add(wordIndex)
+    }
+  }
+  return Array.from(bad)
+    .map((wordIndex) => layout.words[wordIndex]?.face)
+    .filter(Boolean)
 }
 
 // Placement geometry. `cells` are [row, col] pairs for the run; `crossings` is
@@ -226,9 +241,15 @@ export function hasAdjacentParallel(layout) {
   return false
 }
 
-export function create(round, faces, _poolFaces, rng) {
-  const words = candidateWords(faces)
+function buildBoard(words, usedKana, rng) {
+  const used = new Set(usedKana)
+  const unused = words.filter((w) => !used.has(w.kana))
   let layout = null
+  if (unused.length >= 4) {
+    for (let attempt = 0; attempt < 12 && !layout; attempt += 1) {
+      layout = generate(unused, rng)
+    }
+  }
   for (let attempt = 0; attempt < 12 && !layout; attempt += 1) {
     layout = generate(words, rng)
   }
@@ -240,9 +261,25 @@ export function create(round, faces, _poolFaces, rng) {
       if (layout) break
     }
   }
+  if (layout) {
+    for (const w of layout.words) {
+      if (!used.has(w.kana)) usedKana.push(w.kana)
+    }
+  }
+  return layout
+}
+
+export function create(round, faces, _poolFaces, rng) {
+  const words = candidateWords(faces)
+  const usedKana = []
+  const boardTotal = Math.min(3, Math.max(1, Math.ceil(faces.length / 6)))
+  const layout = buildBoard(words, usedKana, rng)
   round.state = {
     layout,
     selected: null,
+    boardIndex: 0,
+    boardTotal,
+    usedKana,
     phase: 'play',
   }
 }
@@ -256,9 +293,10 @@ export function act(round, action) {
   }
   if (action.type === 'input' && typeof action.value === 'string' && state.selected && state.layout) {
     const cell = state.layout.cells[state.selected.row][state.selected.col]
-    if (cell && cell.char) {
-      cell.filled = action.value
-      cell.correct = action.value === cell.char
+    const ch = toHiragana(action.value)
+    if (cell && cell.char && ch) {
+      cell.filled = ch
+      cell.correct = ch === cell.char
     }
     return { life: 0, score: 0, clock: null, message: null }
   }
@@ -275,19 +313,25 @@ export function act(round, action) {
       row.every((cell) => !cell.char || cell.filled === cell.char),
     )
     if (complete) {
-      round.done = true
-      round.cleared = true
-      state.phase = 'done'
-      return { life: 0, score: 60, clock: 'stop', message: '完成' }
+      state.boardIndex += 1
+      if (state.boardIndex >= state.boardTotal) {
+        round.done = true
+        round.cleared = true
+        state.phase = 'done'
+        return { life: 0, score: 60, clock: 'stop', message: '完成' }
+      }
+      state.layout = buildBoard(candidateWords(round.faces), state.usedKana, round.rng)
+      state.selected = null
+      return { life: 0, score: 40, clock: 'reset', message: '完成一輪' }
     }
     round.flash = 'wrong'
-    return { life: 0, score: 0, clock: null, message: null }
+    return { life: 0, score: 0, clock: null, message: null, mistakes: uncompletedWordFaces(state.layout) }
   }
   if (action.type === 'timeout') {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: uncompletedWordFaces(state.layout) }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

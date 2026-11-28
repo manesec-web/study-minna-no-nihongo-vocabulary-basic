@@ -2,7 +2,7 @@
 // correct reading before it leaves. Accepts direct IME kana and a small romaji
 // fallback (no new dependency). Only an exactly normalised match consumes the
 // plate; a plate that leaves costs a life. The view drives the movement ticks.
-import { shuffled } from './shared.js'
+import { fillQueue, shuffled } from './shared.js'
 
 export const usesPool = false
 export const usesRng = true
@@ -104,7 +104,7 @@ export function eligible(faces) {
 }
 
 export function create(round, faces, _poolFaces, rng) {
-  const words = shuffled(eligibleWords(faces), rng)
+  const words = fillQueue(eligibleWords(faces), faces.length, rng)
   round.state = {
     queue: words,
     position: 0,
@@ -120,7 +120,7 @@ function spawn(round) {
   const state = round.state
   if (state.position >= state.queue.length) {
     round.done = true
-    round.cleared = state.hit >= state.queue.length
+    round.cleared = true
     state.phase = 'done'
     return false
   }
@@ -161,13 +161,15 @@ export function act(round, action) {
   if (action.type === 'tick') {
     state.x += 1
     if (state.x >= 20) {
+      const missed = state.queue[state.position]
       state.position += 1
       round.streak = 0
       const spawned = spawn(round)
+      const mistakes = missed ? [missed] : []
       if (!spawned) {
-        return { life: -1, score: 0, clock: 'stop', message: round.cleared ? '全部吃完' : '結束' }
+        return { life: -1, score: 0, clock: 'stop', message: round.cleared ? '全部吃完' : '結束', mistakes }
       }
-      return { life: -1, score: 0, clock: null, message: '漏掉一盤' }
+      return { life: -1, score: 0, clock: null, message: '漏掉一盤', mistakes }
     }
     return { life: 0, score: 0, clock: null, message: null }
   }
@@ -175,7 +177,8 @@ export function act(round, action) {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    const missed = state.queue[state.position]
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: missed ? [missed] : [] }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

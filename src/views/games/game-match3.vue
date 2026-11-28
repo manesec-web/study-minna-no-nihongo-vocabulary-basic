@@ -39,11 +39,11 @@ watch(
 <template>
   <div class="board board--match3">
     <div class="game-meter">
-      <span>已消除 {{ state.clearCount }} / 10 組</span>
+      <span>已消除 {{ state.clearCount }} / {{ state.targetClears }} 組</span>
       <span v-if="state.combo > 1" class="combo-chip">COMBO ×{{ state.combo }}</span>
     </div>
     <p class="quiz-mode-hint">
-      點相鄰的 3 張或以上同一單詞即可消除（日文、中文、假名都算同一詞）；消除 10 組完成本回合
+      點相鄰的 3 張或以上同一單詞即可消除（日文、中文、假名都算同一詞）；消除 {{ state.targetClears }} 組完成本回合
     </p>
     <div ref="gridEl" class="match3-grid">
       <button

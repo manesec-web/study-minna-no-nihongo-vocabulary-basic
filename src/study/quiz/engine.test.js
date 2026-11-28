@@ -12,6 +12,9 @@ import {
   findMatch3Group,
   hasConnectMove,
   hasMatch3Move,
+  MAX_BATCH_WORDS,
+  MIN_BATCH_WORDS,
+  partitionBatches,
   timeSeconds,
 } from './engine.js'
 import { CONCRETE_MODES, DRAW_CARDS } from './modes.js'
@@ -101,12 +104,24 @@ function seqRandom(values) {
 }
 
 describe('quiz engine', () => {
-  it('batches words by 10 and resolves the mode pool', () => {
+  it('partitions words into 10–20 word rounds without small leftovers', () => {
     const run = buildQuizRun(fakeLibrary(12), setup, zeroRandom)
     expect(run.words.length).toBe(12)
-    expect(run.batches.map((batch) => batch.length)).toEqual([10, 2])
+    expect(run.batches.map((batch) => batch.length)).toEqual([12])
     expect(run.pool).toEqual(['choice', 'pairs'])
     expect(run.lives).toBe(3)
+
+    for (const total of [10, 12, 18, 20, 21, 25, 29, 30, 50, 100]) {
+      for (const rng of [() => 0, () => 0.45, () => 0.99]) {
+        const items = Array.from({ length: total }, (_v, i) => i)
+        const batches = partitionBatches(items, rng)
+        expect(batches.flat()).toEqual(items)
+        for (const batch of batches) {
+          expect(batch.length).toBeGreaterThanOrEqual(MIN_BATCH_WORDS)
+          expect(batch.length).toBeLessThanOrEqual(MAX_BATCH_WORDS)
+        }
+      }
+    }
   })
 
   it('falls back to every concrete mode when none is checked', () => {
@@ -117,7 +132,7 @@ describe('quiz engine', () => {
   it('slices to the requested count', () => {
     const run = buildQuizRun(fakeLibrary(12), { ...setup, count: 30 }, zeroRandom)
     expect(run.words.length).toBe(12)
-    expect(run.batches.length).toBe(2)
+    expect(run.batches.length).toBe(1)
   })
 
   it('builds an ordered sequence with roundIndex and a random draw', () => {
@@ -126,7 +141,7 @@ describe('quiz engine', () => {
     beginNext(run, fakeLibrary(12), zeroRandom, timeSeconds('infinite'))
     expect(run.phase).toBe('round')
     expect(run.round.mode).toBe('choice')
-    expect(run.round.words.length).toBe(10)
+    expect(run.round.words.length).toBe(12)
 
     const randomRun = buildQuizRun(fakeLibrary(12), { ...setup, random: true }, zeroRandom)
     randomRun.roundIndex = 0
@@ -161,17 +176,27 @@ describe('quiz engine', () => {
     expect(round.state.index).toBe(1)
   })
 
-  it('judges a wrong choice, marks it, and advances with quiz.next', () => {
+  it('judges a wrong choice, disables it for retry, and advances once answered correctly', () => {
     const round = createRound('choice', refs(3), fakeLibrary(), refs(12), zeroRandom, 0)
     const wrong = (round.state.question.correctIndex + 1) % round.state.question.choices.length
     const event = act(round, { type: 'choose', index: wrong })
     expect(event.life).toBe(-1)
-    expect(round.state.phase).toBe('wrong')
-    expect(round.state.chosenIndex).toBe(wrong)
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
 
+    // Tapping the disabled wrong option again does nothing.
+    const dup = act(round, { type: 'choose', index: wrong })
+    expect(dup.life).toBe(0)
+    expect(round.state.wrongIndices).toEqual([wrong])
+
+    // Retrying with the correct option succeeds and resets wrongIndices on next.
+    const correctEv = act(round, { type: 'choose', index: round.state.question.correctIndex })
+    expect(correctEv.life).toBe(0)
+    expect(round.state.phase).toBe('correct')
     const next = act(round, { type: 'next' })
     expect(next.clock).toBe('start')
     expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([])
     expect(round.state.chosenIndex).toBe(null)
   })
 
@@ -375,8 +400,9 @@ describe('quiz engine', () => {
     }
   })
 
-  it('match3 wins after 10 clears, not 10 tiles', () => {
+  it('match3 wins after targetClears clears, scaling up to 20 with batch size', () => {
     const round = createRound('match3', refs(6), fakeLibrary(), refs(6), zeroRandom, 0)
+    expect(round.state.targetClears).toBe(10)
     act(round, { type: 'resolve' }) // end the opening drop-in
     round.state.clearCount = 9
 
@@ -391,6 +417,10 @@ describe('quiz engine', () => {
     act(round, { type: 'resolve' })
     expect(round.done).toBe(true)
     expect(round.cleared).toBe(true)
+
+    const bigBatch = Array.from({ length: 15 }, (_v, i) => ({ lesson: 1, index: i % 12 }))
+    const bigRound = createRound('match3', bigBatch, fakeLibrary(), bigBatch, zeroRandom, 0)
+    expect(bigRound.state.targetClears).toBe(15)
   })
 
   it('match3 never relies on a fixed top-left three-cell stamp', () => {
@@ -447,7 +477,7 @@ describe('quiz engine', () => {
     expect(round.state.hit).toBe(1)
   })
 
-  it('boss HP decreases on a correct answer and never increases on a wrong one', () => {
+  it('boss HP decreases on a correct answer and allows retrying after a wrong one', () => {
     const round = createRound('boss', refs(5), fakeLibrary(), refs(5), zeroRandom, 0)
     const startHp = round.state.hp
 
@@ -459,10 +489,21 @@ describe('quiz engine', () => {
     const wrong = (round.state.question.correctIndex + 1) % round.state.question.choices.length
     act(round, { type: 'choose', index: wrong })
     expect(round.state.hp).toBe(afterCorrect)
-    expect(round.state.phase).toBe('wrong')
-    act(round, { type: 'next' })
-    expect(round.state.hp).toBe(afterCorrect)
     expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
+    expect(round.state.wrongCount).toBe(1)
+
+    // Repeat tap on the wrong option is ignored.
+    act(round, { type: 'choose', index: wrong })
+    expect(round.state.wrongCount).toBe(1)
+
+    // Retrying with the correct option damages the boss and resets wrongIndices on next.
+    act(round, { type: 'choose', index: round.state.question.correctIndex })
+    expect(round.state.hp).toBeLessThan(afterCorrect)
+    expect(round.state.phase).toBe('correct')
+    act(round, { type: 'next' })
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([])
   })
 
   it('memory starts with a stacked pile and deals three slots on tap', () => {
@@ -508,7 +549,7 @@ describe('quiz engine', () => {
     expect(round.state.phase).toBe('stack')
   })
 
-  it('memory wrong group loses a life and retries the same group', () => {
+  it('memory wrong group loses a life and advances to the next group', () => {
     const round = createRound('memory', refs(6), fakeLibrary(), refs(6), zeroRandom, 0)
     act(round, { type: 'tap', index: 0 })
     act(round, { type: 'next' })
@@ -528,10 +569,17 @@ describe('quiz engine', () => {
     expect(round.state.slots.every((s) => s.correct !== null)).toBe(true)
 
     act(round, { type: 'confirm' })
-    expect(round.state.phase).toBe('ask')
-    expect(round.state.groupIndex).toBe(0) // retry the same group
-    expect(round.state.slots.every((s) => s.placed === -1 && s.correct === null)).toBe(true)
-    expect(round.state.choices.every((c) => !c.used)).toBe(true)
+    expect(round.state.phase).toBe('stack')
+    expect(round.state.groupIndex).toBe(1) // wrong answer still counts as a step
+  })
+
+  it('memory pads a partial 4th group of a 10-word batch with 2 random distinct words', () => {
+    const round = createRound('memory', refs(10), fakeLibrary(), refs(10), () => 0.37, 0)
+    expect(round.state.groups.length).toBe(4)
+    for (const group of round.state.groups) {
+      expect(group.length).toBe(3)
+      expect(new Set(group).size).toBe(3)
+    }
   })
 
   it('memory holds the clock until the choices are interactable', () => {

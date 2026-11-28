@@ -13,6 +13,7 @@ import { createWhackScene } from './scenes/WhackScene.js'
 import { createSnakeScene } from './scenes/SnakeScene.js'
 import { createSushiScene } from './scenes/SushiScene.js'
 import { createHangmanScene } from './scenes/HangmanScene.js'
+import { createMahjongScene } from './scenes/MahjongScene.js'
 
 const WORDS = [
   { japanese: 'たべます', kanji: '食べます', chinese: '吃' },
@@ -47,6 +48,7 @@ describe('Phaser loader and scenes', () => {
       createSnakeScene,
       createSushiScene,
       createHangmanScene,
+      createMahjongScene,
     ]) {
       expect(typeof factory).toBe('function')
     }

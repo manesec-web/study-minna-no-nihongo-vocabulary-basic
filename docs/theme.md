@@ -21,7 +21,7 @@ The brand is blue. Light and dark are both blue. The katsuyou palette — indigo
 | `--overlay` | Sheet backdrop |
 | `--draw-overlay` | Full-screen dim behind the 3×3 隨機抽卡 reveal |
 | `--knob` and the `--shadow-*` tokens | Switch knob and elevation |
-| `--mahjong-veil`, `--mahjong-blocked-ink`, `--mahjong-side` | 單字麻將 covered tiles: the frost veil over a blocked face, the dimmed type on it, and the darker 3D side of a covered tile. They keep covered tiles peekable without see-through text |
+| `--mahjong-veil`, `--mahjong-blocked-ink`, `--mahjong-side`, `--mahjong-felt`, `--mahjong-felt-deep`, `--mahjong-face`, `--mahjong-lip`, `--mahjong-rack-bg`, `--mahjong-rack-slot` | 單字麻將 jade baize table felt, bright ivory/slate free tile faces, 3D jade bevel lips, uniform frost veil + dimmed ink + muted bevel on blocked tiles, and the wooden 7-slot rack |
 | `--shadow-tile` | The small layer shadow that separates a covered 單字麻將 tile from the tiles stacked on it |
 | `--game-stage-bg`, `--game-stage-deep`, `--game-stage-mid`, `--game-stage-border` | Framed quiz boards and Phaser stage sky/arena/grid backdrops + borders |
 | `--game-gold`, `--game-gold-tint`, `--game-success`, `--game-success-tint`, `--game-danger-tint`, `--game-fire` | Reward/combo/hint gold, match/clear teal, wrong-state wash, and boss/meteor flame accents |
@@ -73,9 +73,15 @@ The brand is blue. Light and dark are both blue. The katsuyou palette — indigo
   --shadow-float: 0 16px 34px rgba(16, 40, 80, 0.16);
   --shadow-pop: 0 10px 24px rgba(16, 40, 80, 0.22);
   --shadow-tile: 0 2px 6px rgba(16, 40, 80, 0.14);
-  --mahjong-veil: rgba(240, 246, 252, 0.62);
-  --mahjong-blocked-ink: rgba(26, 39, 64, 0.45);
-  --mahjong-side: #d3e0ee;
+  --mahjong-veil: rgba(18, 42, 34, 0.34);
+  --mahjong-blocked-ink: rgba(26, 39, 64, 0.42);
+  --mahjong-side: #8ea89c;
+  --mahjong-felt: #1e6b52;
+  --mahjong-felt-deep: #144d3b;
+  --mahjong-face: #fffdf7;
+  --mahjong-lip: #258563;
+  --mahjong-rack-bg: #5a3920;
+  --mahjong-rack-slot: rgba(255, 245, 225, 0.22);
   --progress-from: #1d6adf;
   --progress-to: #3db7e8;
   --error-strong: #8a2f3a;
@@ -159,9 +165,15 @@ color-scheme: dark;
 --shadow-float: 0 16px 34px rgba(0, 0, 0, 0.5);
 --shadow-pop: 0 10px 24px rgba(0, 0, 0, 0.55);
 --shadow-tile: 0 2px 6px rgba(0, 0, 0, 0.45);
---mahjong-veil: rgba(11, 18, 32, 0.58);
---mahjong-blocked-ink: rgba(231, 238, 248, 0.5);
---mahjong-side: #16202f;
+--mahjong-veil: rgba(6, 14, 24, 0.56);
+--mahjong-blocked-ink: rgba(231, 238, 248, 0.46);
+--mahjong-side: #14212c;
+--mahjong-felt: #123e31;
+--mahjong-felt-deep: #0a261e;
+--mahjong-face: #223247;
+--mahjong-lip: #1b664c;
+--mahjong-rack-bg: #332012;
+--mahjong-rack-slot: rgba(231, 238, 248, 0.16);
 --progress-from: #7eb6ff;
 --progress-to: #5ec8e6;
 --error-strong: #ff9a9a;

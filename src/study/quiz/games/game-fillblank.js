@@ -33,13 +33,14 @@ function buildQuestion(round, faces, rng) {
   round.state.correct = correct
   round.state.options = shuffled(options, rng)
   round.state.prompt = word.zh
+  round.state.wrongIndices = []
   round.state.phase = 'ask'
   round.reveal = null
   round.flash = null
 }
 
 export function create(round, faces, _poolFaces, rng) {
-  round.state = { index: 0, chars: [], blankAt: 0, correct: '', options: [], prompt: '', phase: 'ask' }
+  round.state = { index: 0, chars: [], blankAt: 0, correct: '', options: [], prompt: '', wrongIndices: [], phase: 'ask' }
   buildQuestion(round, faces, rng)
 }
 
@@ -60,17 +61,19 @@ export function act(round, action) {
   if (action.type === 'choose' && state.phase === 'ask') {
     const option = state.options[action.index]
     if (!option) return { life: 0, score: 0, clock: null, message: null }
+    if ((state.wrongIndices ?? []).includes(action.index)) {
+      return { life: 0, score: 0, clock: null, message: null }
+    }
     if (option === state.correct) {
       round.streak += 1
       round.flash = null
       const ev = advance(round, round.faces, round.rng)
       return { life: 0, score: 10 + round.streak, clock: ev.clock, message: '填入正確' }
     }
+    state.wrongIndices = [...(state.wrongIndices ?? []), action.index]
     round.streak = 0
     round.flash = 'wrong'
-    round.reveal = { text: state.correct }
-    state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '填入錯誤' }
+    return { life: -1, score: 0, clock: null, message: '填入錯誤', mistakes: [round.faces[state.index]] }
   }
   if (action.type === 'confirm' && state.phase === 'reveal') {
     round.reveal = null
@@ -82,7 +85,7 @@ export function act(round, action) {
     round.flash = 'wrong'
     round.reveal = { text: state.correct }
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [round.faces[state.index]] }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

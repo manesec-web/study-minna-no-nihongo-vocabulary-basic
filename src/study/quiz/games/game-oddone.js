@@ -16,20 +16,25 @@ export function eligible(faces) {
 }
 
 function buildQuestion(round, faces, rng) {
-  const order = shuffled(faces.map((_f, at) => at), rng)
-  const words = order.slice(0, 4)
-  const oddAt = Math.floor(rng01(rng) * 4)
+  const oddWord = round.state.order[round.state.played % round.state.order.length]
+  const rest = shuffled(
+    faces.map((_f, at) => at).filter((at) => at !== oddWord),
+    rng,
+  ).slice(0, 3)
+  const words = shuffled([oddWord, ...rest], rng)
+  const oddAt = words.indexOf(oddWord)
   const groups = words.map((wordIndex, at) => {
     const face = pick(['jp', 'kana'], rng)
     let chinese = faces[wordIndex].zh
     if (at === oddAt) {
       const other = words.find((w) => w !== wordIndex && faces[w].zh !== chinese)
-      chinese = faces[other ?? words[(wordIndex + 1) % words.length]].zh
+      chinese = faces[other ?? words[(at + 1) % words.length]].zh
     }
     return { word: wordIndex, face, japanese: faceOf(faces[wordIndex], face), chinese }
   })
   round.state.groups = groups
   round.state.oddIndex = oddAt
+  round.state.wrongIndices = []
   round.state.phase = 'ask'
   round.reveal = null
   round.flash = null
@@ -37,11 +42,13 @@ function buildQuestion(round, faces, rng) {
 
 export function create(round, faces, _poolFaces, rng) {
   round.state = {
+    order: shuffled(faces.map((_f, at) => at), rng),
     groups: [],
     oddIndex: -1,
+    wrongIndices: [],
     phase: 'ask',
     played: 0,
-    total: Math.max(1, Math.floor(faces.length / 4)),
+    total: faces.length,
   }
   if (round.baseClockSeconds <= 0) {
     round.clockSeconds = LOCAL_SECONDS
@@ -66,17 +73,25 @@ function advance(round, faces, rng) {
 export function act(round, action) {
   const state = round.state
   if (action.type === 'tap' && state.phase === 'ask') {
+    if (action.index < 0 || action.index >= state.groups.length || (state.wrongIndices ?? []).includes(action.index)) {
+      return { life: 0, score: 0, clock: null, message: null }
+    }
     if (action.index === state.oddIndex) {
       round.streak += 1
       round.flash = null
       const ev = advance(round, round.faces, round.rng)
       return { life: 0, score: 10 + round.streak, clock: ev.clock, message: '找到內鬼' }
     }
+    state.wrongIndices = [...(state.wrongIndices ?? []), action.index]
     round.streak = 0
     round.flash = 'wrong'
-    round.reveal = { text: state.groups[state.oddIndex].chinese }
-    state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '找錯內鬼' }
+    return {
+      life: -1,
+      score: 0,
+      clock: null,
+      message: '找錯內鬼',
+      mistakes: [round.faces[state.groups[state.oddIndex].word]],
+    }
   }
   if (action.type === 'confirm' && state.phase === 'reveal') {
     round.reveal = null
@@ -88,7 +103,13 @@ export function act(round, action) {
     round.flash = 'wrong'
     round.reveal = { text: state.groups[state.oddIndex].chinese }
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return {
+      life: -1,
+      score: 0,
+      clock: 'stop',
+      message: '時間到',
+      mistakes: [round.faces[state.groups[state.oddIndex].word]],
+    }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

@@ -172,14 +172,19 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(text).toMatch(/prompt-text">\{\{ faceOf\(props\.round\.faces\[state\.target\.word\], state\.target\.face\) \}\}<\/span>/)
   })
 
-  it('Boss 戰 and 選擇題 mark the picked choice with an icon only, in a slot that never shifts the label', () => {
+  it('multiple-choice modes mark wrong picks with ✗ and disable them for retry without shifting labels', () => {
     const css = fs.readFileSync(new URL('../styles/quiz-games.css', import.meta.url), 'utf8')
-    for (const file of ['./games/game-boss.vue', './games/game-choice.vue']) {
+    for (const file of ['./games/game-boss.vue', './games/game-choice.vue', './games/game-nokanji.vue', './games/game-kanatrap.vue']) {
       const text = source(file)
       expect(text, file).toMatch(/class="choice-mark" aria-hidden="true">✓<\/span>/)
       expect(text, file).toMatch(/choice-mark choice-mark--wrong" aria-hidden="true">✗<\/span>/)
-      // No 正確/錯誤 words inside the mark, and no inline size that reflows.
+      expect(text, file).toMatch(/wrongIndices \?\? \[\]\)\.includes\(at\)/)
       expect(text, file).not.toMatch(/choice-mark[^>]*>[^<]*(正確|錯誤)/)
+    }
+    for (const file of ['./games/game-fillblank.vue', './games/game-oddone.vue', './games/game-spottypo.vue']) {
+      const text = source(file)
+      expect(text, file).toMatch(/choice-mark choice-mark--wrong" aria-hidden="true">✗<\/span>/)
+      expect(text, file).toMatch(/wrongIndices \?\? \[\]\)\.includes\(at\)/)
     }
     expect(css).toMatch(/\.choice--with-mark \{\n  position: relative;/)
     expect(css).toMatch(/\.choice-mark \{[\s\S]*?position: absolute;/)
@@ -199,8 +204,8 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(css).toMatch(/\.swipe-card--wrong \{\n  border-color: var\(--error\);\n  color: var\(--error\);\n\}/)
     // The shell advances 極速是非 after ~0.5s (correct) / ~3s (wrong).
     const shell = source('./QuizPlayView.vue')
-    expect(shell).toMatch(/mode === 'swipe' \? 500/)
-    expect(shell).toMatch(/mode === 'boss' \|\| mode === 'swipe' \? 3000/)
+    expect(shell).toMatch(/mode === 'swipe'[\s\S]*?500/)
+    expect(shell).toMatch(/mode === 'swipe' \? 3000 : 1000/)
   })
 
   it('找出內鬼 is a one-per-row list, not a 2×2 grid', () => {
@@ -212,11 +217,13 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(source('./games/game-spottypo.vue')).not.toMatch(/oddone-grid--list/)
   })
 
-  it('猜假名 and 五十音劊子手 use a 6-column pad fed from state', () => {
+  it('猜假名, 五十音劊子手, and 迷你填字 share a 5-column 50-on KanaPad with mode switches', () => {
     const css = fs.readFileSync(new URL('../styles/quiz-games.css', import.meta.url), 'utf8')
-    expect(css).toMatch(/\.wordle-pad \{\n  display: grid;\n  grid-template-columns: repeat\(6, minmax\(0, 1fr\)\);/)
-    for (const file of ['./games/game-wordle.vue', './games/game-hangman.vue']) {
-      expect(source(file), file).toMatch(/state\.value\.pad \?\? \[\]/)
+    expect(css).toMatch(/\.wordle-pad \{\n  display: grid;\n  grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/)
+    expect(css).toMatch(/\.kana-pad-layout \{/)
+    expect(css).toMatch(/\.kana-pad-modes \{/)
+    for (const file of ['./games/game-wordle.vue', './games/game-hangman.vue', './games/game-crossword.vue']) {
+      expect(source(file), file).toMatch(/<KanaPad\b/)
     }
   })
 
@@ -246,10 +253,15 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     }
   })
 
-  it('the play shell shows a 提示 hint button driven by quiz.hint', () => {
+  it('the play shell shows mode + % in the top bar, BadgeQuestionMark hint on the right, 剩X回合 + life/score pills below, and mistakes on settlement', () => {
     const text = source('./QuizPlayView.vue')
-    expect(text).toMatch(/quiz-hint-button/)
-    expect(text).toMatch(/提示/)
+    expect(text).toMatch(/BadgeQuestionMark/)
+    expect(text).toMatch(/class="icon-button quiz-hint-button"[\s\S]*?aria-label="提示"/)
+    expect(text).toMatch(/<h1 class="bar-title">\{\{ headerTitle \}\}<\/h1>/)
+    expect(text).toMatch(/\$\{modeLabel\.value\} \$\{progressPercent\.value\}%/)
+    expect(text).toMatch(/class="quiz-round-head"[\s\S]*?剩\{\{ roundsLeft \}\}回合[\s\S]*?生命/)
+    expect(text).toMatch(/quiz-mistakes/)
+    expect(text).not.toMatch(/quiz-mode-label/)
     expect(text).toMatch(/quiz\.hintReady/)
     expect(text).toMatch(/quiz\.hint'?\)/)
   })

@@ -20,7 +20,7 @@ function buildQuestion(round, faces, poolFaces, rng, index) {
 }
 
 export function create(round, faces, poolFaces, rng) {
-  round.state = { index: 0, phase: 'ask', question: null }
+  round.state = { index: 0, phase: 'ask', question: null, chosenIndex: null, wrongIndices: [] }
   round.state.question = buildQuestion(round, faces, poolFaces, rng, 0)
 }
 
@@ -29,14 +29,26 @@ export function act(round, action) {
   if (action.type === 'choose' && state.phase === 'ask') {
     const choice = state.question?.choices?.[action.index]
     if (!choice) return { life: 0, score: 0, clock: null, message: null }
+    if ((state.wrongIndices ?? []).includes(action.index)) {
+      return { life: 0, score: 0, clock: null, message: null }
+    }
     if (choice.correct) {
+      state.chosenIndex = action.index
       round.streak += 1
       round.flash = null
       state.phase = 'correct'
       return { life: 0, score: 10 + round.streak, clock: 'stop', message: '正確' }
     }
+    state.wrongIndices = [...(state.wrongIndices ?? []), action.index]
     round.streak = 0
-    return wrongEvent(round, state.question.choices[state.question.correctIndex]?.text)
+    round.flash = 'wrong'
+    return {
+      life: -1,
+      score: 0,
+      clock: null,
+      message: '錯誤',
+      mistakes: [round.faces[state.index]],
+    }
   }
   if (action.type === 'next' && state.phase === 'correct') {
     const done = advanceQuestion(round, round.faces, round.poolFaces, round.rng, (i) =>
@@ -52,7 +64,10 @@ export function act(round, action) {
   }
   if (action.type === 'timeout' && state.phase === 'ask') {
     round.streak = 0
-    return wrongEvent(round, state.question.choices[state.question.correctIndex]?.text)
+    return {
+      ...wrongEvent(round, state.question.choices[state.question.correctIndex]?.text),
+      mistakes: [round.faces[state.index]],
+    }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

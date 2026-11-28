@@ -1,10 +1,11 @@
 <script setup>
 import { computed, inject, nextTick, onBeforeUnmount, provide, ref, watch } from 'vue'
-import { ArrowLeft } from 'lucide-vue-next'
+import { ArrowLeft, BadgeQuestionMark } from 'lucide-vue-next'
 import { MODE_LABELS } from '../study/quiz/modes.js'
 import { playDrawCard } from '../study/quiz/draw-animation.js'
 import { GAME_COMPONENTS } from './games/index.js'
 import { HINT_DELAY_MS } from '../study/quiz/hint.js'
+import { roundProgress, roundsRemaining } from '../study/quiz/progress.js'
 import QuizFxOverlay from '../components/QuizFxOverlay.vue'
 import { createFxApi } from '../study/quiz/phaser/fx-api.js'
 import { QUIZ_FX_KEY } from '../ui/quiz-fx.js'
@@ -24,10 +25,23 @@ const gameComponent = computed(() => (round.value ? GAME_COMPONENTS[round.value.
 
 const score = computed(() => run.value?.score ?? 0)
 const livesText = computed(() => (run.value?.lives === null ? '∞' : String(run.value.lives)))
+const roundsLeft = computed(() => roundsRemaining(run.value))
+const progressPercent = computed(() => roundProgress(round.value))
+const mistakes = computed(() => run.value?.mistakes ?? [])
 const modeLabel = computed(() => (round.value ? MODE_LABELS[round.value.mode] ?? round.value.mode : ''))
 const lastHistory = computed(() => {
   const history = run.value?.history ?? []
   return history[history.length - 1] ?? null
+})
+const headerTitle = computed(() => {
+  if (phase.value === 'round' && modeLabel.value) {
+    return `${modeLabel.value} ${progressPercent.value}%`
+  }
+  if (phase.value === 'draw') return '隨機模式'
+  if (phase.value === 'over') return '測驗結算'
+  const lastMode = lastHistory.value?.mode ?? run.value?.lastMode
+  if (lastMode) return MODE_LABELS[lastMode] ?? lastMode
+  return '測驗'
 })
 
 const hint = computed(() => round.value?.hint ?? null)
@@ -167,10 +181,10 @@ watch(
     const mode = round.value?.mode
     const current = round.value?.state?.phase
     if (current === 'correct') {
-      const delay = mode === 'spell' ? 800 : mode === 'swipe' ? 500 : mode === 'choice' || mode === 'boss' ? 500 : 1000
+      const delay = mode === 'spell' ? 800 : mode === 'swipe' || mode === 'choice' || mode === 'boss' || mode === 'nokanji' || mode === 'kanatrap' ? 500 : 1000
       advanceTimer = setTimeout(() => store.send('quiz.next'), delay)
     } else if (current === 'wrong') {
-      const delay = mode === 'choice' || mode === 'boss' || mode === 'swipe' ? 3000 : 1000
+      const delay = mode === 'swipe' ? 3000 : 1000
       advanceTimer = setTimeout(() => store.send('quiz.next'), delay)
     }
   },
@@ -274,19 +288,18 @@ onBeforeUnmount(() => {
       <button class="icon-button" type="button" aria-label="返回" @click="back">
         <ArrowLeft :size="22" aria-hidden="true" />
       </button>
-      <h1 class="bar-title">測驗</h1>
-      <div class="quiz-hud">
-        <button
-          v-if="hint && hint.available && !hint.used && hint.active"
-          class="quiz-hint-button"
-          type="button"
-          @click="doHint"
-        >
-          提示
-        </button>
-        <span class="hud-item hud-pill" :class="{ 'hud-pill--danger': lifeFlash }">生命 {{ livesText }}</span>
-        <span class="hud-item hud-pill hud-pill--score" :class="{ 'hud-pill--bump': scoreBump }">{{ score }} 分</span>
-      </div>
+      <h1 class="bar-title">{{ headerTitle }}</h1>
+      <button
+        v-if="hint && hint.available && !hint.used && hint.active"
+        class="icon-button quiz-hint-button"
+        type="button"
+        aria-label="提示"
+        title="提示"
+        @click="doHint"
+      >
+        <BadgeQuestionMark :size="22" aria-hidden="true" />
+      </button>
+      <span v-else class="bar-spacer" aria-hidden="true"></span>
     </header>
 
     <div
@@ -323,7 +336,11 @@ onBeforeUnmount(() => {
 
     <div v-else-if="phase === 'round' && round" class="quiz-round">
       <div class="quiz-round-head">
-        <span class="quiz-mode-label">{{ modeLabel }}</span>
+        <div class="quiz-hud">
+          <span class="hud-item hud-pill hud-pill--rounds">剩{{ roundsLeft }}回合</span>
+          <span class="hud-item hud-pill" :class="{ 'hud-pill--danger': lifeFlash }">生命 {{ livesText }}</span>
+          <span class="hud-item hud-pill hud-pill--score" :class="{ 'hud-pill--bump': scoreBump }">{{ score }} 分</span>
+        </div>
         <span
           v-if="round.streak > 0"
           class="quiz-streak"
@@ -360,6 +377,23 @@ onBeforeUnmount(() => {
           {{ run.reason === 'cleared' ? '恭喜，完成所有回合！' : '測驗結束' }}
         </h2>
         <p class="quiz-over-score">最終得分 {{ score }}</p>
+        <p v-if="mistakes.length === 0" class="quiz-mistakes-empty">太棒了，本次沒有錯誤單詞！</p>
+        <div v-else class="quiz-mistakes">
+          <p class="quiz-mistakes-head">錯誤單詞（{{ mistakes.length }}）</p>
+          <ul class="quiz-mistake-list">
+            <li v-for="(item, idx) in mistakes" :key="`${item.ref.lesson}-${item.ref.index}-${idx}`" class="quiz-mistake-item">
+              <div class="quiz-mistake-main">
+                <span class="quiz-mistake-word">{{ item.jp }}</span>
+                <span v-if="item.kana && item.kana !== item.jp" class="quiz-mistake-kana">{{ item.kana }}</span>
+                <span v-if="item.zh" class="quiz-mistake-zh">{{ item.zh }}</span>
+              </div>
+              <div class="quiz-mistake-meta">
+                <span class="quiz-mistake-lesson">第{{ item.ref.lesson }}課</span>
+                <span v-if="item.count > 1" class="quiz-mistake-count">×{{ item.count }}</span>
+              </div>
+            </li>
+          </ul>
+        </div>
         <button class="button primary" type="button" @click="back">返回主頁</button>
       </div>
     </div>
@@ -373,12 +407,9 @@ onBeforeUnmount(() => {
   min-height: 100%;
 }
 
-.quiz-hudbar .bar-title {
-  text-align: left;
-}
-
 .quiz-hud {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
   align-items: center;
 }
@@ -397,6 +428,11 @@ onBeforeUnmount(() => {
   background: var(--surface);
   font-weight: 600;
   transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.hud-pill--rounds {
+  color: var(--ink);
+  background: var(--tint);
 }
 
 .hud-pill--score {
@@ -458,22 +494,11 @@ onBeforeUnmount(() => {
 
 .quiz-round-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 6px;
   margin-bottom: 14px;
-}
-
-.quiz-mode-label {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 12px;
-  border-radius: 999px;
-  background: var(--accent-tint);
-  border: 1px solid var(--game-stage-border);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--accent);
 }
 
 .quiz-streak {
@@ -570,5 +595,97 @@ onBeforeUnmount(() => {
 .quiz-over .button {
   min-width: 190px;
   min-height: 50px;
+}
+
+.quiz-mistakes-empty {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--game-success-tint);
+  color: var(--game-success);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.quiz-mistakes {
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.quiz-mistakes-head {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--error);
+}
+
+.quiz-mistake-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-mistake-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--game-stage-bg);
+}
+
+.quiz-mistake-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.quiz-mistake-word {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.quiz-mistake-kana {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.quiz-mistake-zh {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.quiz-mistake-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.quiz-mistake-lesson {
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.quiz-mistake-count {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--game-danger-tint);
+  color: var(--error);
+  font-size: 0.74rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 </style>

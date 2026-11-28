@@ -60,11 +60,11 @@ describe('quiz hints', () => {
     }
   })
 
-  it('kanatrap resets the hint clock on every one of its 10 questions', () => {
+  it('kanatrap resets the hint clock on every one of its questions', () => {
     const round = createRound('kanatrap', refs(12), lib(), refs(12), zeroRandom, 0)
     const keys = new Set([hintRule(round).key])
     expect(hintRule(round).active).toBe(true)
-    for (let i = 0; i < 10; i += 1) {
+    for (let i = 0; i < round.state.total; i += 1) {
       act(round, { type: 'choose', index: round.state.options.indexOf(round.state.correct) })
       // The pause on a correct answer is a held clock, like the other question modes.
       expect(hintRule(round).active).toBe(false)
@@ -72,7 +72,7 @@ describe('quiz hints', () => {
       keys.add(hintRule(round).key)
     }
     expect(round.done).toBe(true)
-    expect(keys.size).toBe(11)
+    expect(keys.size).toBe(round.state.total + 1)
   })
 
   it('pairs is held during the opening peek and turns actionable after resolve', () => {

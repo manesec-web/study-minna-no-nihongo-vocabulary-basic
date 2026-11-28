@@ -3,7 +3,7 @@ import { act, createRound } from './engine.js'
 import { evaluateEligibility } from './eligibility.js'
 import { colorGuess } from './games/game-wordle.js'
 import { buildKanaPad, KANA_CORE } from './games/shared.js'
-import { COLS, ROWS, START_LENGTH } from './games/game-snake.js'
+import { COLS, DISTRACTOR_MAX, DISTRACTOR_MIN, ROWS, START_LENGTH } from './games/game-snake.js'
 
 const WORDS = [
   { japanese: 'たべます', kanji: '食べます', chinese: '吃' },
@@ -99,16 +99,25 @@ describe('new quiz modes', () => {
     expect(round.state.position).toBe(1)
   })
 
-  it('oddone has exactly one mismatched group', () => {
+  it('oddone plays faces.length steps, disables wrong taps for retry, and has one mismatched group per question', () => {
     const round = createRound('oddone', refs(6), lib(), refs(6), zeroRandom, 0)
+    expect(round.state.total).toBe(6)
     expect(round.state.groups.length).toBe(4)
     expect(round.state.oddIndex).toBeGreaterThanOrEqual(0)
+    const wrong = (round.state.oddIndex + 1) % 4
+    const wrongEv = act(round, { type: 'tap', index: wrong })
+    expect(wrongEv.life).toBe(-1)
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
     const event = act(round, { type: 'tap', index: round.state.oddIndex })
     expect(event.life).toBe(0)
     expect(event.score).toBeGreaterThan(0)
+    expect(round.state.played).toBe(1)
+    expect(round.state.wrongIndices).toEqual([])
+    expect(round.done).toBe(false)
   })
 
-  it('fillblank offers eight unique options and accepts the missing grapheme', () => {
+  it('fillblank offers eight unique options, disables wrong picks for retry, and accepts the missing grapheme', () => {
     const round = createRound(
       'fillblank',
       refs(6),
@@ -121,9 +130,15 @@ describe('new quiz modes', () => {
     expect(new Set(round.state.options).size).toBe(8)
     const correct = round.state.options.indexOf(round.state.correct)
     expect(correct).toBeGreaterThanOrEqual(0)
+    const wrong = (correct + 1) % round.state.options.length
+    const wrongEv = act(round, { type: 'choose', index: wrong })
+    expect(wrongEv.life).toBe(-1)
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
     const event = act(round, { type: 'choose', index: correct })
     expect(event.life).toBe(0)
     expect(event.score).toBeGreaterThan(0)
+    expect(round.state.wrongIndices).toEqual([])
   })
 
   it('wordle colours repeated kana with the two-pass rule', () => {
@@ -131,18 +146,37 @@ describe('new quiz modes', () => {
     expect(colorGuess('たべる', 'るべた')).toEqual(['yellow', 'green', 'yellow'])
   })
 
-  it('wordle wins after typing the target and rejects the wrong length', () => {
+  it('wordle plays faces.length words, advances on win or reveal confirm, and rejects wrong length', () => {
     const round = createRound('wordle', refs(6), lib(), refs(6), zeroRandom, 0)
+    expect(round.state.total).toBe(6)
     const target = round.state.target
     // A too-short submit does not consume a guess.
     act(round, { type: 'input', value: target[0] })
     act(round, { type: 'submit' })
     expect(round.state.guesses.length).toBe(0)
-    // Backspace, type the full target, and submit.
+    // Backspace, type the full target, and submit -> advances to question 2.
     act(round, { type: 'backspace' })
     for (const ch of target) act(round, { type: 'input', value: ch })
     act(round, { type: 'submit' })
-    expect(round.state.guesses.length).toBe(1)
+    expect(round.state.index).toBe(1)
+    expect(round.done).toBe(false)
+
+    // Exhausting guesses on word 2 triggers reveal; confirm counts as a step and advances.
+    const wrongChar = round.state.target[0] === 'あ' ? 'い' : 'あ'
+    const wrongGuess = wrongChar.repeat(round.state.length)
+    for (let g = 0; g < round.state.maxGuesses; g += 1) {
+      for (const ch of wrongGuess) act(round, { type: 'input', value: ch })
+      act(round, { type: 'submit' })
+    }
+    expect(round.state.phase).toBe('reveal')
+    act(round, { type: 'confirm' })
+    expect(round.state.index).toBe(2)
+
+    // Finish remaining words.
+    for (let w = 2; w < 6; w += 1) {
+      for (const ch of round.state.target) act(round, { type: 'input', value: ch })
+      act(round, { type: 'submit' })
+    }
     expect(round.done).toBe(true)
     expect(round.cleared).toBe(true)
   })
@@ -227,7 +261,8 @@ describe('new quiz modes', () => {
     expect(state.targets.map((at) => state.grid[at].char)).toEqual(chars)
     expect(state.foodAt).toBe(state.targets[0])
     const distractors = filled.filter((cell) => !cell.target)
-    expect(distractors.length).toBeGreaterThanOrEqual(15)
+    expect(distractors.length).toBeGreaterThanOrEqual(DISTRACTOR_MIN)
+    expect(distractors.length).toBeLessThanOrEqual(DISTRACTOR_MAX)
     for (const cell of distractors) {
       expect(chars, `distractor ${cell.char}`).not.toContain(cell.char)
     }
@@ -241,13 +276,13 @@ describe('new quiz modes', () => {
     expect(state.dir).toBe('right')
   })
 
-  it('snake finishes the word by following its reserved route', () => {
+  it('snake finishes the word by following its reserved route without resetting map or size', () => {
     for (const seed of [0, 0.37, 0.91]) {
       const round = createRound('snake', refs(6), lib(), refs(6), seeded(seed), 0)
       const state = round.state
       const chars = Array.from(state.queue[0].kana)
       const route = [...state.route]
-      route.forEach((at, i) => {
+      route.forEach((at) => {
         const head = state.snake[0]
         const dr = Math.floor(at / COLS) - Math.floor(head / COLS)
         const dc = (at % COLS) - (head % COLS)
@@ -255,15 +290,114 @@ describe('new quiz modes', () => {
         act(round, { type: 'dir', value: dir })
         const event = act(round, { type: 'tick' })
         expect(event.life, `seed ${seed} at ${at}: ${event.message}`).toBe(0)
-        // The last kana builds the next level, which starts a fresh snake.
-        if (i < route.length - 1) expect(state.snake[0]).toBe(at)
+        expect(state.snake[0]).toBe(at)
       })
       expect(state.position).toBe(1)
       expect(round.done).toBe(false)
+      // Snake kept its grown length and position across the word boundary.
+      expect(state.snake.length).toBe(START_LENGTH + chars.length)
       // The eaten word's kana stayed gone through the whole walk: every tick
       // that reached a target scored, and none cost a life or a respawn.
       expect(round.streak).toBe(chars.length)
+      // Next word's targets are present on the grid with matching foodAt and safe distractors.
+      const nextChars = Array.from(state.queue[1].kana)
+      expect(state.targets.length).toBe(nextChars.length)
+      expect(state.targets.map((idx) => state.grid[idx].char)).toEqual(nextChars)
+      expect(state.foodAt).toBe(state.targets[0])
+      for (const cell of state.grid.filter((c) => c && !c.target)) {
+        expect(nextChars).not.toContain(cell.char)
+      }
     }
+  })
+
+  it('snake keeps existing non-conflicting distractors when adding the next word', () => {
+    const round = createRound('snake', refs(6), lib(), refs(6), seeded(0.42), 0)
+    const state = round.state
+    const nextChars = new Set(Array.from(state.queue[1].kana))
+    const preserved = []
+    state.grid.forEach((cell, idx) => {
+      if (cell && !cell.target && !nextChars.has(cell.char)) preserved.push({ idx, char: cell.char })
+    })
+    expect(preserved.length).toBeGreaterThan(0)
+
+    for (const at of [...state.route]) {
+      const head = state.snake[0]
+      const dr = Math.floor(at / COLS) - Math.floor(head / COLS)
+      const dc = (at % COLS) - (head % COLS)
+      const dir = dr < 0 ? 'up' : dr > 0 ? 'down' : dc < 0 ? 'left' : 'right'
+      act(round, { type: 'dir', value: dir })
+      act(round, { type: 'tick' })
+    }
+
+    expect(state.position).toBe(1)
+    for (const item of preserved) {
+      expect(state.grid[item.idx]).toEqual({ char: item.char, target: false })
+    }
+  })
+
+  it('snake replaces existing distractors when the map is full for the next word', () => {
+    const round = createRound('snake', refs(6), lib(), refs(6), seeded(0.42), 0)
+    const state = round.state
+    const word1Chars = new Set(Array.from(state.queue[0].kana))
+    const safeChar = Array.from('あいうえおかきくけこさしすせそ').find((ch) => !word1Chars.has(ch))
+    const routeSet = new Set(state.route)
+    const snakeSet = new Set(state.snake)
+
+    // Fill every empty cell off the reserved route and snake so the board is saturated
+    // right as word 1 finishes.
+    for (let i = 0; i < state.grid.length; i += 1) {
+      if (!state.grid[i] && !routeSet.has(i) && !snakeSet.has(i)) {
+        state.grid[i] = { char: safeChar, target: false }
+      }
+    }
+
+    for (const at of [...state.route]) {
+      const head = state.snake[0]
+      const dr = Math.floor(at / COLS) - Math.floor(head / COLS)
+      const dc = (at % COLS) - (head % COLS)
+      const dir = dr < 0 ? 'up' : dr > 0 ? 'down' : dc < 0 ? 'left' : 'right'
+      act(round, { type: 'dir', value: dir })
+      act(round, { type: 'tick' })
+    }
+
+    expect(state.position).toBe(1)
+    const nextChars = Array.from(state.queue[1].kana)
+    expect(state.targets.length).toBe(nextChars.length)
+    expect(state.targets.map((idx) => state.grid[idx].char)).toEqual(nextChars)
+    expect(state.foodAt).toBe(state.targets[0])
+    const postSnakeSet = new Set(state.snake)
+    for (const idx of state.targets) {
+      expect(postSnakeSet.has(idx)).toBe(false)
+    }
+    for (const cell of state.grid.filter((c) => c && !c.target)) {
+      expect(nextChars).not.toContain(cell.char)
+    }
+  })
+
+  it('snake self-collision relocates any target sitting under startCells', () => {
+    const round = createRound('snake', refs(6), lib(), refs(6), seeded(0.42), 0)
+    const state = round.state
+    const startHead = 2 * COLS + START_LENGTH
+    // Place the active target right on the start head cell, then move the snake
+    // onto its own body to force a reset.
+    const oldTarget = state.targets[0]
+    const targetCell = state.grid[oldTarget]
+    state.grid[oldTarget] = null
+    state.grid[startHead] = targetCell
+    state.targets[0] = startHead
+    state.foodAt = startHead
+
+    // Move snake away and loop into itself: start at row 2 col 3, make a 2x2 self-crash
+    // by growing or placing body at next cell.
+    state.snake = [5 * COLS + 5, 5 * COLS + 6, 6 * COLS + 6, 6 * COLS + 5, 5 * COLS + 5]
+    state.dir = 'down'
+    state.snake = [5 * COLS + 5, 5 * COLS + 4, 6 * COLS + 4, 6 * COLS + 5]
+    const event = act(round, { type: 'tick' })
+    expect(event.life).toBe(-1)
+    expect(state.grid[startHead]).toBeNull()
+    expect(state.targets[0]).not.toBe(startHead)
+    expect(state.grid[state.targets[0]]).toEqual(targetCell)
+    expect(state.foodAt).toBe(state.targets[0])
   })
 
   it('snake eats a wrong kana: shrinks, queues it, and it returns in an empty cell', () => {
@@ -337,6 +471,42 @@ describe('new quiz modes', () => {
     expect(round.state.lastWord).not.toBe(firstWord)
   })
 
+  it('crossword runs 1–3 boards per round depending on batch size', () => {
+    const small = createRound('crossword', refs(6), crossLib(), refs(6), () => 0.9, 0)
+    expect(small.state.boardTotal).toBe(1)
+
+    const medRefs = Array.from({ length: 10 }, (_v, i) => ({ lesson: 1, index: i % 6 }))
+    const med = createRound('crossword', medRefs, crossLib(), medRefs, () => 0.9, 0)
+    expect(med.state.boardTotal).toBe(2)
+    for (let b = 0; b < 2; b += 1) {
+      const layout = med.state.layout
+      for (let row = 0; row < layout.cells.length; row += 1) {
+        for (let col = 0; col < layout.cells[row].length; col += 1) {
+          const cell = layout.cells[row][col]
+          if (!cell.char) continue
+          act(med, { type: 'tap', value: { row, col } })
+          act(med, { type: 'input', value: cell.char })
+        }
+      }
+      act(med, { type: 'check' })
+    }
+    expect(med.done).toBe(true)
+    expect(med.cleared).toBe(true)
+  })
+
+  it('whack counts both hits and misses toward total steps', () => {
+    const round = createRound('whack', refs(6), lib(), refs(6), zeroRandom, 0)
+    expect(round.state.total).toBe(6)
+    expect(round.state.step).toBe(0)
+    for (let s = 0; s < 6; s += 1) {
+      const idx = round.state.visibleIndex
+      act(round, { type: 'tap', index: idx })
+    }
+    expect(round.state.step).toBe(6)
+    expect(round.done).toBe(true)
+    expect(round.cleared).toBe(true)
+  })
+
   it('whack holes are not all the same word and a wrong tap loses time', () => {
     const round = createRound('whack', refs(6), lib(), refs(6), zeroRandom, 0)
     expect(new Set(round.state.holes.map((h) => h.word)).size).toBeGreaterThan(1)
@@ -364,7 +534,7 @@ describe('new quiz modes', () => {
 
   // Regression: `buildQuestion` used to return undefined, so every question
   // after the first was stored as `undefined` and the board rendered blank.
-  it('nokanji builds a well-formed question after a correct answer and after a reveal', () => {
+  it('nokanji disables wrong options for retry and advances on correct answer or timeout reveal', () => {
     const round = createRound('nokanji', refs(6), lib(), refs(6), zeroRandom, 0)
     const seen = new Set()
     for (let step = 0; step < 5; step += 1) {
@@ -379,17 +549,22 @@ describe('new quiz modes', () => {
       expect(new Set(question.choices.map((choice) => choice.text)).size).toBe(question.choices.length)
       seen.add(question.prompt)
       if (step % 2 === 0) {
+        const wrong = question.choices.findIndex((choice) => !choice.correct)
+        const wrongEv = act(round, { type: 'choose', index: wrong })
+        expect(wrongEv.life).toBe(-1)
+        expect(round.state.phase).toBe('ask')
+        expect(round.state.wrongIndices).toEqual([wrong])
         act(round, { type: 'choose', index: question.correctIndex })
         expect(round.state.phase).toBe('correct')
         act(round, { type: 'next' })
       } else {
-        const wrong = question.choices.findIndex((choice) => !choice.correct)
-        act(round, { type: 'choose', index: wrong })
+        act(round, { type: 'timeout' })
         expect(round.state.phase).toBe('reveal')
         expect(round.reveal.text).toBe(question.choices[question.correctIndex].text)
         act(round, { type: 'confirm' })
       }
       expect(round.state.phase).toBe('ask')
+      expect(round.state.wrongIndices).toEqual([])
     }
     expect(seen.size).toBe(5)
   })

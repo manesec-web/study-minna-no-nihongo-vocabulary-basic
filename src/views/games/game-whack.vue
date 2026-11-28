@@ -41,7 +41,7 @@ function tap(index, event) {
   const el = event?.currentTarget
   const res = store.send('quiz.tap', { index })
   const message = res?.ok ? res.result?.event?.message : null
-  if (message === '命中') {
+  if (message === '命中' || message === '完成') {
     hitIndex.value = index
     hitN.value += 1
     fx.floatEl(el, '+10', { tone: 'gold' })
@@ -69,7 +69,7 @@ onBeforeUnmount(() => {
 <template>
   <div class="board">
     <p class="whack-target"><span class="whack-target-label">目標</span>{{ targetText() }}</p>
-    <p class="reaction-progress">剩餘 {{ state.remaining }} 秒</p>
+    <p class="reaction-progress">進度 {{ state.step }}/{{ state.total }} ・ 剩餘 {{ state.remaining }} 秒</p>
     <div class="whack-stage">
       <PhaserStage fill :factory="createWhackScene" :state="snapshot" />
       <div class="whack-grid">

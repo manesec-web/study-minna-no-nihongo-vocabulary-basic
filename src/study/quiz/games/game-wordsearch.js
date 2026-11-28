@@ -56,7 +56,7 @@ function candidateWords(faces) {
     if (len < 2 || len > 7 || !face.zh) continue
     if (seen.has(face.kana)) continue
     seen.add(face.kana)
-    out.push({ kana: face.kana, zh: face.zh })
+    out.push({ kana: face.kana, zh: face.zh, face })
   }
   return out
 }
@@ -134,14 +134,35 @@ function generate(words, rng) {
   return { grid, words: placed.map((p) => words[p.word]) }
 }
 
+function buildBoard(words, usedKana, rng) {
+  const used = new Set(usedKana)
+  const unused = words.filter((w) => !used.has(w.kana))
+  let layout = null
+  if (unused.length >= 5) {
+    for (let attempt = 0; attempt < 12 && !layout; attempt += 1) layout = generate(unused, rng)
+  }
+  for (let attempt = 0; attempt < 12 && !layout; attempt += 1) layout = generate(words, rng)
+  if (!layout) layout = generate(words, () => 0.5)
+  if (layout) {
+    for (const w of layout.words) {
+      if (!used.has(w.kana)) usedKana.push(w.kana)
+    }
+  }
+  return layout
+}
+
 export function create(round, faces, _poolFaces, rng) {
   const words = candidateWords(faces)
-  let layout = null
-  for (let attempt = 0; attempt < 12 && !layout; attempt += 1) layout = generate(words, rng)
+  const usedKana = []
+  const boardTotal = Math.min(3, Math.max(1, Math.ceil(faces.length / 6)))
+  const layout = buildBoard(words, usedKana, rng)
   round.state = {
     layout,
     found: [],
     selStart: null,
+    boardIndex: 0,
+    boardTotal,
+    usedKana,
     phase: 'play',
   }
 }
@@ -170,10 +191,19 @@ export function act(round, action) {
       if (text === kana || text === Array.from(kana).reverse().join('')) {
         state.found.push(w)
         round.streak += 1
-        const done = state.found.length >= state.layout.words.length
-        round.done = done
-        round.cleared = done
-        if (done) return { life: 0, score: 30 + round.streak * 5, clock: 'stop', message: '全部找到' }
+        if (state.found.length >= state.layout.words.length) {
+          state.boardIndex += 1
+          if (state.boardIndex >= state.boardTotal) {
+            round.done = true
+            round.cleared = true
+            state.phase = 'done'
+            return { life: 0, score: 30 + round.streak * 5, clock: 'stop', message: '全部找到' }
+          }
+          state.layout = buildBoard(candidateWords(round.faces), state.usedKana, round.rng)
+          state.found = []
+          state.selStart = null
+          return { life: 0, score: 30 + round.streak * 5, clock: 'reset', message: '完成一輪' }
+        }
         return { life: 0, score: 10 + round.streak * 5, clock: 'reset', message: '找到一個' }
       }
     }
@@ -183,7 +213,11 @@ export function act(round, action) {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    const mistakes = (state.layout?.words ?? [])
+      .filter((_w, i) => !state.found.includes(i))
+      .map((w) => w.face)
+      .filter(Boolean)
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

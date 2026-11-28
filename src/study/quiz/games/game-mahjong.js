@@ -14,7 +14,7 @@
 // sandwiched. Triples are dealt along that sweep in an A B C A B C A B C
 // pattern, so along the solution the tray holds at most six tiles plus the
 // seventh that completes a triple (which is tried before the limit).
-import { shuffled } from './shared.js'
+import { sameRef, shuffled } from './shared.js'
 
 export const usesPool = false
 export const usesRng = true
@@ -297,6 +297,17 @@ export function tileRect(state, tile) {
   }
 }
 
+function trayMistakes(round) {
+  const faces = round.faces ?? []
+  const out = []
+  for (const index of round.state.tray ?? []) {
+    const ref = round.state.tiles?.[index]?.word
+    const face = faces.find((f) => sameRef(f.ref, ref))
+    if (face && !out.some((item) => sameRef(item.ref, face.ref))) out.push(face)
+  }
+  return out
+}
+
 export function act(round, action) {
   const state = round.state
   if (state.phase !== 'play') return { life: 0, score: 0, clock: null, message: null }
@@ -342,7 +353,7 @@ export function act(round, action) {
       round.done = true
       round.cleared = false
       state.phase = 'done'
-      return { life: -1, score: 0, clock: 'stop', message: '托盤滿了' }
+      return { life: -1, score: 0, clock: 'stop', message: '托盤滿了', mistakes: trayMistakes(round) }
     }
     return { life: 0, score: 0, clock: null, message: null }
   }
@@ -350,7 +361,7 @@ export function act(round, action) {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: trayMistakes(round) }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

@@ -88,14 +88,18 @@ function appearMole(round, rng) {
 
 function nextTarget(round, faces, rng) {
   const state = round.state
-  state.targetWord = (state.targetWord + 1 + Math.floor(rng01(rng) * (faces.length - 1))) % faces.length
+  state.targetWord = state.order[state.step % state.order.length]
   state.face = pick(['jp', 'kana'], rng)
   buildHoles(round, faces, rng)
 }
 
 export function create(round, faces, _poolFaces, rng) {
+  const order = shuffled(faces.map((_f, at) => at), rng)
   round.state = {
-    targetWord: 0,
+    order,
+    step: 0,
+    total: faces.length,
+    targetWord: order[0] ?? 0,
     face: 'jp',
     holes: [],
     visibleIndex: -1,
@@ -127,14 +131,31 @@ export function act(round, action) {
       state.visibleIndex = -1
       round.streak += 1
       round.flash = null
+      state.step += 1
+      if (state.step >= state.total) {
+        round.done = true
+        round.cleared = true
+        state.phase = 'done'
+        return { life: 0, score: 15 + round.streak, clock: 'stop', message: '完成' }
+      }
       nextTarget(round, round.faces, round.rng)
       return { life: 0, score: 10 + round.streak, clock: 'reset', message: '命中' }
     }
+    const missed = round.faces[state.targetWord]
     round.streak = 0
     round.flash = 'wrong'
-    state.wrongIndex = action.index
     state.remaining = Math.max(0, state.remaining - 5)
-    return { life: 0, score: 0, clock: null, message: '打錯' }
+    state.step += 1
+    if (state.step >= state.total) {
+      round.done = true
+      round.cleared = true
+      state.phase = 'done'
+      state.wrongIndex = action.index
+      return { life: 0, score: 0, clock: 'stop', message: '打錯', mistakes: [missed] }
+    }
+    nextTarget(round, round.faces, round.rng)
+    state.wrongIndex = action.index
+    return { life: 0, score: 0, clock: null, message: '打錯', mistakes: [missed] }
   }
   if (action.type === 'tick') {
     state.remaining = Math.max(0, state.remaining - 1)
@@ -163,7 +184,7 @@ export function act(round, action) {
     round.done = true
     round.cleared = false
     state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [round.faces[state.targetWord]] }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

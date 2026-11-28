@@ -36,22 +36,50 @@ function shuffled(arr, rng) {
   return shuffle([...arr], rng)
 }
 
+export const MIN_BATCH_WORDS = 10
+export const MAX_BATCH_WORDS = 20
+
 function chunk(items, size) {
   const out = []
   for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size))
   return out
 }
 
+// Split selected words into 10–20 word rounds so every word is consumed while
+// keeping each single mode between 10 and 20 steps (when total >= 10).
+export function partitionBatches(words, rng = Math.random) {
+  if (!words.length) return []
+  const out = []
+  let cursor = 0
+  while (cursor < words.length) {
+    const rem = words.length - cursor
+    if (rem <= MAX_BATCH_WORDS) {
+      out.push(words.slice(cursor))
+      break
+    }
+    const minSize = rem < MIN_BATCH_WORDS + MAX_BATCH_WORDS
+      ? Math.max(MIN_BATCH_WORDS, rem - MAX_BATCH_WORDS)
+      : MIN_BATCH_WORDS
+    const maxSize = rem < MIN_BATCH_WORDS + MAX_BATCH_WORDS
+      ? Math.min(MAX_BATCH_WORDS, rem - MIN_BATCH_WORDS)
+      : MAX_BATCH_WORDS
+    const size = minSize + Math.floor(rng01(rng) * (maxSize - minSize + 1))
+    out.push(words.slice(cursor, cursor + size))
+    cursor += size
+  }
+  return out
+}
+
 // Build the frozen quiz run from the setup and the dictionary. `words` is the
 // shuffled word list (sliced to the requested count), `batches` are the
-// ≤10-word rounds, and `pool` is the ordered concrete-mode list.
+// 10–20-word rounds, and `pool` is the ordered concrete-mode list.
 export function buildQuizRun(library, setup, rng = Math.random) {
   const refs = allRefs(library, setup.lessons)
   const words = shuffled(refs, rng).slice(0, requestedWordCount(setup, refs.length))
   const pool = resolveModePool(setup.modes, setup.random === true)
   return {
     words,
-    batches: chunk(words, 10),
+    batches: partitionBatches(words, rng),
     pool,
     random: setup.random === true,
     roundIndex: -1,
@@ -63,6 +91,7 @@ export function buildQuizRun(library, setup, rng = Math.random) {
     round: null,
     draw: null,
     history: [],
+    mistakes: [],
   }
 }
 
@@ -206,6 +235,7 @@ function advanceQuestion(round, faces, poolFaces, rng, build) {
   round.flash = null
   round.reveal = null
   round.state.chosenIndex = null
+  round.state.wrongIndices = []
   if (round.state.index >= faces.length) {
     round.done = true
     round.cleared = true
@@ -231,7 +261,7 @@ function wrongEvent(round, correctText) {
 // ---------- 1) 選擇題 ----------
 
 function createChoice(round, faces, poolFaces, rng) {
-  round.state = { index: 0, phase: 'ask', question: null, chosenIndex: null }
+  round.state = { index: 0, phase: 'ask', question: null, chosenIndex: null, wrongIndices: [] }
   round.state.question = buildChoice(round, faces, poolFaces, rng, 0)
 }
 
@@ -247,17 +277,18 @@ function actChoice(round, action) {
   if (action.type === 'choose' && state.phase === 'ask') {
     const choice = state.question?.choices?.[action.index]
     if (!choice) return noop()
-    state.chosenIndex = action.index
+    if ((state.wrongIndices ?? []).includes(action.index)) return noop()
     if (choice.correct) {
+      state.chosenIndex = action.index
       round.streak += 1
       round.flash = 'correct'
       state.phase = 'correct'
       return { life: 0, score: 10 + round.streak, clock: 'stop', message: '正確' }
     }
+    state.wrongIndices = [...(state.wrongIndices ?? []), action.index]
     round.streak = 0
     round.flash = 'wrong'
-    state.phase = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '錯誤' }
+    return { life: -1, score: 0, clock: null, message: '錯誤', mistakes: [round.faces[state.index]] }
   }
   if (action.type === 'next' && (state.phase === 'correct' || state.phase === 'wrong')) {
     const done = advanceQuestion(round, round.faces, round.poolFaces, round.rng, (i) =>
@@ -270,7 +301,7 @@ function actChoice(round, action) {
     round.flash = 'wrong'
     state.chosenIndex = null
     state.phase = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '錯誤' }
+    return { life: -1, score: 0, clock: 'stop', message: '錯誤', mistakes: [round.faces[state.index]] }
   }
   return noop()
 }
@@ -354,7 +385,13 @@ function actPairs(round, action) {
       round.streak = 0
       round.reveal = { pair: [firstIndex, secondIndex] }
       round.flash = 'wrong'
-      return { life: -1, score: 0, clock: null, message: '配對失敗' }
+      return {
+        life: -1,
+        score: 0,
+        clock: null,
+        message: '配對失敗',
+        mistakes: [round.faces[first.word], round.faces[card.word]],
+      }
     }
     return noop()
   }
@@ -527,6 +564,7 @@ function createMatch3(round, faces, _poolFaces, rng) {
     score: 0,
     combo: 0,
     clearCount: 0,
+    targetClears: Math.max(MATCH3_WIN_CLEARS, Math.min(MAX_BATCH_WORDS, faces.length)),
     phase: 'drop',
     locked: true,
     pending: [],
@@ -549,7 +587,7 @@ function actMatch3(round, action) {
       state.pending = []
       state.locked = false
       state.phase = 'play'
-      if (state.clearCount >= MATCH3_WIN_CLEARS) {
+      if (state.clearCount >= state.targetClears) {
         round.done = true
         round.cleared = true
         return { life: 0, score: 0, clock: 'stop', message: '完成' }
@@ -600,7 +638,10 @@ function actMatch3(round, action) {
       round.streak = 0
       state.combo = 0
       round.flash = 'wrong'
-      return { life: -1, score: 0, clock: null, message: '無法消除' }
+      const mistakes = first.word === cell.word
+        ? [round.faces[first.word]]
+        : [round.faces[first.word], round.faces[cell.word]]
+      return { life: -1, score: 0, clock: null, message: '無法消除', mistakes }
     }
 
     if (state.selected.length >= 3) {
@@ -872,7 +913,15 @@ function actConnect(round, action) {
     round.streak = 0
     round.reveal = { pair: [firstIndex, action.index] }
     round.flash = 'wrong'
-    return { life: -1, score: 0, clock: null, message: '無法連線' }
+    return {
+      life: -1,
+      score: 0,
+      clock: null,
+      message: '無法連線',
+      mistakes: first.word === cell.word
+        ? [round.faces[first.word]]
+        : [round.faces[first.word], round.faces[cell.word]],
+    }
   }
   if (action.type === 'timeout') {
     round.done = true
@@ -893,6 +942,8 @@ function createBoss(round, faces, poolFaces, rng) {
     question: null,
     modifier: null,
     chosenIndex: null,
+    wrongIndices: [],
+    wrongCount: 0,
   }
   round.state.question = buildBoss(round, faces, poolFaces, rng, 0)
   round.state.modifier = bossModifier(round.state.index)
@@ -927,8 +978,9 @@ function actBoss(round, action) {
   if (action.type === 'choose' && state.phase === 'ask') {
     const choice = state.question?.choices?.[action.index]
     if (!choice) return noop()
-    state.chosenIndex = action.index
+    if ((state.wrongIndices ?? []).includes(action.index)) return noop()
     if (choice.correct) {
+      state.chosenIndex = action.index
       round.streak += 1
       const crit = round.streak >= 3 ? 2 : 1
       state.hp = Math.max(0, state.hp - crit)
@@ -942,10 +994,11 @@ function actBoss(round, action) {
       }
       return { life: 0, score: 20 * crit, clock: 'stop', message: `造成 ${crit} 點傷害` }
     }
+    state.wrongIndices = [...(state.wrongIndices ?? []), action.index]
+    state.wrongCount = (state.wrongCount ?? 0) + 1
     round.streak = 0
     round.flash = 'wrong'
-    state.phase = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '錯誤' }
+    return { life: -1, score: 0, clock: null, message: '錯誤', mistakes: [round.faces[state.index]] }
   }
   if (action.type === 'next' && (state.phase === 'correct' || state.phase === 'wrong')) {
     if (state.index + 1 >= round.faces.length) {
@@ -956,6 +1009,7 @@ function actBoss(round, action) {
     }
     state.index += 1
     state.chosenIndex = null
+    state.wrongIndices = []
     state.modifier = bossModifier(state.index)
     setBossClock(round)
     state.question = buildBoss(round, round.faces, round.poolFaces, round.rng, state.index)
@@ -967,7 +1021,7 @@ function actBoss(round, action) {
     round.flash = 'wrong'
     state.chosenIndex = null
     state.phase = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '錯誤' }
+    return { life: -1, score: 0, clock: 'stop', message: '錯誤', mistakes: [round.faces[state.index]] }
   }
   return noop()
 }
@@ -977,14 +1031,25 @@ createBoss.usesPool = true
 // ---------- 6) 記憶順序 ----------
 
 // Each group is three words. The round opens with a single face-down pile at
-// the bottom; one tap deals the three cards into three slots one by one, a 2s
-// countdown holds them readable, then the player places the three 中文 meanings
-// into the slots. All three are graded together when the third slot is filled.
+// the bottom; one tap deals the three cards into three slots one by one, a 3s
+// countdown holds them readable before flipping them over, then the player places
+// the three 中文 meanings into the slots. All three are graded together when the
+// third slot is filled.
 
 const MEMORY_OPTION_COUNT = 6
 
 function memoryGroups(faces, rng) {
-  return chunk(shuffled(faces.map((_face, at) => at), rng), 3)
+  const indices = faces.map((_face, at) => at)
+  const groups = chunk(shuffled(indices, rng), 3)
+  const last = groups[groups.length - 1]
+  if (last && last.length < 3 && faces.length >= 3) {
+    const others = shuffled(
+      indices.filter((at) => !last.includes(at)),
+      rng,
+    )
+    while (last.length < 3 && others.length > 0) last.push(others.shift())
+  }
+  return groups
 }
 
 function startMemoryGroup(round, faces, rng) {
@@ -1047,34 +1112,22 @@ function gradeMemoryGroup(round, timeout = false) {
   }
   round.streak = 0
   round.flash = 'wrong'
-  return { life: -1, score: 0, clock: 'stop', message: timeout ? '時間到' : '記憶錯誤' }
+  const mistakes = state.slots.filter((s) => !s.correct).map((s) => round.faces[s.word])
+  return { life: -1, score: 0, clock: 'stop', message: timeout ? '時間到' : '記憶錯誤', mistakes }
 }
 
 function afterMemoryCheck(round) {
   const state = round.state
   const allCorrect = state.slots.every((slot) => slot.correct)
-  if (allCorrect) {
-    if (state.groupIndex + 1 >= state.groups.length) {
-      round.done = true
-      round.cleared = true
-      state.phase = 'done'
-      return { life: 0, score: 0, clock: 'stop', message: '記憶完成' }
-    }
-    state.groupIndex += 1
-    startMemoryGroup(round, round.faces, round.rng)
-    return { life: 0, score: 0, clock: null, message: '本組完成' }
+  if (state.groupIndex + 1 >= state.groups.length) {
+    round.done = true
+    round.cleared = true
+    state.phase = 'done'
+    return { life: 0, score: 0, clock: 'stop', message: '記憶完成' }
   }
-  // Retry the same group: clear the placements and re-enable the options. The
-  // player just saw which slots were correct, so the words need no re-deal.
-  for (const slot of state.slots) {
-    slot.placed = -1
-    slot.correct = null
-  }
-  for (const choice of state.choices) choice.used = false
-  state.phase = 'ask'
-  round.flash = null
-  round.reveal = null
-  return { life: 0, score: 0, clock: round.clockSeconds > 0 ? 'start' : null, message: '再試一次' }
+  state.groupIndex += 1
+  startMemoryGroup(round, round.faces, round.rng)
+  return { life: 0, score: 0, clock: null, message: allCorrect ? '本組完成' : '下一組' }
 }
 
 function actMemory(round, action) {
@@ -1199,7 +1252,7 @@ function actSpell(round, action) {
     round.reveal = { text: state.target.join('') }
     round.flash = 'wrong'
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '拼字錯誤' }
+    return { life: -1, score: 0, clock: 'stop', message: '拼字錯誤', mistakes: [round.faces[state.index]] }
   }
   if (action.type === 'tap' && state.phase === 'reveal') {
     // Tapping a placed tile in reveal is ignored; the 確定 button advances.
@@ -1234,7 +1287,7 @@ function actSpell(round, action) {
     round.reveal = { text: state.target.join('') }
     round.flash = 'wrong'
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [round.faces[state.index]] }
   }
   return noop()
 }
@@ -1311,7 +1364,7 @@ function actReaction(round, action) {
     // Keep the same board so the wrong judgement is stable; the red frame
     // clears when the player finally hits the correct card and the board
     // rebuilds for the next question.
-    return { life: -1, score: 0, clock: null, message: '打錯' }
+    return { life: -1, score: 0, clock: null, message: '打錯', mistakes: [round.faces[state.target.word]] }
   }
   if (action.type === 'timeout') {
     if (state.hit >= state.total) {
@@ -1322,7 +1375,7 @@ function actReaction(round, action) {
     round.done = true
     round.cleared = false
     round.flash = 'wrong'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到' }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [round.faces[state.target.word]] }
   }
   return noop()
 }
@@ -1381,7 +1434,13 @@ function actColumns(round, action) {
     round.streak = 0
     round.flash = 'wrong'
     state.leftSelected = -1
-    return { life: -1, score: 0, clock: null, message: '配對失敗' }
+    return {
+      life: -1,
+      score: 0,
+      clock: null,
+      message: '配對失敗',
+      mistakes: [round.faces[leftCard.word], round.faces[rightCard.word]],
+    }
   }
   if (action.type === 'timeout') {
     round.done = true

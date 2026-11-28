@@ -55,16 +55,17 @@ function keyFor(mode, state) {
       return `whack:${state?.turn ?? 0}`
     case 'mahjong':
       return `mahjong:${countClearedMahjong(state)}`
+    case 'crossword':
+      return `crossword:${state?.boardIndex ?? 0}`
     case 'wordsearch':
-      return `wordsearch:${(state?.found ?? []).length}`
+      return `wordsearch:${state?.boardIndex ?? 0}:${(state?.found ?? []).length}`
+    case 'wordle':
+    case 'hangman':
+    case 'spottypo':
+      return `${mode}:${state?.index ?? 0}`
     case 'columns':
     case 'pairs':
-    case 'wordle':
-    case 'crossword':
-    case 'hangman':
       return `${mode}:board`
-    case 'spottypo':
-      return `${mode}:q`
     default:
       return `${mode}:board`
   }

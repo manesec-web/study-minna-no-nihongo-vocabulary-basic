@@ -302,13 +302,13 @@ try {
   // The 10s 提示 button: it must appear only after the actionable clock has run.
   check('the hint button is hidden before 10s', (await page.locator('.quiz-hint-button').count()) === 0)
   await page.waitForSelector('.quiz-hint-button', { timeout: 12000 })
-  const hintLabel = (await page.locator('.quiz-hint-button').textContent()).trim()
-  check('the hint button appears after 10s and reads 提示', hintLabel === '提示', hintLabel)
+  const hintLabel = await page.locator('.quiz-hint-button').getAttribute('aria-label')
+  check('the hint button appears after 10s with aria-label 提示', hintLabel === '提示', hintLabel)
   await page.locator('.quiz-hint-button').click()
   await wait(120)
   check('pressing 提示 highlights the correct choice', (await page.locator('.quiz-play .choice--hint').count()) === 1)
 
-  await page.locator('.quiz-play .icon-button').click()
+  await page.locator('.quiz-play .icon-button[aria-label="返回"]').click()
   await page.waitForSelector('.home-actions', { timeout: 5000 })
   check('quiz play back returns home', (await page.locator('.home-actions').count()) === 1)
 
@@ -329,13 +329,13 @@ try {
   await page.locator('.draw-card').first().click()
   await page.waitForSelector('.quiz-round', { timeout: 9000 })
   check('tapping a draw card enters the drawn mode', (await page.locator('.quiz-round').count()) === 1)
-  const drawnMode = (await page.locator('.quiz-mode-label').textContent()).trim()
+  const drawnMode = (await page.locator('.quiz-play .bar-title').textContent()).trim()
   check(
     'the drawn mode is a concrete mode, not the 隨機模式 lobby label',
     drawnMode.length > 0 && drawnMode !== '隨機模式',
     drawnMode,
   )
-  await page.locator('.quiz-play .icon-button').click()
+  await page.locator('.quiz-play .icon-button[aria-label="返回"]').click()
   await page.waitForSelector('.home-actions', { timeout: 5000 })
   check('quiz play back returns home after the draw', (await page.locator('.home-actions').count()) === 1)
 
@@ -364,7 +364,7 @@ try {
   }
 
   async function quizBackHome() {
-    await page.locator('.quiz-play .icon-button').click()
+    await page.locator('.quiz-play .icon-button[aria-label="返回"]').click()
     await page.waitForSelector('.home-actions', { timeout: 5000 })
   }
 
@@ -600,31 +600,31 @@ try {
       const text = document.querySelector(sel)
       return text ? text.getBoundingClientRect().left : null
     }, selector)
-  const pickedState = () =>
-    page.evaluate(() => {
-      const picked = document.querySelector('.choice--picked-wrong, .choice--picked-correct')
+  const pickedState = (selector = '.choice--picked-wrong, .choice--picked-correct') =>
+    page.evaluate((sel) => {
+      const picked = document.querySelector(sel)
       const mark = picked?.querySelector('.choice-mark') ?? null
       const text = picked?.querySelector('.choice-text') ?? null
       return {
+        disabled: Boolean(picked?.disabled),
         mark: mark ? mark.textContent.trim() : null,
         markHidden: mark ? mark.getAttribute('aria-hidden') : null,
         textLeft: text ? text.getBoundingClientRect().left : null,
         reveal: document.querySelectorAll('.quiz-reveal').length,
         markText: mark ? mark.textContent : null,
       }
-    })
+    }, selector)
   await seedQuizAndStart('boss', [16])
   const bossWidthBefore = await page.evaluate(() => document.querySelector('.hp-fill')?.getBoundingClientRect().width ?? null)
   const bossWrongLabelBefore = await textLeftOf('.choice[data-correct="false"] .choice-text')
-  const bossWrongAt = Date.now()
   await page.locator('.choice[data-correct="false"]').first().click()
   await wait(300)
   const bossWidthAfterWrong = await page.evaluate(() => document.querySelector('.hp-fill')?.getBoundingClientRect().width ?? null)
   check('boss wrong answer does not widen the HP bar', bossWidthBefore !== null && bossWidthAfterWrong !== null && bossWidthAfterWrong <= bossWidthBefore + 1, `${bossWidthBefore} -> ${bossWidthAfterWrong}`)
-  const bossWrong = await pickedState()
+  const bossWrong = await pickedState('.choice--picked-wrong')
   check(
-    'boss wrong mark is the ✗ icon alone, hidden from assistive tech, with no 確定 step',
-    bossWrong.mark === '✗' && bossWrong.markHidden === 'true' && bossWrong.reveal === 0 && !/正確|錯誤/.test(bossWrong.markText ?? ''),
+    'boss wrong mark is the ✗ icon alone, disables the picked choice, and stays on the question for retry',
+    bossWrong.mark === '✗' && bossWrong.disabled && bossWrong.markHidden === 'true' && bossWrong.reveal === 0 && !/正確|錯誤/.test(bossWrong.markText ?? ''),
     JSON.stringify(bossWrong),
   )
   check(
@@ -632,13 +632,6 @@ try {
     bossWrongLabelBefore !== null && bossWrong.textLeft !== null && Math.abs(bossWrong.textLeft - bossWrongLabelBefore) < 0.5,
     `${bossWrongLabelBefore} -> ${bossWrong.textLeft}`,
   )
-  await page.waitForFunction(
-    () => !document.querySelector('.choice--picked-wrong') && Boolean(document.querySelector('.choice[data-correct="true"]')),
-    null,
-    { timeout: 6000 },
-  )
-  const bossWrongHoldMs = Date.now() - bossWrongAt
-  check('boss moves to the next question by itself ~3s after a wrong answer', bossWrongHoldMs >= 2000 && bossWrongHoldMs <= 5000, `${bossWrongHoldMs}ms`)
 
   const bossCorrectLabelBefore = await textLeftOf('.choice[data-correct="true"] .choice-text')
   const bossCorrectAt = Date.now()
@@ -646,7 +639,7 @@ try {
   await wait(150)
   const bossWidthAfterCorrect = await page.evaluate(() => document.querySelector('.hp-fill')?.getBoundingClientRect().width ?? null)
   check('boss correct answer narrows the HP bar', bossWidthBefore !== null && bossWidthAfterCorrect !== null && bossWidthAfterCorrect < bossWidthBefore, `${bossWidthBefore} -> ${bossWidthAfterCorrect}`)
-  const bossCorrect = await pickedState()
+  const bossCorrect = await pickedState('.choice--picked-correct')
   check(
     'boss correct mark is the ✓ icon alone and does not move the label',
     bossCorrect.mark === '✓' && bossCorrect.markHidden === 'true' && !/正確|錯誤/.test(bossCorrect.markText ?? '') && bossCorrect.reveal === 0 &&
@@ -701,8 +694,8 @@ try {
   }
   await quizBackHome()
 
-  // 記憶順序: a bottom pile, tap to deal three slots, 2s countdown, then six
-  // Chinese options placed into the slots one by one.
+  // 記憶順序: a bottom pile, tap to deal three slots from the pile, 3s countdown
+  // then flip face-down, then six Chinese options placed into the slots one by one.
   await seedQuizAndStart('memory', [16])
   const memoryStack = await page.evaluate(() => ({
     slots: document.querySelectorAll('.memory-slot').length,
@@ -712,14 +705,17 @@ try {
   check('memory opens with three slots and a bottom pile', memoryStack.slots === 3 && memoryStack.pile === 1 && memoryStack.pileCards === 3, JSON.stringify(memoryStack))
   check('memory has no 記住了 button', (await page.locator('.quiz-begin').count()) === 0)
   await page.locator('.memory-pile').click()
-  await wait(1600)
+  await wait(1500)
   const memoryReveal = await page.evaluate(() => ({
     countdown: document.querySelectorAll('.memory-countdown').length,
     readable: Array.from(document.querySelectorAll('.memory-slot-front')).filter((el) => el.textContent.trim().length > 0).length,
   }))
-  check('memory reveals three readable words then shows the 2s countdown', memoryReveal.countdown === 1 && memoryReveal.readable === 3, JSON.stringify(memoryReveal))
-  await wait(2200)
-  check('memory shows six Chinese options after the countdown', (await page.locator('.memory-options .choice').count()) === 6)
+  check('memory reveals three readable words then shows the 3s countdown', memoryReveal.countdown === 1 && memoryReveal.readable === 3, JSON.stringify(memoryReveal))
+  await wait(1800)
+  const memoryStillCounting = await page.locator('.memory-countdown').count()
+  check('memory holds the words for the full 3s countdown before flipping', memoryStillCounting === 1, `countdown=${memoryStillCounting}`)
+  await page.waitForSelector('.memory-options .choice', { timeout: 3000 })
+  check('memory shows six Chinese options after the 3s flip', (await page.locator('.memory-options .choice').count()) === 6)
   for (let i = 0; i < 3; i += 1) {
     const choice = page.locator('.memory-options .choice:not([disabled])').first()
     if ((await choice.count()) > 0) {
@@ -1046,22 +1042,39 @@ try {
   )
   await quizBackHome()
 
-  // 猜假名 / 五十音劊子手: a 6×6 pad — 36 unique keys in 6 columns.
+  // 猜假名 / 五十音劊子手: 5-column 50-on layout + right-hand mode switches.
   for (const mode of ['wordle', 'hangman']) {
     await seedQuizAndStart(mode, allLessons)
     const pad = await page.evaluate(() => {
       const pad = document.querySelector('.wordle-pad')
       const keys = Array.from(document.querySelectorAll('.wordle-pad .wordle-key')).map((el) => el.textContent.trim())
-      const first = document.querySelector('.wordle-pad .wordle-key').getBoundingClientRect()
+      const modes = Array.from(document.querySelectorAll('.kana-pad-modes .kana-pad-mode-label')).map((el) => el.textContent.trim())
       return {
-        keys: keys.length,
-        unique: new Set(keys).size,
+        first10: keys.slice(0, 10).join(''),
         cols: getComputedStyle(pad).gridTemplateColumns.split(' ').length,
-        keyW: Math.round(first.width),
+        modes,
         noOverflow: document.documentElement.scrollWidth <= window.innerWidth,
       }
     })
-    check(`${mode} pad is 6×6: 36 unique keys, 6 columns, wide keys, no overflow`, pad.keys === 36 && pad.unique === 36 && pad.cols === 6 && pad.keyW >= 44 && pad.noOverflow, JSON.stringify(pad))
+    await page.locator('.kana-pad-modes .kana-pad-mode', { hasText: '切換片假名' }).click()
+    const kataFirst5 = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.wordle-pad .wordle-key')).slice(0, 5).map((el) => el.textContent.trim()).join(''),
+    )
+    await page.locator('.kana-pad-modes .kana-pad-mode', { hasText: '切換小寫' }).click()
+    const smallKataFirst5 = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('.wordle-pad .wordle-key')).slice(0, 5).map((el) => el.textContent.trim()).join(''),
+    )
+    check(
+      `${mode} pad is 5-column 50-on with mode switches`,
+      pad.cols === 5 &&
+        pad.first10 === 'あいうえおかきくけこ' &&
+        pad.modes.includes('切換片假名') &&
+        pad.modes.includes('切換小寫') &&
+        kataFirst5 === 'アイウエオ' &&
+        smallKataFirst5 === 'ァィゥェォ' &&
+        pad.noOverflow,
+      JSON.stringify({ ...pad, kataFirst5, smallKataFirst5 }),
+    )
     await quizBackHome()
   }
 

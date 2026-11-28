@@ -152,7 +152,7 @@ describe('quiz round interactions', () => {
     expect(round.state.phase).toBe('ask')
   })
 
-  it('a wrong choice deducts a life and continues with quiz.next', () => {
+  it('a wrong choice deducts a life, disables that option for retry, and advances after retrying correctly', () => {
     const reg = makeRegistry()
     const session = quizSession({ modes: ['choice'], lives: 3 })
     reg.dispatch(session, 'quiz.start')
@@ -160,8 +160,11 @@ describe('quiz round interactions', () => {
     const wrong = (round.state.question.correctIndex + 1) % round.state.question.choices.length
     reg.dispatch(session, 'quiz.choose', { index: wrong })
     expect(session.quiz.run.lives).toBe(2)
-    expect(round.state.phase).toBe('wrong')
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
 
+    reg.dispatch(session, 'quiz.choose', { index: round.state.question.correctIndex })
+    expect(round.state.phase).toBe('correct')
     reg.dispatch(session, 'quiz.next')
     expect(round.state.phase).toBe('ask')
     expect(round.state.index).toBe(1)
@@ -202,6 +205,19 @@ describe('quiz round interactions', () => {
     }
     expect(session.quiz.run.phase).toBe('over')
     expect(session.quiz.run.reason).toBe('cleared')
+    expect(session.quiz.run.mistakes).toEqual([])
+  })
+
+  it('records missed words into run.mistakes across the run', () => {
+    const reg = makeRegistry()
+    const session = quizSession({ modes: ['choice'], lives: 3, count: 'all' })
+    reg.dispatch(session, 'quiz.start')
+    const round = session.quiz.run.round
+    const wrong = (round.state.question.correctIndex + 1) % round.state.question.choices.length
+    reg.dispatch(session, 'quiz.choose', { index: wrong })
+    expect(session.quiz.run.mistakes.length).toBe(1)
+    expect(session.quiz.run.mistakes[0].count).toBe(1)
+    expect(session.quiz.run.mistakes[0].ref).toEqual(round.faces[0].ref)
   })
 })
 

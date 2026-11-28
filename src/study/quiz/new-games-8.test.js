@@ -168,25 +168,44 @@ describe('eight new quiz modes', () => {
     expect(round.cleared).toBe(true)
   })
 
-  it('kanatrap reuses a small pool so a round still holds 10 questions', () => {
-    const round = createRound('kanatrap', refs(2), lib(2), refs(2), zeroRandom, 0)
-    expect(round.state.total).toBe(10)
-    expect(round.state.questions.length).toBe(10)
-    expect(new Set(round.state.questions.map((q) => q.prompt)).size).toBe(2)
+  it('kanatrap scales to batch size when > 10 and still holds 10 for smaller batches', () => {
+    const small = createRound('kanatrap', refs(2), lib(2), refs(2), zeroRandom, 0)
+    expect(small.state.total).toBe(10)
+    expect(small.state.questions.length).toBe(10)
+    expect(new Set(small.state.questions.map((q) => q.prompt)).size).toBe(2)
+
+    const largeRefs = Array.from({ length: 14 }, (_v, i) => ({ lesson: 1, index: i % WORDS.length }))
+    const large = createRound('kanatrap', largeRefs, lib(), largeRefs, zeroRandom, 0)
+    expect(large.state.total).toBe(14)
+    expect(large.state.questions.length).toBe(14)
   })
 
-  it('kanatrap wrong answer reveals, costs a life, and the round goes on to 10', () => {
+  it('kanatrap wrong answer disables the picked choice for retry, and timeout reveals', () => {
     const round = createRound('kanatrap', refs(6), lib(), refs(6), seqRandom([0.1, 0.4, 0.7, 0.2, 0.5, 0.8, 0.3, 0.6]), 0)
     const wrong = round.state.options.findIndex((option) => option !== round.state.correct)
     const event = act(round, { type: 'choose', index: wrong })
     expect(event.life).toBe(-1)
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
+    expect(round.done).toBe(false)
+
+    // Repeat click on disabled option is ignored; choosing the right one succeeds.
+    expect(act(round, { type: 'choose', index: wrong }).life).toBe(0)
+    act(round, { type: 'choose', index: round.state.options.indexOf(round.state.correct) })
+    expect(round.state.phase).toBe('correct')
+    act(round, { type: 'next' })
+    expect(round.state.index).toBe(1)
+    expect(round.state.wrongIndices).toEqual([])
+
+    // Timeout still triggers reveal and advances on confirm.
+    const timeoutEv = act(round, { type: 'timeout' })
+    expect(timeoutEv.life).toBe(-1)
     expect(round.state.phase).toBe('reveal')
     expect(round.reveal.text).toBe(round.state.correct)
-    expect(round.done).toBe(false)
     act(round, { type: 'confirm' })
-    expect(round.state.index).toBe(1)
-    expect(round.state.phase).toBe('ask')
-    for (let i = 1; i < 10; i += 1) {
+    expect(round.state.index).toBe(2)
+
+    for (let i = 2; i < 10; i += 1) {
       act(round, { type: 'choose', index: round.state.options.indexOf(round.state.correct) })
       act(round, { type: 'next' })
     }
@@ -194,26 +213,35 @@ describe('eight new quiz modes', () => {
     expect(round.cleared).toBe(true)
   })
 
-  it('sushi converts romaji and consumes an exact reading', () => {
-    expect(romajiToHiragana('tabemasu')).toBe('たべます')
-    const round = createRound('sushi', refs(6), lib(), refs(6), zeroRandom, 0)
-    const word = round.state.queue[0]
-    act(round, { type: 'input', value: word.kana })
-    const event = act(round, { type: 'submit' })
-    expect(event.score).toBeGreaterThan(0)
-    expect(round.state.hit).toBe(1)
-  })
-
-  it('spottypo has exactly one changed reading', () => {
+  it('spottypo plays faces.length questions, disables wrong cards for retry, and advances on timeout confirm', () => {
     const round = createRound('spottypo', refs(10), lib(), refs(10), zeroRandom, 0)
+    expect(round.state.total).toBe(10)
     expect(round.state.cards.length).toBe(6)
     const event = act(round, { type: 'tap', index: round.state.oddIndex })
     expect(event.life).toBe(0)
     expect(event.score).toBeGreaterThan(0)
+    expect(round.state.index).toBe(1)
+    expect(round.done).toBe(false)
+
+    const wrong = (round.state.oddIndex + 1) % 6
+    const wrongEv = act(round, { type: 'tap', index: wrong })
+    expect(wrongEv.life).toBe(-1)
+    expect(round.state.phase).toBe('ask')
+    expect(round.state.wrongIndices).toEqual([wrong])
+
+    act(round, { type: 'tap', index: round.state.oddIndex })
+    expect(round.state.index).toBe(2)
+    expect(round.state.wrongIndices).toEqual([])
+
+    act(round, { type: 'timeout' })
+    expect(round.state.phase).toBe('reveal')
+    act(round, { type: 'confirm' })
+    expect(round.state.index).toBe(3)
   })
 
-  it('wordsearch hides five words and can find them by line', () => {
+  it('wordsearch hides five words and scales 1–3 boards per round', () => {
     const round = createRound('wordsearch', refs(10), lib(), refs(10), zeroRandom, 0)
+    expect(round.state.boardTotal).toBe(2)
     expect(round.state.layout).toBeTruthy()
     expect(round.state.layout.grid.length).toBe(49)
     expect(round.state.layout.words.length).toBe(5)
@@ -222,6 +250,16 @@ describe('eight new quiz modes', () => {
       const pair = findLine(round.state.layout.grid, word.kana)
       expect(pair, `word ${word.kana} not placed`).not.toBeNull()
     }
+    // Clear board 0 -> advances to board 1; clear board 1 -> finishes round.
+    for (let b = 0; b < 2; b += 1) {
+      for (const word of [...round.state.layout.words]) {
+        const pair = findLine(round.state.layout.grid, word.kana)
+        act(round, { type: 'tap', index: pair[0] })
+        act(round, { type: 'tap', index: pair[1] })
+      }
+    }
+    expect(round.done).toBe(true)
+    expect(round.cleared).toBe(true)
   })
 
   it('snake prevents an instant reversal', () => {
@@ -233,11 +271,24 @@ describe('eight new quiz modes', () => {
     expect(round.state.pendingDir).toBe('up')
   })
 
-  it('hangman reveals letters and ignores repeated guesses', () => {
+  it('hangman plays faces.length words, reveals letters, and advances on win or confirm', () => {
     const round = createRound('hangman', refs(6), lib(), refs(6), zeroRandom, 0)
-    const target = round.state.target
-    for (const ch of new Set(target)) {
+    expect(round.state.total).toBe(6)
+    for (const ch of new Set(round.state.target)) {
       act(round, { type: 'input', value: ch })
+    }
+    expect(round.state.index).toBe(1)
+    expect(round.done).toBe(false)
+
+    // Exhausting maxWrong enters reveal; confirm advances.
+    const wrongChars = round.state.pad.filter((ch) => !round.state.target.includes(ch)).slice(0, round.state.maxWrong)
+    for (const ch of wrongChars) act(round, { type: 'input', value: ch })
+    expect(round.state.phase).toBe('reveal')
+    act(round, { type: 'confirm' })
+    expect(round.state.index).toBe(2)
+
+    for (let w = 2; w < 6; w += 1) {
+      for (const ch of new Set(round.state.target)) act(round, { type: 'input', value: ch })
     }
     expect(round.done).toBe(true)
     expect(round.cleared).toBe(true)
