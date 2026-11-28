@@ -47,6 +47,23 @@ export function isValidMeasurementId(value) {
   return normalizeMeasurementId(value) !== null
 }
 
+const LOCAL_HOSTS = new Set(['localhost', '127.0.0.1', '::1', '[::1]'])
+
+export function isLocalHost(hostnameOrHref) {
+  if (typeof hostnameOrHref !== 'string') return false
+  const trimmed = hostnameOrHref.trim()
+  if (trimmed === '') return false
+  let host = trimmed
+  if (trimmed.includes('://')) {
+    try {
+      host = new URL(trimmed).hostname
+    } catch {
+      return false
+    }
+  }
+  return LOCAL_HOSTS.has(host.toLowerCase())
+}
+
 // `home` carries the site title alone; every other screen names itself first.
 export function pageTitle(screen) {
   if (screen === 'home') return SITE_TITLE

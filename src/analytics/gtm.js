@@ -9,6 +9,7 @@
 // with `send_page_view: false`. Every screen change then sends one GA4 page
 // view. An empty ID loads nothing.
 import {
+  isLocalHost,
   normalizeContainerId,
   normalizeMeasurementId,
   pageViewPayload,
@@ -38,8 +39,13 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
     return true
   }
 
+  function isLocal() {
+    return isLocalHost(win?.location?.hostname || win?.location?.href || '')
+  }
+
   // Load one container, once. An invalid ID loads nothing.
   function load(containerId) {
+    if (isLocal()) return false
     const id = normalizeContainerId(containerId)
     if (!id || !doc || !doc.head) return false
     if (loaded.has(id)) return false
@@ -57,6 +63,7 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
   // page view stays the landing one, and the site's own events are the only
   // page views after it.
   function loadTag(measurementId) {
+    if (isLocal()) return false
     const id = normalizeMeasurementId(measurementId)
     if (!id) return false
     const layer = dataLayer()
@@ -86,7 +93,7 @@ export function createGtm({ window: win = globalThis.window, document: doc = glo
     push(payload)
     if (tags.size === 0) return false
     if (screenName === 'loading') return false
-    if (screenName === 'home' && !landed) {
+    if (screenName === 'home' && !landed && loaded.size > 0) {
       landed = true
       return false
     }

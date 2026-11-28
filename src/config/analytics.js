@@ -9,6 +9,6 @@
 //           per-screen page views to it.
 //
 // An empty string disables that ID: the container or the GA4 measurement tag
-// is then not loaded at all. Both ship empty until the user supplies values.
-export const GTM_ID = ''
-export const GA4_ID = ''
+// is then not loaded at all. GA4 Stream ID: 16436246982.
+export const GTM_ID = 'GTM-TWMLJCSK'
+export const GA4_ID = 'G-JS25JWJVT2'

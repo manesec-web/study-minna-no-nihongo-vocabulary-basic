@@ -82,6 +82,25 @@ describe('gtag.js measurement', () => {
     expect(scripts).toHaveLength(0)
     expect(gtagCalls).toHaveLength(0)
   })
+
+  it('skips loading GTM and GA4 on localhost and 127.0.0.1', () => {
+    for (const [hostname, href] of [
+      ['localhost', 'http://localhost:5173/study-minna-no-nihongo-vocabulary-basic/'],
+      ['127.0.0.1', 'http://127.0.0.1:5199/study-minna-no-nihongo-vocabulary-basic/'],
+    ]) {
+      const { win, doc, scripts, gtagCalls } = fakeDom(href)
+      win.location.hostname = hostname
+      const gtm = createGtm({ window: win, document: doc })
+      expect(gtm.load('GTM-TWMLJCSK')).toBe(false)
+      expect(gtm.loadTag('G-JS25JWJVT2')).toBe(false)
+      expect(win.dataLayer).toBeUndefined()
+      expect(scripts).toHaveLength(0)
+      expect(gtagCalls).toHaveLength(0)
+      expect(gtm.screen('home')).toBe(false)
+      expect(gtm.screen('picker')).toBe(false)
+      expect(gtagCalls).toHaveLength(0)
+    }
+  })
 })
 
 describe('per-screen tracking', () => {
@@ -106,12 +125,32 @@ describe('per-screen tracking', () => {
   it('leaves the loading screen and the first home to the container', () => {
     const { win, doc, gtagCalls } = fakeDom()
     const gtm = createGtm({ window: win, document: doc })
+    gtm.load('GTM-ABC123')
     gtm.loadTag('G-ABC12345')
     const before = gtagCalls.length
     gtm.screen('loading')
     gtm.screen('home')
     expect(gtagCalls).toHaveLength(before)
-    expect(win.dataLayer.map((entry) => entry.screen_name)).toEqual(['loading', 'home'])
+    expect(win.dataLayer.map((entry) => entry.screen_name).filter(Boolean)).toEqual(['loading', 'home'])
+  })
+
+  it('reports the first home page view when gtag.js runs standalone without GTM', () => {
+    const { win, doc, gtagCalls } = fakeDom()
+    const gtm = createGtm({ window: win, document: doc })
+    gtm.loadTag('G-ABC12345')
+    const before = gtagCalls.length
+    expect(gtm.screen('loading')).toBe(false)
+    expect(gtm.screen('home')).toBe(true)
+    expect(gtagCalls).toHaveLength(before + 1)
+    expect(gtagCalls.at(-1)).toEqual([
+      'event',
+      'page_view',
+      {
+        screen_name: 'home',
+        page_title: '大家の單詞',
+        page_location: 'https://example.com/study-minna-no-nihongo-vocabulary-basic/#/home',
+      },
+    ])
   })
 
   it('reports a later return to home', () => {

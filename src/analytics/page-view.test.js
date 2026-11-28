@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   SCREEN_TITLES,
   SITE_TITLE,
+  isLocalHost,
   isValidContainerId,
   isValidMeasurementId,
   normalizeContainerId,
@@ -20,9 +21,9 @@ describe('repo analytics config', () => {
     expect(GA4_ID === '' || isValidMeasurementId(GA4_ID)).toBe(true)
   })
 
-  it('ships both IDs empty', () => {
-    expect(GTM_ID).toBe('')
-    expect(GA4_ID).toBe('')
+  it('ships the configured GTM and GA4 IDs', () => {
+    expect(GTM_ID).toBe('GTM-TWMLJCSK')
+    expect(GA4_ID).toBe('G-JS25JWJVT2')
   })
 })
 
@@ -52,6 +53,24 @@ describe('measurement ID', () => {
     expect(normalizeMeasurementId('G-')).toBeNull()
     expect(normalizeMeasurementId('GTM-ABC123')).toBeNull()
     expect(normalizeMeasurementId(42)).toBeNull()
+  })
+})
+
+describe('local host detection', () => {
+  it('matches localhost, 127.0.0.1, and loopback URLs', () => {
+    expect(isLocalHost('localhost')).toBe(true)
+    expect(isLocalHost('LOCALHOST')).toBe(true)
+    expect(isLocalHost('127.0.0.1')).toBe(true)
+    expect(isLocalHost('::1')).toBe(true)
+    expect(isLocalHost('http://localhost:5173/study-minna-no-nihongo-vocabulary-basic/')).toBe(true)
+    expect(isLocalHost('http://127.0.0.1:5199/study-minna-no-nihongo-vocabulary-basic/')).toBe(true)
+  })
+
+  it('rejects non-local hosts and empty inputs', () => {
+    expect(isLocalHost('manesec-web.github.io')).toBe(false)
+    expect(isLocalHost('https://example.com/')).toBe(false)
+    expect(isLocalHost('')).toBe(false)
+    expect(isLocalHost(null)).toBe(false)
   })
 })
 
