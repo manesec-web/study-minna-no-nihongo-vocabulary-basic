@@ -2,6 +2,7 @@
 import { computed, inject, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { ArrowLeft, ChevronLeft, ChevronRight, List, Settings as SettingsIcon } from 'lucide-vue-next'
 import RubyWord from '../components/RubyWord.vue'
+import WordWhiteboard from '../components/WordWhiteboard.vue'
 import { readerEntries } from '../study/window-views.js'
 import { swipeEnabled } from '../ui/swipe.js'
 import { dragAxis, dragDirection, dragShift, paintRowOffset } from '../ui/drag.js'
@@ -192,6 +193,10 @@ function openToc() {
 function openPair(detailIndex) {
   store.send('glyph.open', { detailIndex })
 }
+
+function replayDrawing() {
+  store.send('word.replayDrawing')
+}
 </script>
 
 <template>
@@ -228,6 +233,14 @@ function openPair(detailIndex) {
           :style="{ transform: `translateX(calc(${entry.offset}% + ${entry.gap}px))` }"
         >
           <template v-if="entry.entry">
+            <WordWhiteboard
+              v-if="entry.entry.drawing.length"
+              :steps="entry.entry.drawing"
+              :active="entry.current"
+              :replay-count="entry.current ? session.drawingPlayCount : 0"
+              :label="`${entry.entry.displayWord} 手繪記憶圖`"
+              @replay="replayDrawing"
+            />
             <div class="word-block">
               <div class="word">
                 <RubyWord

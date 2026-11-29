@@ -17,7 +17,10 @@ export function specs() {
       params: [],
       enabled: ready,
       run: (session) => {
-        if (session.index < session.items.length - 1) session.index += 1
+        if (session.index < session.items.length - 1) {
+          session.index += 1
+          session.drawingPlayCount = 0
+        }
         return { index: session.index }
       },
     },
@@ -26,7 +29,10 @@ export function specs() {
       params: [],
       enabled: ready,
       run: (session) => {
-        if (session.index > 0) session.index -= 1
+        if (session.index > 0) {
+          session.index -= 1
+          session.drawingPlayCount = 0
+        }
         return { index: session.index }
       },
     },
@@ -45,7 +51,17 @@ export function specs() {
         session.index = index
         session.screen = 'reader'
         session.tocQuery = ''
+        session.drawingPlayCount = 0
         return { index: session.index, screen: session.screen }
+      },
+    },
+    {
+      id: 'word.replayDrawing',
+      params: [],
+      enabled: ready,
+      run: (session) => {
+        session.drawingPlayCount += 1
+        return { playCount: session.drawingPlayCount }
       },
     },
   ]

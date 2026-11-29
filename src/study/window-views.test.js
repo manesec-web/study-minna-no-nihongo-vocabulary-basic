@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cardEntries, readerEntries } from './window-views.js'
+import { cardEntries, extractDrawingSteps, readerEntries } from './window-views.js'
 import { CARD_WINDOW, READER_WINDOW, windowSlots } from '../ui/window.js'
 import { pickEntrySentences } from './sentence-sample.js'
 
@@ -49,6 +49,19 @@ const readerVol = {
   note: '常用「ピアノを弾きます」，意為彈鋼琴。',
   speech: ['verb1'],
   tags: ['action'],
+  drawing: [
+    {
+      id: 'v_0001',
+      word: '弾きます',
+      reading: 'ひきます',
+      pitch: [0, 1, 1, 0],
+      meaning: '彈（鋼琴等）',
+      mnemonic: '手撥琴弦發出樂音',
+      example: { jp: 'ピアノを弾きます。', zh: '彈鋼琴。' },
+      canvas: { width: 400, height: 300 },
+      steps: [{ type: 'line', x1: 40, y1: 200, x2: 360, y2: 200, color: 'ink' }],
+    },
+  ],
   kanji_note: {
     summary: '日語的「弾」與繁體用字不同。',
     details: [
@@ -75,6 +88,13 @@ describe('readerEntries', () => {
     expect(entry.sentences.map((sentence) => sentence.chinese)).toEqual(expected.map((sentence) => sentence.chinese))
     expect(entry.kanjiNote).toEqual(readerVol.kanji_note)
     expect(entry.note).toBe(readerVol.note)
+    expect(entry.drawing).toEqual(readerVol.drawing[0].steps)
+  })
+
+  it('extracts steps from canonical drawing record or empty/missing drawing', () => {
+    expect(extractDrawingSteps(readerVol.drawing)).toBe(readerVol.drawing[0].steps)
+    expect(extractDrawingSteps([])).toEqual([])
+    expect(extractDrawingSteps(null)).toEqual([])
   })
 
   it('is stable for the same run seed', () => {

@@ -2,6 +2,114 @@
   "lesson_21": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_0777",
+            "word": "思います",
+            "reading": "おもいます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "想，認為，覺得",
+            "mnemonic": "腦袋（田）加上心意（心），思考想法浮現成光環。",
+            "example": {
+              "jp": "いいと思います。",
+              "zh": "我覺得不錯。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 200,
+                "d": 60,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 200,
+                "text": "田+心",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 248,
+                "text": "內心思考",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 145,
+                "d": 16,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 190,
+                "cy": 115,
+                "d": 24,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 280,
+                "cy": 95,
+                "d": 90,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    245,
+                    70
+                  ],
+                  [
+                    280,
+                    58
+                  ],
+                  [
+                    315,
+                    70
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 95,
+                "text": "思う・覺得",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "arrow",
+                "x1": 140,
+                "y1": 195,
+                "x2": 230,
+                "y2": 130,
+                "color": "#2563eb",
+                "strokeWidth": 2.2
+              }
+            ]
+          }
+        ],
         "japanese": "おもいます",
         "kanji": "思います",
         "chinese": "想，認為，覺得",
@@ -143,6 +251,138 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0778",
+            "word": "言います",
+            "reading": "いいます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "說",
+            "mnemonic": "「言」像嘴巴上面發出三層聲波，話語向外傳遞。",
+            "example": {
+              "jp": "本当のことを言います。",
+              "zh": "說出實話。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 155,
+                "w": 60,
+                "h": 48,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 138,
+                "x2": 115,
+                "y2": 138,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 70,
+                "y1": 122,
+                "x2": 120,
+                "y2": 122,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 82,
+                "y1": 106,
+                "x2": 108,
+                "y2": 106,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 179,
+                "text": "口 (嘴)",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    155,
+                    135
+                  ],
+                  [
+                    172,
+                    165
+                  ],
+                  [
+                    155,
+                    195
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    182,
+                    118
+                  ],
+                  [
+                    206,
+                    165
+                  ],
+                  [
+                    182,
+                    212
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 215,
+                "y1": 165,
+                "x2": 330,
+                "y2": 165,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 272,
+                "y": 138,
+                "text": "言葉・說出",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 80,
+                "text": "言 = 聲出於口",
+                "color": "#2563eb",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "いいます",
         "kanji": "言います",
         "chinese": "說",
@@ -274,6 +514,98 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0779",
+            "word": "足ります",
+            "reading": "たります",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "足夠",
+            "mnemonic": "量杯剛好升到目標紅線，不多不少剛剛好足夠。",
+            "example": {
+              "jp": "お金が足りますか。",
+              "zh": "錢足夠嗎？"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 65,
+                "w": 90,
+                "h": 175,
+                "color": "#1e293b"
+              },
+              {
+                "type": "rect",
+                "x": 138,
+                "y": 105,
+                "w": 84,
+                "h": 132,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 105,
+                "x2": 255,
+                "y2": 105,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 298,
+                "y": 105,
+                "text": "目標線",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 80,
+                "y1": 225,
+                "x2": 80,
+                "y2": 112,
+                "color": "#16a34a",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 180,
+                "y": 170,
+                "text": "100% 滿",
+                "color": "#16a34a",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 298,
+                "y": 170,
+                "text": "剛剛好・足夠",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 180,
+                "y": 45,
+                "text": "足ります",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "たります",
         "kanji": "足ります",
         "chinese": "足夠",
@@ -405,6 +737,106 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0780",
+            "word": "勝ちます",
+            "reading": "かちます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "贏，得勝",
+            "mnemonic": "超越對手躍上最高頒獎台，摘下金牌得勝。",
+            "example": {
+              "jp": "試合に勝ちました。",
+              "zh": "贏了比賽。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 235,
+                "x2": 340,
+                "y2": 235,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 85,
+                "y": 120,
+                "w": 80,
+                "h": 115,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 185,
+                "w": 80,
+                "h": 50,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 125,
+                "cy": 78,
+                "d": 44,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 125,
+                "y": 78,
+                "text": "勝!",
+                "color": "#d97706",
+                "size": 18
+              },
+              {
+                "type": "arrow",
+                "x1": 265,
+                "y1": 168,
+                "x2": 172,
+                "y2": 92,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 125,
+                "y": 178,
+                "text": "優勝・第一",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 275,
+                "y": 210,
+                "text": "對手",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 85,
+                "text": "勝過對手",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "かちます",
         "kanji": "勝ちます",
         "chinese": "贏，得勝",
@@ -531,6 +963,118 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0781",
+            "word": "負けます",
+            "reading": "まけます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "輸，落敗",
+            "mnemonic": "蹺蹺板重重向右下沉，氣勢墜落就是落敗。",
+            "example": {
+              "jp": "ゲームに負けました。",
+              "zh": "遊戲輸了。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 175,
+                "y1": 225,
+                "x2": 200,
+                "y2": 185,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 225,
+                "x2": 200,
+                "y2": 185,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 125,
+                "x2": 335,
+                "y2": 215,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 98,
+                "d": 36,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 182,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    75
+                  ],
+                  [
+                    220,
+                    82
+                  ],
+                  [
+                    275,
+                    130
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 305,
+                "y1": 95,
+                "x2": 305,
+                "y2": 150,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 182,
+                "text": "敗",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 245,
+                "text": "實力下沉・落敗",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "まけます",
         "kanji": "負けます",
         "chinese": "輸，落敗",
@@ -652,6 +1196,118 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0782",
+            "word": "あります",
+            "reading": "あります",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "舉行",
+            "mnemonic": "聚光燈照亮行事曆舞台，眾人匯聚就是舉行活動。",
+            "example": {
+              "jp": "明日、会議があります。",
+              "zh": "明天有會議。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 105,
+                "w": 130,
+                "h": 90,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 135,
+                "y1": 132,
+                "x2": 265,
+                "y2": 132,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 164,
+                "text": "祭典・會議",
+                "color": "#1e293b",
+                "size": 17
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 65,
+                "x2": 200,
+                "y2": 95,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 135,
+                "y1": 72,
+                "x2": 155,
+                "y2": 98,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 265,
+                "y1": 72,
+                "x2": 245,
+                "y2": 98,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 55,
+                "y1": 155,
+                "x2": 128,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 345,
+                "y1": 155,
+                "x2": 272,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "活動舉辦・發生",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 48,
+                "text": "EVENT!",
+                "color": "#d97706",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "あります",
         "kanji": null,
         "chinese": "舉行",
@@ -803,6 +1459,119 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0783",
+            "word": "役に立ちます",
+            "reading": "やくにたちます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "有用，起作用",
+            "mnemonic": "關鍵積木卡進缺口搭起橋樑，讓問題順利打通！",
+            "example": {
+              "jp": "辞書は役に立ちます。",
+              "zh": "字典很有用。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 125,
+                "w": 80,
+                "h": 70,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 125,
+                "w": 80,
+                "h": 70,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 155,
+                "y": 125,
+                "w": 90,
+                "h": 70,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 160,
+                "text": "役 (功能)",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 72,
+                "x2": 200,
+                "y2": 118,
+                "color": "#d97706",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 95,
+                "y1": 215,
+                "x2": 305,
+                "y2": 215,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 160,
+                "text": "需要",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 160,
+                "text": "解決!",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "派上用場・起作用",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 50,
+                "text": "站出來幫忙",
+                "color": "#d97706",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "やくにたちます",
         "kanji": "役に立ちます",
         "chinese": "有用，起作用",
@@ -954,6 +1723,135 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0784",
+            "word": "無駄",
+            "reading": "むだ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "沒用（的）",
+            "mnemonic": "投入時間金錢卻從破漏斗直接漏光，完全白費。",
+            "example": {
+              "jp": "時間の無駄です。",
+              "zh": "這是浪費時間。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 45,
+                "x2": 200,
+                "y2": 100,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 68,
+                "text": "時間・金錢",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 135,
+                "y1": 108,
+                "x2": 165,
+                "y2": 185,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 265,
+                "y1": 108,
+                "x2": 235,
+                "y2": 185,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 165,
+                "y1": 185,
+                "x2": 235,
+                "y2": 185,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 145,
+                "d": 44,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 145,
+                "text": "× 無",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    180,
+                    192
+                  ],
+                  [
+                    170,
+                    215
+                  ],
+                  [
+                    150,
+                    232
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    220,
+                    192
+                  ],
+                  [
+                    230,
+                    215
+                  ],
+                  [
+                    250,
+                    232
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "白費・徒勞無功",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "むだ",
         "kanji": "無駄",
         "chinese": "沒用（的）",
@@ -1084,6 +1982,120 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0785",
+            "word": "不便",
+            "reading": "ふべん",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "不便（的）",
+            "mnemonic": "直路被「不」字高牆擋住，只好繞一大圈，真不便。",
+            "example": {
+              "jp": "ここは少し不便です。",
+              "zh": "這裡有點不方便。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 70,
+                "cy": 155,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 330,
+                "cy": 155,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 92,
+                "y1": 155,
+                "x2": 182,
+                "y2": 155,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 188,
+                "y": 112,
+                "w": 24,
+                "h": 86,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 155,
+                "text": "不",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    78,
+                    132
+                  ],
+                  [
+                    140,
+                    72
+                  ],
+                  [
+                    260,
+                    72
+                  ],
+                  [
+                    295,
+                    105
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 295,
+                "y1": 105,
+                "x2": 320,
+                "y2": 134,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 48,
+                "text": "繞遠路・麻煩",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 232,
+                "text": "不+便 = 不方便",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ふべん",
         "kanji": "不便",
         "chinese": "不便（的）",
@@ -1199,6 +2211,109 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0786",
+            "word": "同じ",
+            "reading": "おなじ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "相同，一樣",
+            "mnemonic": "左右兩邊形狀與內容完全對稱畫上等號，一模一樣。",
+            "example": {
+              "jp": "同じ意見です。",
+              "zh": "意見相同。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 95,
+                "w": 75,
+                "h": 75,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 250,
+                "y": 95,
+                "w": 75,
+                "h": 75,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 112,
+                "y": 132,
+                "text": "A",
+                "color": "#2563eb",
+                "size": 20
+              },
+              {
+                "type": "text",
+                "x": 288,
+                "y": 132,
+                "text": "A",
+                "color": "#2563eb",
+                "size": 20
+              },
+              {
+                "type": "line",
+                "x1": 172,
+                "y1": 122,
+                "x2": 228,
+                "y2": 122,
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "line",
+                "x1": 172,
+                "y1": 142,
+                "x2": 228,
+                "y2": 142,
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    112,
+                    85
+                  ],
+                  [
+                    200,
+                    52
+                  ],
+                  [
+                    288,
+                    85
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 238,
+                "text": "一模一樣・相同",
+                "color": "#16a34a",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "おなじ",
         "kanji": "同じ",
         "chinese": "相同，一樣",
@@ -1334,6 +2449,115 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0787",
+            "word": "すごい",
+            "reading": "すごい",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "厲害（的）",
+            "mnemonic": "普通水準之上畫出天花板，紅箭頭直接衝破爆表！",
+            "example": {
+              "jp": "日本語がすごいですね。",
+              "zh": "日文真厲害呢。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 225,
+                "x2": 345,
+                "y2": 225,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 185,
+                "w": 55,
+                "h": 40,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 97,
+                "y": 245,
+                "text": "普通",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 145,
+                "x2": 345,
+                "y2": 145,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 85,
+                "d": 74,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 135,
+                "y1": 200,
+                "x2": 218,
+                "y2": 108,
+                "color": "#dc2626",
+                "strokeWidth": 3.2
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 85,
+                "text": "すごい!!",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "line",
+                "x1": 302,
+                "y1": 62,
+                "x2": 330,
+                "y2": 50,
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 305,
+                "y1": 88,
+                "x2": 338,
+                "y2": 88,
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 245,
+                "text": "超出常理・超厲害",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "すごい",
         "kanji": null,
         "chinese": "厲害（的）",
@@ -1444,6 +2668,106 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0788",
+            "word": "首相",
+            "reading": "しゅしょう",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "總理，首相",
+            "mnemonic": "站在內閣金字塔最頂端的「首」腦，就是國家首相。",
+            "example": {
+              "jp": "日本の首相が話します。",
+              "zh": "日本的首相正在演說。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 230,
+                "x2": 335,
+                "y2": 230,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 65,
+                "y1": 230,
+                "x2": 200,
+                "y2": 75,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 335,
+                "y1": 230,
+                "x2": 200,
+                "y2": 75,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 168,
+                "x2": 280,
+                "y2": 168,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 78,
+                "d": 52,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 78,
+                "text": "首 (頭)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 138,
+                "text": "內閣大臣",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 200,
+                "text": "政府組織",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 252,
+                "text": "國家最高領袖",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "しゅしょう",
         "kanji": "首相",
         "chinese": "總理，首相",
@@ -1584,6 +2908,108 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0789",
+            "word": "大統領",
+            "reading": "だいとうりょう",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "總統",
+            "mnemonic": "站在金字塔頂端、「統」合引「領」大局的人。",
+            "example": {
+              "jp": "大統領が話す。",
+              "zh": "總統發表談話。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 230,
+                "x2": 340,
+                "y2": 230,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 205,
+                "d": 24,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 205,
+                "d": 24,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 280,
+                "cy": 205,
+                "d": 24,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 132,
+                "y1": 185,
+                "x2": 182,
+                "y2": 112,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 268,
+                "y1": 185,
+                "x2": 218,
+                "y2": 112,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 82,
+                "d": 44,
+                "color": "#dc2626",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 82,
+                "text": "大・統・領",
+                "color": "#dc2626",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 252,
+                "text": "統合引領全國的人",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "だいとうりょう",
         "kanji": "大統領",
         "chinese": "總統",
@@ -1709,6 +3135,153 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0790",
+            "word": "政治",
+            "reading": "せいじ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "政治",
+            "mnemonic": "把紛亂的波浪「治」理成平穩秩序就是政治。",
+            "example": {
+              "jp": "政治に関心がある。",
+              "zh": "對政治有興趣。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 60,
+                "x2": 200,
+                "y2": 220,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    115
+                  ],
+                  [
+                    85,
+                    85
+                  ],
+                  [
+                    115,
+                    145
+                  ],
+                  [
+                    145,
+                    95
+                  ],
+                  [
+                    170,
+                    125
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    155
+                  ],
+                  [
+                    90,
+                    125
+                  ],
+                  [
+                    120,
+                    180
+                  ],
+                  [
+                    155,
+                    135
+                  ],
+                  [
+                    170,
+                    160
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 112,
+                "y": 205,
+                "text": "紛亂衝突",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 178,
+                "y1": 135,
+                "x2": 226,
+                "y2": 135,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 235,
+                "y1": 105,
+                "x2": 345,
+                "y2": 105,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 235,
+                "y1": 135,
+                "x2": 345,
+                "y2": 135,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 235,
+                "y1": 165,
+                "x2": 345,
+                "y2": 165,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 290,
+                "y": 205,
+                "text": "秩序與治理",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "把混亂治成秩序",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "せいじ",
         "kanji": "政治",
         "chinese": "政治",
@@ -1839,6 +3412,149 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0791",
+            "word": "ニュース",
+            "reading": "ニュース",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "新聞",
+            "mnemonic": "來自四面八方的新(New)消息電波就是新聞。",
+            "example": {
+              "jp": "朝のニュースを見る。",
+              "zh": "看新聞早報。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 135,
+                "d": 28,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    165,
+                    105
+                  ],
+                  [
+                    150,
+                    135
+                  ],
+                  [
+                    165,
+                    165
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    140,
+                    85
+                  ],
+                  [
+                    118,
+                    135
+                  ],
+                  [
+                    140,
+                    185
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    235,
+                    105
+                  ],
+                  [
+                    250,
+                    135
+                  ],
+                  [
+                    235,
+                    165
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    260,
+                    85
+                  ],
+                  [
+                    282,
+                    135
+                  ],
+                  [
+                    260,
+                    185
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 110,
+                "y1": 95,
+                "x2": 65,
+                "y2": 65,
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 290,
+                "y1": 95,
+                "x2": 335,
+                "y2": 65,
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 55,
+                "text": "NEW + 複數",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "四面八方的新消息",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "ニュース",
         "kanji": null,
         "chinese": "新聞",
@@ -2004,6 +3720,143 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0792",
+            "word": "スピーチ",
+            "reading": "スピーチ",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "演講",
+            "mnemonic": "站在台上把話(Speech)大聲傳達給眾人。",
+            "example": {
+              "jp": "スピーチをします。",
+              "zh": "發表一場演講。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 60,
+                "y": 155,
+                "w": 50,
+                "h": 65,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 130,
+                "d": 24,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    115
+                  ],
+                  [
+                    150,
+                    130
+                  ],
+                  [
+                    125,
+                    145
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    155,
+                    95
+                  ],
+                  [
+                    190,
+                    130
+                  ],
+                  [
+                    155,
+                    165
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 198,
+                "y1": 130,
+                "x2": 262,
+                "y2": 130,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 100,
+                "d": 22,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 325,
+                "cy": 135,
+                "d": 22,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 170,
+                "d": 22,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 245,
+                "text": "講台發言",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 245,
+                "text": "傳達給眾人",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 55,
+                "text": "Speech",
+                "color": "#dc2626",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "スピーチ",
         "kanji": null,
         "chinese": "演講",
@@ -2109,6 +3962,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0793",
+            "word": "試合",
+            "reading": "しあい",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "比賽",
+            "mnemonic": "雙方站出來「試」一試、「合」起來交鋒就是比賽。",
+            "example": {
+              "jp": "明日試合がある。",
+              "zh": "明天有比賽。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 140,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 140,
+                "d": 44,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 115,
+                "y1": 140,
+                "x2": 185,
+                "y2": 140,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 285,
+                "y1": 140,
+                "x2": 215,
+                "y2": 140,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 182,
+                "y1": 110,
+                "x2": 218,
+                "y2": 170,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 182,
+                "y1": 170,
+                "x2": 218,
+                "y2": 110,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 65,
+                "text": "互相較量・合",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 195,
+                "text": "試一試",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 195,
+                "text": "交鋒",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "兩方合起來比試",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "しあい",
         "kanji": "試合",
         "chinese": "比賽",
@@ -2239,6 +4202,109 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0794",
+            "word": "アルバイト",
+            "reading": "アルバイト",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "打工",
+            "mnemonic": "源自德語勞動(Arbeit)，抽空檔時間去兼職打工。",
+            "example": {
+              "jp": "店でアルバイトをする。",
+              "zh": "在店裡打工。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 60,
+                "y": 75,
+                "w": 280,
+                "h": 36,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 220,
+                "y": 75,
+                "w": 120,
+                "h": 36,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 93,
+                "text": "課餘時間",
+                "color": "#2563eb",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 140,
+                "y": 93,
+                "text": "正業 / 學業",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "arrow",
+                "x1": 280,
+                "y1": 118,
+                "x2": 280,
+                "y2": 165,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 195,
+                "d": 34,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 195,
+                "d": 34,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 235,
+                "text": "賺取時薪",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 130,
+                "y": 195,
+                "text": "德語 Arbeit",
+                "color": "#16a34a",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "アルバイト",
         "kanji": null,
         "chinese": "打工",
@@ -2364,6 +4430,105 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0795",
+            "word": "意見",
+            "reading": "いけん",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "意見",
+            "mnemonic": "心裡的「意」念加上眼睛「見」解，就是個人意見。",
+            "example": {
+              "jp": "自分の意見を言う。",
+              "zh": "說出自己的意見。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 140,
+                "d": 64,
+                "color": "#1e293b",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 140,
+                "text": "焦點",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "circle",
+                "cx": 75,
+                "cy": 140,
+                "d": 30,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 95,
+                "y1": 140,
+                "x2": 160,
+                "y2": 140,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 80,
+                "text": "意 (想法)",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "circle",
+                "cx": 325,
+                "cy": 140,
+                "d": 30,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 305,
+                "y1": 140,
+                "x2": 240,
+                "y2": 140,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 80,
+                "text": "見 (看法)",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "各自心裡所見的看法",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "いけん",
         "kanji": "意見",
         "chinese": "意見",
@@ -2494,6 +4659,118 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0796",
+            "word": "お話",
+            "reading": "おはなし",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "講話，演講，故事",
+            "mnemonic": "在「話」前加上禮貌的「お」，表示講話或故事。",
+            "example": {
+              "jp": "面白いお話ですね。",
+              "zh": "真是個有趣的故事。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 175,
+                "d": 36,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 175,
+                "d": 36,
+                "color": "#1e293b",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    118,
+                    155
+                  ],
+                  [
+                    200,
+                    108
+                  ],
+                  [
+                    282,
+                    155
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    282,
+                    190
+                  ],
+                  [
+                    200,
+                    215
+                  ],
+                  [
+                    118,
+                    190
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 140,
+                "y": 40,
+                "w": 120,
+                "h": 40,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 60,
+                "text": "お ＋ 話 (敬稱)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 145,
+                "text": "故事・談話",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 252,
+                "text": "禮貌表達講話或故事",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "おはなし",
         "kanji": "お話",
         "chinese": "講話，演講，故事",
@@ -2629,6 +4906,137 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0797",
+            "word": "ユーモア",
+            "reading": "ユーモア",
+            "pitch": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "幽默",
+            "mnemonic": "把嚴肅直線彎成逗趣弧線，令人一笑的幽默(Humor)。",
+            "example": {
+              "jp": "ユーモアがある人だ。",
+              "zh": "是個有幽默感的人。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 110,
+                "x2": 145,
+                "y2": 110,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 140,
+                "x2": 145,
+                "y2": 140,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 175,
+                "text": "嚴肅直線",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 125,
+                "x2": 200,
+                "y2": 125,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    210,
+                    125
+                  ],
+                  [
+                    240,
+                    75
+                  ],
+                  [
+                    270,
+                    155
+                  ],
+                  [
+                    305,
+                    85
+                  ],
+                  [
+                    345,
+                    130
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 280,
+                "cy": 195,
+                "d": 54,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    265,
+                    195
+                  ],
+                  [
+                    280,
+                    210
+                  ],
+                  [
+                    295,
+                    195
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 52,
+                "text": "Humor 轉彎",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 160,
+                "y": 248,
+                "text": "跳脫呆板讓人會心一笑",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "ユーモア",
         "kanji": null,
         "chinese": "幽默",
@@ -2749,6 +5157,107 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0798",
+            "word": "無駄",
+            "reading": "むだ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "浪費",
+            "mnemonic": "資源白白流掉「無」法回收，就是徒勞浪費。",
+            "example": {
+              "jp": "時間の無駄だ。",
+              "zh": "這是在浪費時間。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 65,
+                "w": 110,
+                "h": 65,
+                "color": "#1e293b",
+                "fill": "#dbeafe",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 97,
+                "text": "時間・金錢",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 175,
+                "y1": 138,
+                "x2": 175,
+                "y2": 195,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 225,
+                "y1": 138,
+                "x2": 225,
+                "y2": 195,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 225,
+                "d": 52,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 185,
+                "y1": 210,
+                "x2": 215,
+                "y2": 240,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 215,
+                "y1": 210,
+                "x2": 185,
+                "y2": 240,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 165,
+                "text": "白白流走",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 90,
+                "y": 165,
+                "text": "無用・徒勞",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "むだ",
         "kanji": "無駄",
         "chinese": "浪費",
@@ -2864,6 +5373,114 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0799",
+            "word": "デザイン",
+            "reading": "デザイン",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "設計",
+            "mnemonic": "在藍圖網格上勾勒幾何線條，創意設計(Design)。",
+            "example": {
+              "jp": "新しいデザインだ。",
+              "zh": "這是新的設計。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 65,
+                "w": 260,
+                "h": 155,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 70,
+                "y1": 142,
+                "x2": 330,
+                "y2": 142,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 65,
+                "x2": 200,
+                "y2": 220,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 145,
+                "cy": 142,
+                "d": 70,
+                "color": "#2563eb",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 215,
+                "y": 102,
+                "w": 80,
+                "h": 80,
+                "color": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    190
+                  ],
+                  [
+                    175,
+                    90
+                  ],
+                  [
+                    255,
+                    180
+                  ],
+                  [
+                    310,
+                    90
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 45,
+                "text": "Design 藍圖",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "幾何構圖與創意設計",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "デザイン",
         "kanji": null,
         "chinese": "設計",
@@ -2974,6 +5591,136 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0800",
+            "word": "交通",
+            "reading": "こうつう",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "交通",
+            "mnemonic": "道路「交」會、車輛順暢「通」行，就是交通。",
+            "example": {
+              "jp": "ここは交通が便利だ。",
+              "zh": "這裡交通很方便。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 115,
+                "x2": 345,
+                "y2": 115,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 165,
+                "x2": 345,
+                "y2": 165,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 175,
+                "y1": 50,
+                "x2": 175,
+                "y2": 230,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 50,
+                "x2": 225,
+                "y2": 230,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 140,
+                "d": 34,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 65,
+                "y1": 140,
+                "x2": 168,
+                "y2": 140,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 232,
+                "y1": 140,
+                "x2": 335,
+                "y2": 140,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 225,
+                "x2": 200,
+                "y2": 168,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 112,
+                "x2": 200,
+                "y2": 55,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 80,
+                "text": "交 (交會)",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 200,
+                "text": "通 (暢通)",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 252,
+                "text": "四通八達的往來",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "こうつう",
         "kanji": "交通",
         "chinese": "交通",
@@ -3124,6 +5871,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0801",
+            "word": "ラッシュ",
+            "reading": "ラッシュ",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "交通巔峰時間",
+            "mnemonic": "來自英語 rush，車潮人潮「衝」進同一時段就是尖峰時間。",
+            "example": {
+              "jp": "朝のラッシュがすごい。",
+              "zh": "早上的交通尖峰很驚人。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 65,
+                "x2": 195,
+                "y2": 115,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 225,
+                "x2": 195,
+                "y2": 175,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 195,
+                "y": 115,
+                "w": 120,
+                "h": 60,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 55,
+                "y1": 95,
+                "x2": 185,
+                "y2": 130,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 55,
+                "y1": 145,
+                "x2": 185,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 55,
+                "y1": 195,
+                "x2": 185,
+                "y2": 160,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 225,
+                "cy": 145,
+                "d": 28,
+                "color": "#dc2626",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 145,
+                "d": 28,
+                "color": "#dc2626",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 285,
+                "cy": 145,
+                "d": 28,
+                "color": "#dc2626",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 110,
+                "y": 50,
+                "text": "人潮車流湧入",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 205,
+                "text": "ラッシュ (尖峰)",
+                "color": "#dc2626",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "ラッシュ",
         "kanji": null,
         "chinese": "交通巔峰時間",
@@ -3274,6 +6140,126 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0802",
+            "word": "最近",
+            "reading": "さいきん",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "最近",
+            "mnemonic": "「最」靠「近」現在這一刻的時間區間，就是最近。",
+            "example": {
+              "jp": "最近、忙しいです。",
+              "zh": "最近很忙。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 165,
+                "x2": 335,
+                "y2": 165,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 300,
+                "y1": 165,
+                "x2": 355,
+                "y2": 165,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 70,
+                "cy": 165,
+                "d": 16,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 70,
+                "y": 195,
+                "text": "過去",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 165,
+                "d": 28,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 202,
+                "text": "現在",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "rect",
+                "x": 185,
+                "y": 140,
+                "w": 100,
+                "h": 50,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 235,
+                "y": 165,
+                "text": "這段時間",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    185,
+                    130
+                  ],
+                  [
+                    235,
+                    85
+                  ],
+                  [
+                    285,
+                    130
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 235,
+                "y": 65,
+                "text": "最近・靠近現在",
+                "color": "#2563eb",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "さいきん",
         "kanji": "最近",
         "chinese": "最近",
@@ -3419,6 +6405,124 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0803",
+            "word": "たぶん",
+            "reading": "たぶん",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "大概，可能",
+            "mnemonic": "可能性超過一半（多分），偏向會發生但還沒百分之百確定。",
+            "example": {
+              "jp": "明日はたぶん雨です。",
+              "zh": "明天大概會下雨。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 60,
+                "y": 135,
+                "w": 280,
+                "h": 40,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 60,
+                "y": 135,
+                "w": 195,
+                "h": 40,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 60,
+                "y": 198,
+                "text": "0%",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 198,
+                "text": "50%",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 340,
+                "y": 198,
+                "text": "100%",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 128,
+                "x2": 200,
+                "y2": 182,
+                "color": "#94a3b8",
+                "strokeWidth": 1.5
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 95,
+                "d": 34,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 255,
+                "y1": 112,
+                "x2": 255,
+                "y2": 133,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 95,
+                "text": "70%",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 145,
+                "y": 95,
+                "text": "たぶん (大概)",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "多半如此・尚未確定",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "たぶん",
         "kanji": null,
         "chinese": "大概，可能",
@@ -3554,6 +6658,108 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0804",
+            "word": "きっと",
+            "reading": "きっと",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "一定",
+            "mnemonic": "箭矢筆直切中紅心，說話者對推測抱持百分百的確信。",
+            "example": {
+              "jp": "明日はきっと晴れます。",
+              "zh": "明天一定會放晴。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 275,
+                "cy": 145,
+                "d": 110,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 275,
+                "cy": 145,
+                "d": 70,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 275,
+                "cy": 145,
+                "d": 30,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 65,
+                "y1": 145,
+                "x2": 268,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "line",
+                "x1": 275,
+                "y1": 60,
+                "x2": 275,
+                "y2": 80,
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 275,
+                "y1": 210,
+                "x2": 275,
+                "y2": 230,
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 115,
+                "text": "きっと (一定)",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 175,
+                "text": "100% 確信",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 275,
+                "y": 248,
+                "text": "精準命中",
+                "color": "#2563eb",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "きっと",
         "kanji": null,
         "chinese": "一定",
@@ -3699,6 +6905,109 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0805",
+            "word": "本当に",
+            "reading": "ほんとうに",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "真的，的確",
+            "mnemonic": "根「本」與正「當」完全重合，雙重確認就是真的、的確。",
+            "example": {
+              "jp": "本当にありがとう。",
+              "zh": "真的很謝謝你。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 135,
+                "d": 100,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 135,
+                "d": 100,
+                "color": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 135,
+                "d": 48,
+                "color": "#16a34a",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 186,
+                "y1": 135,
+                "x2": 197,
+                "y2": 147,
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "line",
+                "x1": 197,
+                "y1": 147,
+                "x2": 217,
+                "y2": 123,
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "text",
+                "x": 138,
+                "y": 135,
+                "text": "根本",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 262,
+                "y": 135,
+                "text": "事實",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 55,
+                "text": "本当に (真的)",
+                "color": "#1e293b",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 220,
+                "text": "完全一致・的確如此",
+                "color": "#16a34a",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ほんとうに",
         "kanji": "本当に",
         "chinese": "真的，的確",
@@ -3824,6 +7133,111 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0806",
+            "word": "そんなに",
+            "reading": "そんなに",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "並不（用於否定）",
+            "mnemonic": "標尺拉到「那麼高」，後方卻打叉退回，表示沒那麼誇張。",
+            "example": {
+              "jp": "ここはそんなに寒くない。",
+              "zh": "這裡沒那麼冷。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 220,
+                "x2": 350,
+                "y2": 220,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 95,
+                "y": 75,
+                "w": 65,
+                "h": 145,
+                "color": "#94a3b8",
+                "fill": "#fee2e2",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 127,
+                "y": 55,
+                "text": "那麼高？",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 105,
+                "y1": 90,
+                "x2": 150,
+                "y2": 135,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 150,
+                "y1": 90,
+                "x2": 105,
+                "y2": 135,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "rect",
+                "x": 240,
+                "y": 165,
+                "w": 65,
+                "h": 55,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 170,
+                "y1": 95,
+                "x2": 255,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 248,
+                "y": 95,
+                "text": "沒那麼誇張",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 246,
+                "text": "そんなに＋否定形",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "そんなに",
         "kanji": null,
         "chinese": "並不（用於否定）",
@@ -3939,6 +7353,118 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0807",
+            "word": "～について",
+            "reading": "について",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "關於～",
+            "mnemonic": "指標緊緊「附著」在主題核心上，引出接下來要談論的話題。",
+            "example": {
+              "jp": "日本について話します。",
+              "zh": "來談談關於日本的事。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 145,
+                "d": 84,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 145,
+                "text": "話題核心",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "rect",
+                "x": 178,
+                "y": 125,
+                "w": 94,
+                "h": 40,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 225,
+                "y": 145,
+                "text": "について",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 178,
+                "y1": 145,
+                "x2": 165,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 276,
+                "y1": 135,
+                "x2": 335,
+                "y2": 95,
+                "color": "#16a34a",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 276,
+                "y1": 145,
+                "x2": 345,
+                "y2": 145,
+                "color": "#16a34a",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 276,
+                "y1": 155,
+                "x2": 335,
+                "y2": 195,
+                "color": "#16a34a",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 72,
+                "text": "談論・說明",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "緊扣主題・關於～",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "～について",
         "kanji": null,
         "chinese": "關於～",
@@ -4099,6 +7625,139 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0808",
+            "word": "仕方がありません",
+            "reading": "しかたがありません",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "沒辦法",
+            "mnemonic": "試遍所有「做法・方法」的門路都寫著零，只好無奈攤手。",
+            "example": {
+              "jp": "雨だから仕方がありません。",
+              "zh": "因為下雨所以沒辦法。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 65,
+                "cy": 145,
+                "d": 38,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 65,
+                "y": 145,
+                "text": "方法",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 86,
+                "y1": 132,
+                "x2": 195,
+                "y2": 80,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 86,
+                "y1": 145,
+                "x2": 195,
+                "y2": 145,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 86,
+                "y1": 158,
+                "x2": 195,
+                "y2": 210,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 205,
+                "y1": 60,
+                "x2": 205,
+                "y2": 230,
+                "color": "#dc2626",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "text",
+                "x": 246,
+                "y": 80,
+                "text": "✕ 無路",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 246,
+                "y": 145,
+                "text": "✕ 無解",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 246,
+                "y": 210,
+                "text": "✕ 行不通",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "rect",
+                "x": 295,
+                "y": 112,
+                "w": 65,
+                "h": 66,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 327,
+                "y": 145,
+                "text": "沒辦法",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 165,
+                "y": 248,
+                "text": "無計可施・固定形",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "しかたがありません",
         "kanji": "仕方がありません",
         "chinese": "沒辦法",

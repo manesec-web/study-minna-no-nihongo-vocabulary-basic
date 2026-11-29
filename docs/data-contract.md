@@ -33,6 +33,7 @@ Keys, in the order they appear in the files:
 
 | Field | Rule |
 |---|---|
+| `drawing` | 1-element array containing `{ id, word, reading, pitch, meaning, mnemonic, example, canvas, steps }`. `reading` is pure kana (`ー` allowed); `pitch` is `0`/`1` array with length equal to the mora count of `reading`; `meaning` <= 20 chars; `mnemonic` <= 30 chars; `example` is `{ jp, zh }` (`jp` <= 15 chars); `canvas` is `{ width: 400, height: 300 }`; `steps` has 6–12 Rough.js primitives (`line`, `rect`, `circle`, `arrow`, `curve`, `text`) within safe bounds `x: 35–365`, `y: 35–265`, allowed palette hexes, and non-overlapping text labels |
 | `japanese` | Non-empty string. The reading, as the textbook writes it. Verbs are the ます形, for example `おきます`, `ちがいます`. Hiragana, katakana, and `ー` are allowed |
 | `kanji` | String or `null`. The written form. `null` means the headword is the kana in `japanese` (`これ`, `あなた`) |
 | `chinese` | Non-empty string. Traditional Chinese gloss, printed exactly as stored |

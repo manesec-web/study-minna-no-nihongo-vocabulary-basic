@@ -38,6 +38,7 @@ export function specs(deps = {}) {
         session.index = 0
         session.flipped = false
         session.finished = false
+        session.drawingPlayCount = 0
         session.runSeed = Math.floor((random ?? Math.random)() * 0x100000000) >>> 0
         session.screen = STUDY_SCREEN[mode]
         return { count: items.length, screen: session.screen, runSeed: session.runSeed }

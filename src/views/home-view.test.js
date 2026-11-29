@@ -6,12 +6,12 @@ function readView(name) {
 }
 
 describe('home page', () => {
-  it('renders a top-right HouseHeart portal link to /', () => {
+  it('renders a top-right Grip portal link to /', () => {
     const source = readView('./HomeView.vue')
-    expect(source).toMatch(/import\s*\{[^}]*\bHouseHeart\b[^}]*\}\s*from\s*['"]lucide-vue-next['"]/)
+    expect(source).toMatch(/import\s*\{[^}]*\bGrip\b[^}]*\}\s*from\s*['"]lucide-vue-next['"]/)
     expect(source).toMatch(/<a\b[^>]*class="icon-button home-portal"[^>]*href="\/"/)
     expect(source).toMatch(/<a\b[^>]*aria-label="[^"]+"/)
-    expect(source).toContain('<HouseHeart :size="22"')
+    expect(source).toContain('<Grip :size="22"')
     expect(source).not.toMatch(/<a\b[^>]*home-portal[^>]*target="_blank"/)
   })
 

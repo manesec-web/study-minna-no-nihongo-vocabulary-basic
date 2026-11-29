@@ -10,6 +10,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { validateDrawingEntry } from './validate-drawing.mjs'
 
 const rootDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const volDir = path.join(rootDir, 'vol')
@@ -122,9 +123,13 @@ function validateEntry(entry) {
   if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
     return fail('vols entries must be objects')
   }
-  const required = ['japanese', 'kanji', 'chinese', 'image', 'note', 'kanji_note', 'tags', 'speech', 'sentence']
+  const required = ['drawing', 'japanese', 'kanji', 'chinese', 'image', 'note', 'kanji_note', 'tags', 'speech', 'sentence']
   for (const key of required) {
     if (!(key in entry)) return fail(`missing required field: ${key}`)
+  }
+  const drawingErrors = validateDrawingEntry(entry.drawing)
+  if (drawingErrors.length > 0) {
+    return fail(`drawing invalid: ${drawingErrors.join('; ')}`)
   }
   if (!isNonEmptyString(entry.japanese)) return fail('japanese must be a non-empty string')
   if (!(typeof entry.kanji === 'string' || entry.kanji === null)) {

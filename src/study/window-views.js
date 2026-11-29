@@ -28,6 +28,18 @@ function displayWord(vol) {
   return typeof vol?.kanji === 'string' ? vol.kanji : (vol?.japanese ?? '')
 }
 
+export function extractDrawingSteps(drawing) {
+  if (!Array.isArray(drawing) || drawing.length === 0) return []
+  const first = drawing[0]
+  if (first && typeof first === 'object' && Array.isArray(first.steps)) {
+    return first.steps
+  }
+  if (first && typeof first === 'object' && typeof first.type === 'string') {
+    return drawing
+  }
+  return []
+}
+
 // The cards' face and back per entry. Derived once here so the view only prints.
 export function cardEntries(items, slots, library, settings) {
   const direction = settings?.direction ?? 'jp-zh'
@@ -121,6 +133,7 @@ export function readerEntries(items, slots, library, settings, runSeed = 0) {
         kanjiNote: vol.kanji_note && typeof vol.kanji_note === 'object' ? vol.kanji_note : null,
         speech: speechLabels(vol.speech),
         tags: tagLabels(vol.tags),
+        drawing: extractDrawingSteps(vol.drawing),
         showReading,
         sentences: showExamples
           ? mappedSentences(pickEntrySentences(allSentences, item, runSeed), word)

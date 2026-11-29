@@ -2,6 +2,115 @@
   "lesson_22": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_0809",
+            "word": "着ます",
+            "reading": "きます",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "穿（襯衫等上衣）",
+            "mnemonic": "套上肩膀到腰部的上半身衣物，都用「着ます」。",
+            "example": {
+              "jp": "白いシャツを着ます。",
+              "zh": "穿上白襯衫。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 195,
+                "x2": 340,
+                "y2": 195,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 85,
+                "w": 110,
+                "h": 95,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 58,
+                "d": 34,
+                "color": "#1e293b"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    95
+                  ],
+                  [
+                    105,
+                    120
+                  ],
+                  [
+                    115,
+                    155
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    255,
+                    95
+                  ],
+                  [
+                    295,
+                    120
+                  ],
+                  [
+                    285,
+                    155
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 70,
+                "y1": 115,
+                "x2": 135,
+                "y2": 130,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 132,
+                "text": "上半身",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 225,
+                "text": "穿衣（肩〜腰）",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "きます",
         "kanji": "着ます",
         "chinese": "穿（襯衫等）",
@@ -128,6 +237,100 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0810",
+            "word": "はきます",
+            "reading": "はきます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "穿（鞋、褲子等）",
+            "mnemonic": "從腳底往上套進腰部以下的褲子與鞋，用はきます。",
+            "example": {
+              "jp": "新しい靴をはきます。",
+              "zh": "穿上新鞋子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 100,
+                "x2": 340,
+                "y2": 100,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 72,
+                "text": "腰部以下",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 118,
+                "w": 42,
+                "h": 95,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "rect",
+                "x": 213,
+                "y": 118,
+                "w": 42,
+                "h": 95,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "rect",
+                "x": 132,
+                "y": 218,
+                "w": 55,
+                "h": 24,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 213,
+                "y": 218,
+                "w": 55,
+                "h": 24,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 95,
+                "y1": 230,
+                "x2": 125,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 308,
+                "y": 175,
+                "text": "由下往上穿",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "はきます",
         "kanji": null,
         "chinese": "穿（鞋，褲子）",
@@ -254,6 +457,110 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0811",
+            "word": "かぶります",
+            "reading": "かぶります",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "戴（帽子等）",
+            "mnemonic": "從頭頂往下整個「罩住・覆蓋」，就是かぶります。",
+            "example": {
+              "jp": "赤い帽子をかぶります。",
+              "zh": "戴上紅色的帽子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 195,
+                "d": 68,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    115
+                  ],
+                  [
+                    200,
+                    60
+                  ],
+                  [
+                    275,
+                    115
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 110,
+                "y1": 115,
+                "x2": 290,
+                "y2": 115,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 140,
+                "y1": 125,
+                "x2": 160,
+                "y2": 162,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 260,
+                "y1": 125,
+                "x2": 240,
+                "y2": 162,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 92,
+                "text": "覆蓋頭頂",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 195,
+                "text": "頭",
+                "color": "#1e293b",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "從上方罩住",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "かぶります",
         "kanji": null,
         "chinese": "戴（帽子等）",
@@ -400,6 +707,113 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0812",
+            "word": "かけます",
+            "reading": "かけます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "戴（眼鏡）",
+            "mnemonic": "把鏡架像吊掛一樣「架」在鼻樑與雙耳上，用かけます。",
+            "example": {
+              "jp": "父は眼鏡をかけます。",
+              "zh": "爸爸戴上眼鏡。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 130,
+                "d": 24,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 130,
+                "d": 24,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 97,
+                "y1": 130,
+                "x2": 145,
+                "y2": 145,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 303,
+                "y1": 130,
+                "x2": 255,
+                "y2": 145,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 165,
+                "cy": 155,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 235,
+                "cy": 155,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 187,
+                "y1": 152,
+                "x2": 213,
+                "y2": 152,
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 80,
+                "x2": 200,
+                "y2": 138,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 58,
+                "text": "掛上去",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 225,
+                "text": "跨架於鼻樑與雙耳",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "かけます",
         "kanji": null,
         "chinese": "戴（眼鏡）",
@@ -536,6 +950,119 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0813",
+            "word": "生まれます",
+            "reading": "うまれます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "出生、誕生",
+            "mnemonic": "破殼而出、在生命起點綻放第一道光芒，就是生まれます。",
+            "example": {
+              "jp": "大阪で生まれました。",
+              "zh": "我在大阪出生。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 210,
+                "x2": 340,
+                "y2": 210,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 130,
+                "cy": 175,
+                "d": 52,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    115,
+                    155
+                  ],
+                  [
+                    130,
+                    175
+                  ],
+                  [
+                    120,
+                    195
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 162,
+                "x2": 265,
+                "y2": 95,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 285,
+                "cy": 85,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    245,
+                    65
+                  ],
+                  [
+                    285,
+                    48
+                  ],
+                  [
+                    325,
+                    65
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 130,
+                "y": 242,
+                "text": "生命起點",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 135,
+                "text": "誕生・出現",
+                "color": "#16a34a",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "うまれます",
         "kanji": "生まれます",
         "chinese": "出生",
@@ -657,6 +1184,129 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0814",
+            "word": "コート",
+            "reading": "コート",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "大衣、外套",
+            "mnemonic": "來自英文 Coat，像長罩篷一樣從肩一路垂到膝下擋風。",
+            "example": {
+              "jp": "冬はコートを着ます。",
+              "zh": "冬天穿大衣。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    50,
+                    90
+                  ],
+                  [
+                    75,
+                    115
+                  ],
+                  [
+                    55,
+                    145
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    350,
+                    90
+                  ],
+                  [
+                    325,
+                    115
+                  ],
+                  [
+                    345,
+                    145
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 160,
+                "y1": 65,
+                "x2": 240,
+                "y2": 65,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 160,
+                "y1": 65,
+                "x2": 120,
+                "y2": 235,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 240,
+                "y1": 65,
+                "x2": 280,
+                "y2": 235,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 235,
+                "x2": 280,
+                "y2": 235,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 65,
+                "x2": 200,
+                "y2": 235,
+                "color": "#1e293b",
+                "strokeWidth": 1.8
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 185,
+                "text": "阻擋寒風",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 185,
+                "text": "長版遮蓋",
+                "color": "#2563eb",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "コート",
         "kanji": null,
         "chinese": "大衣，外套",
@@ -772,6 +1422,108 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0815",
+            "word": "スーツ",
+            "reading": "スーツ",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "西裝、套裝",
+            "mnemonic": "來自英文 Suit，V領外套配成套長褲的正式套裝。",
+            "example": {
+              "jp": "毎日スーツを着ます。",
+              "zh": "每天穿西裝。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 55,
+                "w": 130,
+                "h": 180,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 135,
+                "y1": 145,
+                "x2": 265,
+                "y2": 145,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 170,
+                "y1": 55,
+                "x2": 200,
+                "y2": 110,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 230,
+                "y1": 55,
+                "x2": 200,
+                "y2": 110,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 85,
+                "x2": 200,
+                "y2": 132,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 155,
+                "x2": 200,
+                "y2": 235,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 82,
+                "y": 100,
+                "text": "成套上衣",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 82,
+                "y": 190,
+                "text": "成套長褲",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 145,
+                "text": "正式套裝",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "スーツ",
         "kanji": null,
         "chinese": "西裝",
@@ -892,6 +1644,155 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0816",
+            "word": "セーター",
+            "reading": "セーター",
+            "pitch": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "毛衣、針織衫",
+            "mnemonic": "來自 Sweater，毛線一圈圈交織鎖住體溫的保暖毛衣。",
+            "example": {
+              "jp": "赤いセーターを買います。",
+              "zh": "要買紅色毛衣。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 110,
+                "y": 65,
+                "w": 180,
+                "h": 135,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    95
+                  ],
+                  [
+                    162,
+                    80
+                  ],
+                  [
+                    200,
+                    95
+                  ],
+                  [
+                    238,
+                    80
+                  ],
+                  [
+                    275,
+                    95
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    132
+                  ],
+                  [
+                    162,
+                    117
+                  ],
+                  [
+                    200,
+                    132
+                  ],
+                  [
+                    238,
+                    117
+                  ],
+                  [
+                    275,
+                    132
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    169
+                  ],
+                  [
+                    162,
+                    154
+                  ],
+                  [
+                    200,
+                    169
+                  ],
+                  [
+                    238,
+                    154
+                  ],
+                  [
+                    275,
+                    169
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 80,
+                "y1": 170,
+                "x2": 80,
+                "y2": 95,
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 320,
+                "y1": 170,
+                "x2": 320,
+                "y2": 95,
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 48,
+                "text": "交織針織紋",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 230,
+                "text": "保暖毛衣",
+                "color": "#dc2626",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "セーター",
         "kanji": null,
         "chinese": "毛衣",
@@ -1007,6 +1908,115 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0817",
+            "word": "帽子",
+            "reading": "ぼうし",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "帽子",
+            "mnemonic": "弧形帽冠加一橫帽簷，穩穩戴在頭頂遮風擋陽。",
+            "example": {
+              "jp": "帽子を脱ぎます。",
+              "zh": "脫下帽子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 190,
+                "d": 64,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    140,
+                    140
+                  ],
+                  [
+                    160,
+                    72
+                  ],
+                  [
+                    200,
+                    62
+                  ],
+                  [
+                    240,
+                    72
+                  ],
+                  [
+                    260,
+                    140
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 145,
+                "y1": 125,
+                "x2": 255,
+                "y2": 125,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 100,
+                "y1": 140,
+                "x2": 300,
+                "y2": 140,
+                "color": "#2563eb",
+                "strokeWidth": 3.2
+              },
+              {
+                "type": "arrow",
+                "x1": 280,
+                "y1": 50,
+                "x2": 245,
+                "y2": 85,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 95,
+                "text": "帽冠",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 72,
+                "y": 140,
+                "text": "帽簷",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "頭頂遮陽物",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ぼうし",
         "kanji": "帽子",
         "chinese": "帽子",
@@ -1132,6 +2142,105 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0818",
+            "word": "眼鏡",
+            "reading": "めがね",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "眼鏡",
+            "mnemonic": "「目（め）」前的兩片鏡子，幫助雙眼看清世界。",
+            "example": {
+              "jp": "この眼鏡は軽いです。",
+              "zh": "這副眼鏡很輕。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 140,
+                "cy": 145,
+                "d": 72,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 260,
+                "cy": 145,
+                "d": 72,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 176,
+                "y1": 145,
+                "x2": 224,
+                "y2": 145,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 104,
+                "y1": 145,
+                "x2": 55,
+                "y2": 120,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 296,
+                "y1": 145,
+                "x2": 345,
+                "y2": 120,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 140,
+                "cy": 145,
+                "d": 14,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 260,
+                "cy": 145,
+                "d": 14,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 72,
+                "text": "目 (雙眼) ＋ 鏡",
+                "color": "#2563eb",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 225,
+                "text": "雙鏡片聚焦視線",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "めがね",
         "kanji": "眼鏡",
         "chinese": "眼鏡",
@@ -1252,6 +2361,138 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0819",
+            "word": "よく",
+            "reading": "よく",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "經常、常常",
+            "mnemonic": "在時間軸上一次又一次高頻率跳動，表示「經常」。",
+            "example": {
+              "jp": "よく図書館へ行きます。",
+              "zh": "我經常去圖書館。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 185,
+                "x2": 350,
+                "y2": 185,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    65,
+                    185
+                  ],
+                  [
+                    95,
+                    95
+                  ],
+                  [
+                    125,
+                    185
+                  ],
+                  [
+                    155,
+                    95
+                  ],
+                  [
+                    185,
+                    185
+                  ],
+                  [
+                    215,
+                    95
+                  ],
+                  [
+                    245,
+                    185
+                  ],
+                  [
+                    275,
+                    95
+                  ],
+                  [
+                    305,
+                    185
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 95,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 95,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 215,
+                "cy": 95,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 275,
+                "cy": 95,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 305,
+                "y1": 165,
+                "x2": 345,
+                "y2": 120,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 185,
+                "y": 55,
+                "text": "高頻率反覆出現",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 230,
+                "text": "經常・常常",
+                "color": "#2563eb",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "よく",
         "kanji": null,
         "chinese": "經常",
@@ -1412,6 +2653,141 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0820",
+            "word": "おめでとうございます",
+            "reading": "おめでとうございます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "恭喜、祝賀",
+            "mnemonic": "禮花從中心向四面八方綻放，用來表達最誠摯的祝賀。",
+            "example": {
+              "jp": "お誕生日おめでとうございます。",
+              "zh": "祝你生日快樂。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 225,
+                "x2": 340,
+                "y2": 225,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 135,
+                "d": 56,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 100,
+                "x2": 200,
+                "y2": 45,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    175,
+                    115
+                  ],
+                  [
+                    125,
+                    75
+                  ],
+                  [
+                    85,
+                    105
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    225,
+                    115
+                  ],
+                  [
+                    275,
+                    75
+                  ],
+                  [
+                    315,
+                    105
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "circle",
+                "cx": 80,
+                "cy": 135,
+                "d": 18,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 320,
+                "cy": 135,
+                "d": 18,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 135,
+                "text": "祝賀",
+                "color": "#d97706",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 195,
+                "text": "喜悅綻放",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 195,
+                "text": "誠摯恭喜",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "おめでとうございます",
         "kanji": null,
         "chinese": "恭喜",

@@ -2,6 +2,127 @@
   "lesson_6": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_0228",
+            "word": "食べます",
+            "reading": "たべます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "吃",
+            "mnemonic": "人張開嘴巴，把盤中食物送入口中咀嚼消化。",
+            "example": {
+              "jp": "朝ごはんを食べます。",
+              "zh": "吃早餐。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 225,
+                "x2": 180,
+                "y2": 225,
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 205,
+                "d": 24,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 125,
+                "y": 192,
+                "w": 26,
+                "h": 24,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 230,
+                "y1": 125,
+                "x2": 325,
+                "y2": 85,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 230,
+                "y1": 125,
+                "x2": 325,
+                "y2": 165,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    120,
+                    180
+                  ],
+                  [
+                    160,
+                    120
+                  ],
+                  [
+                    218,
+                    122
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 122,
+                "x2": 245,
+                "y2": 125,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 250,
+                "text": "食物",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 195,
+                "text": "張口吞入",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 55,
+                "text": "食べます",
+                "color": "#2563eb",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "たべます",
         "kanji": "食べます",
         "chinese": "吃",
@@ -123,6 +244,130 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0229",
+            "word": "飲みます",
+            "reading": "のみます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "喝，服用",
+            "mnemonic": "傾斜杯子讓藍色水流沿弧線滑下，一口喝進喉嚨。",
+            "example": {
+              "jp": "毎朝コーヒーを飲みます。",
+              "zh": "每天早上喝咖啡。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 70,
+                "y1": 115,
+                "x2": 120,
+                "y2": 65,
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "line",
+                "x1": 70,
+                "y1": 115,
+                "x2": 115,
+                "y2": 160,
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 160,
+                "x2": 165,
+                "y2": 110,
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 118,
+                "cy": 118,
+                "d": 34,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    155,
+                    112
+                  ],
+                  [
+                    205,
+                    125
+                  ],
+                  [
+                    225,
+                    175
+                  ],
+                  [
+                    225,
+                    225
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 225,
+                "y1": 165,
+                "x2": 225,
+                "y2": 220,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 225,
+                "cy": 238,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 195,
+                "text": "傾斜倒水",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 300,
+                "y": 155,
+                "text": "水流滑落",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 300,
+                "y": 238,
+                "text": "飲みます",
+                "color": "#16a34a",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "のみます",
         "kanji": "飲みます",
         "chinese": "喝，服用",
@@ -269,6 +514,130 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0230",
+            "word": "吸います",
+            "reading": "すいます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "吸（煙）",
+            "mnemonic": "氣流與煙霧受負壓吸引，一路聚攏並吸進中心點。",
+            "example": {
+              "jp": "父はたばこを吸います。",
+              "zh": "爸爸抽菸。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 145,
+                "w": 75,
+                "h": 20,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 55,
+                "cy": 155,
+                "d": 18,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    140
+                  ],
+                  [
+                    45,
+                    105
+                  ],
+                  [
+                    75,
+                    85
+                  ],
+                  [
+                    65,
+                    55
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 310,
+                "cy": 155,
+                "d": 60,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 100,
+                "x2": 270,
+                "y2": 138,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 155,
+                "x2": 270,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 210,
+                "x2": 270,
+                "y2": 172,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 90,
+                "y": 200,
+                "text": "煙霧・空氣",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 210,
+                "y": 75,
+                "text": "向內吸入",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 310,
+                "y": 215,
+                "text": "吸います",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "すいます",
         "kanji": "吸います",
         "chinese": "吸（煙）",
@@ -385,6 +754,136 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0231",
+            "word": "見ます",
+            "reading": "みます",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "看",
+            "mnemonic": "大眼睛張開，兩道視線發散掃向目標，一覽無遺。",
+            "example": {
+              "jp": "テレビを見ます。",
+              "zh": "看電視。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    150
+                  ],
+                  [
+                    100,
+                    105
+                  ],
+                  [
+                    145,
+                    150
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    150
+                  ],
+                  [
+                    100,
+                    195
+                  ],
+                  [
+                    145,
+                    150
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 150,
+                "d": 34,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 95,
+                "w": 80,
+                "h": 110,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 140,
+                "x2": 255,
+                "y2": 108,
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 150,
+                "x2": 255,
+                "y2": 150,
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 160,
+                "x2": 255,
+                "y2": 192,
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 225,
+                "text": "目 (眼睛)",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 205,
+                "y": 80,
+                "text": "視線投射",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 150,
+                "text": "見ます",
+                "color": "#d97706",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "みます",
         "kanji": "見ます",
         "chinese": "看",
@@ -516,6 +1015,161 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0232",
+            "word": "聞きます",
+            "reading": "ききます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "聽",
+            "mnemonic": "聲波一圈圈擴散撞進門縫裡的耳朵，專心聆聽。",
+            "example": {
+              "jp": "音楽を聞きます。",
+              "zh": "聽音樂。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 65,
+                "cy": 150,
+                "d": 18,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    88,
+                    125
+                  ],
+                  [
+                    102,
+                    150
+                  ],
+                  [
+                    88,
+                    175
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    112,
+                    105
+                  ],
+                  [
+                    134,
+                    150
+                  ],
+                  [
+                    112,
+                    195
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    138,
+                    85
+                  ],
+                  [
+                    168,
+                    150
+                  ],
+                  [
+                    138,
+                    215
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "rect",
+                "x": 245,
+                "y": 75,
+                "w": 100,
+                "h": 150,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    285,
+                    120
+                  ],
+                  [
+                    312,
+                    145
+                  ],
+                  [
+                    295,
+                    185
+                  ],
+                  [
+                    278,
+                    172
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 175,
+                "y1": 150,
+                "x2": 240,
+                "y2": 150,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 110,
+                "y": 242,
+                "text": "聲波傳遞",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 52,
+                "text": "門＋耳＝聞",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 245,
+                "text": "聞きます",
+                "color": "#d97706",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ききます",
         "kanji": "聞きます",
         "chinese": "聽",
@@ -662,6 +1316,118 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0233",
+            "word": "読みます",
+            "reading": "よみます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "閱讀",
+            "mnemonic": "翻開書頁，視線沿著文字一行行掃描，將言詞讀入腦中。",
+            "example": {
+              "jp": "本を読みます。",
+              "zh": "讀書。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 95,
+                "w": 125,
+                "h": 135,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 190,
+                "y": 95,
+                "w": 125,
+                "h": 135,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 125,
+                "x2": 170,
+                "y2": 125,
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 155,
+                "x2": 170,
+                "y2": 155,
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 210,
+                "y1": 125,
+                "x2": 295,
+                "y2": 125,
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 210,
+                "y1": 155,
+                "x2": 295,
+                "y2": 155,
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 85,
+                "y1": 185,
+                "x2": 295,
+                "y2": 185,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 335,
+                "cy": 65,
+                "d": 30,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 190,
+                "y": 58,
+                "text": "逐行閱讀",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 190,
+                "y": 250,
+                "text": "読みます",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "よみます",
         "kanji": "読みます",
         "chinese": "閱讀",
@@ -843,6 +1609,135 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0234",
+            "word": "書きます",
+            "reading": "かきます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "書寫",
+            "mnemonic": "握筆在紙面上來回刻畫出蜿蜒軌跡，留下文字印記。",
+            "example": {
+              "jp": "手紙を書きます。",
+              "zh": "寫信。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 70,
+                "w": 230,
+                "h": 165,
+                "color": "#94a3b8",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 120,
+                "x2": 275,
+                "y2": 120,
+                "color": "#94a3b8",
+                "strokeWidth": 1.5
+              },
+              {
+                "type": "line",
+                "x1": 85,
+                "y1": 170,
+                "x2": 275,
+                "y2": 170,
+                "color": "#94a3b8",
+                "strokeWidth": 1.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    118
+                  ],
+                  [
+                    125,
+                    92
+                  ],
+                  [
+                    150,
+                    145
+                  ],
+                  [
+                    185,
+                    112
+                  ],
+                  [
+                    215,
+                    165
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3.2
+              },
+              {
+                "type": "line",
+                "x1": 215,
+                "y1": 165,
+                "x2": 335,
+                "y2": 55,
+                "color": "#1e293b",
+                "strokeWidth": 6
+              },
+              {
+                "type": "arrow",
+                "x1": 205,
+                "y1": 195,
+                "x2": 265,
+                "y2": 195,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 215,
+                "cy": 165,
+                "d": 14,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 205,
+                "text": "筆跡流動",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 325,
+                "y": 125,
+                "text": "落筆",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 180,
+                "y": 252,
+                "text": "書きます",
+                "color": "#dc2626",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "かきます",
         "kanji": "書きます",
         "chinese": "書寫",
@@ -984,6 +1879,106 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0235",
+            "word": "買います",
+            "reading": "かいます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "購買",
+            "mnemonic": "金錢與商品雙向交換，把東西裝進「買」的網袋提走。",
+            "example": {
+              "jp": "靴を買います。",
+              "zh": "買鞋子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 145,
+                "d": 68,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 145,
+                "text": "¥ 金錢",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "rect",
+                "x": 260,
+                "y": 105,
+                "w": 80,
+                "h": 80,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 300,
+                "y": 145,
+                "text": "商品",
+                "color": "#16a34a",
+                "size": 17
+              },
+              {
+                "type": "arrow",
+                "x1": 148,
+                "y1": 120,
+                "x2": 248,
+                "y2": 120,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 248,
+                "y1": 175,
+                "x2": 148,
+                "y2": 175,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 198,
+                "y": 92,
+                "text": "付出",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 198,
+                "y": 202,
+                "text": "取得",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "買います (交換)",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "かいます",
         "kanji": "買います",
         "chinese": "購買",
@@ -1115,6 +2110,108 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0236",
+            "word": "撮ります",
+            "reading": "とります",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "拍（照），攝影",
+            "mnemonic": "透過觀景窗瞄準畫面，按下快門瞬間定格影像。",
+            "example": {
+              "jp": "写真を撮ります。",
+              "zh": "拍照。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 75,
+                "w": 250,
+                "h": 150,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 270,
+                "y": 58,
+                "w": 36,
+                "h": 17,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 150,
+                "d": 100,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 150,
+                "d": 52,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 162,
+                "y1": 150,
+                "x2": 238,
+                "y2": 150,
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 112,
+                "x2": 200,
+                "y2": 188,
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 288,
+                "y1": 36,
+                "x2": 288,
+                "y2": 56,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 205,
+                "y": 48,
+                "text": "快門定格",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "撮ります",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "とります",
         "kanji": "撮ります",
         "chinese": "拍（照），攝影",
@@ -1236,6 +2333,127 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0237",
+            "word": "します",
+            "reading": "します",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "做",
+            "mnemonic": "動手旋轉齒輪或連結名詞，把想法化為實際行動。",
+            "example": {
+              "jp": "毎日運動します。",
+              "zh": "每天做運動。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 115,
+                "w": 90,
+                "h": 70,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 150,
+                "text": "名詞 (事)",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 150,
+                "x2": 190,
+                "y2": 150,
+                "color": "#1e293b",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 150,
+                "d": 88,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    215,
+                    120
+                  ],
+                  [
+                    245,
+                    95
+                  ],
+                  [
+                    275,
+                    120
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    275,
+                    180
+                  ],
+                  [
+                    245,
+                    205
+                  ],
+                  [
+                    215,
+                    180
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 295,
+                "y1": 150,
+                "x2": 350,
+                "y2": 150,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 245,
+                "y": 150,
+                "text": "します",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "付諸行動・執行",
+                "color": "#16a34a",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "します",
         "kanji": null,
         "chinese": "做",
@@ -1367,6 +2585,106 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0238",
+            "word": "会います",
+            "reading": "あいます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "遇見（朋友）",
+            "mnemonic": "兩條不同路徑在十字路口交會，兩人面對面相遇。",
+            "example": {
+              "jp": "駅で友達に会います。",
+              "zh": "在車站和朋友見面。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 115,
+                "d": 68,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 80,
+                "cy": 215,
+                "d": 34,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 320,
+                "cy": 215,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 98,
+                "y1": 198,
+                "x2": 170,
+                "y2": 132,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 302,
+                "y1": 198,
+                "x2": 230,
+                "y2": 132,
+                "color": "#16a34a",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 52,
+                "x2": 200,
+                "y2": 74,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 80,
+                "y": 252,
+                "text": "私",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 320,
+                "y": 252,
+                "text": "友達 に",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 115,
+                "text": "会います",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "あいます",
         "kanji": "会います",
         "chinese": "遇見（朋友）",
@@ -1508,6 +2826,167 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0239",
+            "word": "ごはん",
+            "reading": "ごはん",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "餐，米飯",
+            "mnemonic": "碗裡盛滿熱騰騰的白飯，升起三縷溫暖的香氣。",
+            "example": {
+              "jp": "おいしいごはんです。",
+              "zh": "是美味的飯。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    120,
+                    155
+                  ],
+                  [
+                    160,
+                    105
+                  ],
+                  [
+                    240,
+                    105
+                  ],
+                  [
+                    280,
+                    155
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 105,
+                "y1": 155,
+                "x2": 295,
+                "y2": 155,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    105,
+                    155
+                  ],
+                  [
+                    135,
+                    215
+                  ],
+                  [
+                    265,
+                    215
+                  ],
+                  [
+                    295,
+                    155
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "rect",
+                "x": 165,
+                "y": 215,
+                "w": 70,
+                "h": 16,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    160,
+                    95
+                  ],
+                  [
+                    150,
+                    75
+                  ],
+                  [
+                    165,
+                    55
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    200,
+                    90
+                  ],
+                  [
+                    190,
+                    68
+                  ],
+                  [
+                    205,
+                    45
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    240,
+                    95
+                  ],
+                  [
+                    230,
+                    75
+                  ],
+                  [
+                    245,
+                    55
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 185,
+                "text": "ごはん",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 75,
+                "text": "熱飯香氣",
+                "color": "#d97706",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "ごはん",
         "kanji": null,
         "chinese": "餐，米飯",
@@ -1628,6 +3107,133 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0240",
+            "word": "朝ごはん",
+            "reading": "あさごはん",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "早餐",
+            "mnemonic": "太陽從地平線升「朝」，配上一碗「飯」就是早餐。",
+            "example": {
+              "jp": "朝ごはんを食べます。",
+              "zh": "吃早餐。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 165,
+                "x2": 355,
+                "y2": 165,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    65,
+                    165
+                  ],
+                  [
+                    105,
+                    95
+                  ],
+                  [
+                    175,
+                    65
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 115,
+                "d": 44,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 128,
+                "y1": 95,
+                "x2": 162,
+                "y2": 70,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    220,
+                    195
+                  ],
+                  [
+                    240,
+                    235
+                  ],
+                  [
+                    290,
+                    235
+                  ],
+                  [
+                    310,
+                    195
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 215,
+                "y1": 195,
+                "x2": 315,
+                "y2": 195,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "line",
+                "x1": 265,
+                "y1": 185,
+                "x2": 335,
+                "y2": 168,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 195,
+                "text": "朝 (日出)",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 265,
+                "y": 254,
+                "text": "ごはん (飯)",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "あさごはん",
         "kanji": "朝ごはん",
         "chinese": "早餐",
@@ -1758,6 +3364,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0241",
+            "word": "昼ごはん",
+            "reading": "ひるごはん",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "中餐、午餐",
+            "mnemonic": "太陽升到正「午」頭頂正中央，該吃午餐了。",
+            "example": {
+              "jp": "昼ごはんは何ですか。",
+              "zh": "午餐吃什麼？"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    50,
+                    145
+                  ],
+                  [
+                    125,
+                    72
+                  ],
+                  [
+                    200,
+                    55
+                  ],
+                  [
+                    275,
+                    72
+                  ],
+                  [
+                    350,
+                    145
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 78,
+                "d": 40,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 104,
+                "x2": 200,
+                "y2": 158,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 168,
+                "w": 130,
+                "h": 66,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 175,
+                "cy": 201,
+                "d": 34,
+                "color": "#2563eb"
+              },
+              {
+                "type": "circle",
+                "cx": 228,
+                "cy": 201,
+                "d": 24,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 120,
+                "text": "昼 (正午)",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 254,
+                "text": "ごはん (中餐)",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "ひるごはん",
         "kanji": "昼ごはん",
         "chinese": "中餐",
@@ -1903,6 +3619,107 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0242",
+            "word": "晩ごはん",
+            "reading": "ばんごはん",
+            "pitch": [
+              0,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "晚餐",
+            "mnemonic": "太陽西沉月亮「晩」上出現，桌上的飯就是晚餐。",
+            "example": {
+              "jp": "晩ごはんを作ります。",
+              "zh": "做晚餐。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 165,
+                "x2": 355,
+                "y2": 165,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    205,
+                    65
+                  ],
+                  [
+                    275,
+                    95
+                  ],
+                  [
+                    320,
+                    155
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 105,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 245,
+                "y1": 72,
+                "x2": 278,
+                "y2": 90,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 135,
+                "cy": 208,
+                "d": 56,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 135,
+                "cy": 208,
+                "d": 30,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 195,
+                "text": "晩 (夜晚)",
+                "color": "#2563eb",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 254,
+                "text": "ごはん (晚餐)",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ばんごはん",
         "kanji": "晩ごはん",
         "chinese": "晚餐",
@@ -2028,6 +3845,147 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0243",
+            "word": "パン",
+            "reading": "パン",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "麵包",
+            "mnemonic": "圓拱膨鬆的吐司切片，音似「胖」(パン)軟綿綿。",
+            "example": {
+              "jp": "朝、パンを食べます。",
+              "zh": "早上吃麵包。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 75,
+                "y1": 225,
+                "x2": 325,
+                "y2": 225,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 105,
+                "y": 135,
+                "w": 150,
+                "h": 90,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    105,
+                    135
+                  ],
+                  [
+                    135,
+                    88
+                  ],
+                  [
+                    180,
+                    78
+                  ],
+                  [
+                    225,
+                    88
+                  ],
+                  [
+                    255,
+                    135
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "line",
+                "x1": 215,
+                "y1": 92,
+                "x2": 215,
+                "y2": 225,
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 235,
+                "y1": 165,
+                "x2": 290,
+                "y2": 165,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    70
+                  ],
+                  [
+                    138,
+                    55
+                  ],
+                  [
+                    150,
+                    42
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    195,
+                    70
+                  ],
+                  [
+                    188,
+                    55
+                  ],
+                  [
+                    200,
+                    42
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 315,
+                "y": 142,
+                "text": "切開切片",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 180,
+                "y": 252,
+                "text": "パン (麵包)",
+                "color": "#d97706",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "パン",
         "kanji": null,
         "chinese": "麵包",
@@ -2158,6 +4116,112 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0244",
+            "word": "卵",
+            "reading": "たまご",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "蛋、雞蛋",
+            "mnemonic": "「卵」字左右對稱像兩顆蛋，敲開裡面是圓圓蛋黃。",
+            "example": {
+              "jp": "卵を二つ買います。",
+              "zh": "買兩顆雞蛋。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 135,
+                "cy": 150,
+                "d": 105,
+                "color": "#1e293b",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    92,
+                    145
+                  ],
+                  [
+                    120,
+                    160
+                  ],
+                  [
+                    142,
+                    138
+                  ],
+                  [
+                    178,
+                    155
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 150,
+                "x2": 245,
+                "y2": 150,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 155,
+                "d": 86,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 155,
+                "d": 42,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 65,
+                "text": "卵 = 雙蛋對稱",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 85,
+                "text": "蛋黃",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 215,
+                "y": 245,
+                "text": "たまご (雞蛋)",
+                "color": "#dc2626",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "たまご",
         "kanji": "卵",
         "chinese": "雞蛋",
@@ -2283,6 +4347,131 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0245",
+            "word": "肉",
+            "reading": "にく",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "肉",
+            "mnemonic": "「肉」字方框裡疊著兩層「人」字紋理，像切塊鮮肉。",
+            "example": {
+              "jp": "肉と野菜を食べます。",
+              "zh": "吃肉和蔬菜。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 75,
+                "w": 110,
+                "h": 120,
+                "color": "#1e293b",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    128
+                  ],
+                  [
+                    130,
+                    92
+                  ],
+                  [
+                    165,
+                    128
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    172
+                  ],
+                  [
+                    130,
+                    136
+                  ],
+                  [
+                    165,
+                    172
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 135,
+                "x2": 245,
+                "y2": 135,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 255,
+                "y": 95,
+                "w": 95,
+                "h": 80,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    268,
+                    120
+                  ],
+                  [
+                    300,
+                    135
+                  ],
+                  [
+                    336,
+                    120
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 130,
+                "y": 52,
+                "text": "層層肉紋",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 215,
+                "y": 238,
+                "text": "にく (肉)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "にく",
         "kanji": "肉",
         "chinese": "肉",
@@ -2413,6 +4602,155 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0246",
+            "word": "魚",
+            "reading": "さかな",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "魚",
+            "mnemonic": "「魚」上頭中田下四點尾，游在水波裡（さかな）。",
+            "example": {
+              "jp": "魚が好きです。",
+              "zh": "喜歡吃魚。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    45,
+                    215
+                  ],
+                  [
+                    120,
+                    200
+                  ],
+                  [
+                    200,
+                    215
+                  ],
+                  [
+                    280,
+                    200
+                  ],
+                  [
+                    355,
+                    215
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    115,
+                    145
+                  ],
+                  [
+                    175,
+                    95
+                  ],
+                  [
+                    245,
+                    145
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    115,
+                    145
+                  ],
+                  [
+                    175,
+                    195
+                  ],
+                  [
+                    245,
+                    145
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 245,
+                "y1": 145,
+                "x2": 295,
+                "y2": 112,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 245,
+                "y1": 145,
+                "x2": 295,
+                "y2": 178,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 295,
+                "y1": 112,
+                "x2": 295,
+                "y2": 178,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 142,
+                "cy": 140,
+                "d": 14,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 105,
+                "y1": 145,
+                "x2": 55,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 65,
+                "text": "魚鱗(田)＋尾(灬)",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "さかな (魚)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "さかな",
         "kanji": "魚",
         "chinese": "魚",
@@ -2543,6 +4881,137 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0247",
+            "word": "野菜",
+            "reading": "やさい",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "蔬菜",
+            "mnemonic": "在「野」外田地長出帶「艹」字頭的綠葉就是蔬菜。",
+            "example": {
+              "jp": "野菜をたくさん食べます。",
+              "zh": "吃很多蔬菜。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 205,
+                "x2": 345,
+                "y2": 205,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 175,
+                "w": 250,
+                "h": 30,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 145,
+                "y1": 175,
+                "x2": 145,
+                "y2": 98,
+                "color": "#16a34a",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    138
+                  ],
+                  [
+                    100,
+                    118
+                  ],
+                  [
+                    105,
+                    88
+                  ],
+                  [
+                    145,
+                    118
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    138
+                  ],
+                  [
+                    190,
+                    118
+                  ],
+                  [
+                    185,
+                    88
+                  ],
+                  [
+                    145,
+                    118
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 135,
+                "d": 54,
+                "color": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 92,
+                "x2": 145,
+                "y2": 55,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 72,
+                "text": "艹 (草木嫩芽)",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "やさい (蔬菜)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "やさい",
         "kanji": "野菜",
         "chinese": "蔬菜",
@@ -2668,6 +5137,107 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0248",
+            "word": "果物",
+            "reading": "くだもの",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "水果",
+            "mnemonic": "「木」字樹上結出「田」般飽滿果實，摘下的食物。",
+            "example": {
+              "jp": "果物が好きです。",
+              "zh": "喜歡吃水果。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 60,
+                "y1": 220,
+                "x2": 340,
+                "y2": 220,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 165,
+                "y1": 220,
+                "x2": 165,
+                "y2": 120,
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 165,
+                "cy": 105,
+                "d": 96,
+                "color": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 138,
+                "cy": 100,
+                "d": 24,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 190,
+                "cy": 112,
+                "d": 24,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 222,
+                "y1": 125,
+                "x2": 275,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 175,
+                "d": 48,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 95,
+                "text": "木上結果",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "くだもの (水果)",
+                "color": "#dc2626",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "くだもの",
         "kanji": "果物",
         "chinese": "水果",
@@ -2793,6 +5363,136 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0249",
+            "word": "水",
+            "reading": "みず",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "水",
+            "mnemonic": "中間一道直線水流，左右濺起水花，就是「水」字。",
+            "example": {
+              "jp": "冷たい水を飲みます。",
+              "zh": "喝冰水。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 55,
+                "x2": 200,
+                "y2": 185,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    110,
+                    110
+                  ],
+                  [
+                    160,
+                    110
+                  ],
+                  [
+                    125,
+                    165
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    275,
+                    92
+                  ],
+                  [
+                    220,
+                    125
+                  ],
+                  [
+                    290,
+                    165
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 155,
+                "x2": 200,
+                "y2": 192,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    208
+                  ],
+                  [
+                    150,
+                    222
+                  ],
+                  [
+                    200,
+                    208
+                  ],
+                  [
+                    250,
+                    222
+                  ],
+                  [
+                    305,
+                    208
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 70,
+                "d": 22,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 298,
+                "y": 65,
+                "text": "中央水流＋水花",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "みず (水)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "みず",
         "kanji": "水",
         "chinese": "水",
@@ -2908,6 +5608,127 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0250",
+            "word": "お茶",
+            "reading": "おちゃ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "茶、綠茶",
+            "mnemonic": "草木「艹」葉沖出清香熱茶，加上「お」更顯禮貌。",
+            "example": {
+              "jp": "お茶を飲みましょう。",
+              "zh": "一起喝茶吧。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 220,
+                "x2": 285,
+                "y2": 220,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 140,
+                "w": 110,
+                "h": 80,
+                "color": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 180,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    175,
+                    130
+                  ],
+                  [
+                    165,
+                    105
+                  ],
+                  [
+                    180,
+                    80
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    225,
+                    130
+                  ],
+                  [
+                    215,
+                    105
+                  ],
+                  [
+                    230,
+                    80
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 75,
+                "y1": 180,
+                "x2": 135,
+                "y2": 180,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 55,
+                "text": "艹 茶葉清香",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 155,
+                "text": "お (敬稱)",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "おちゃ (茶)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "おちゃ",
         "kanji": "お茶",
         "chinese": "茶",
@@ -3033,6 +5854,133 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0251",
+            "word": "紅茶",
+            "reading": "こうちゃ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "紅茶",
+            "mnemonic": "「紅」色琥珀茶湯沖入「茶」杯，就是香濃的紅茶。",
+            "example": {
+              "jp": "紅茶をください。",
+              "zh": "請給我紅茶。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 145,
+                "d": 58,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 145,
+                "x2": 205,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "rect",
+                "x": 215,
+                "y": 120,
+                "w": 96,
+                "h": 72,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    311,
+                    135
+                  ],
+                  [
+                    338,
+                    145
+                  ],
+                  [
+                    338,
+                    168
+                  ],
+                  [
+                    311,
+                    178
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 198,
+                "y1": 195,
+                "x2": 328,
+                "y2": 195,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    263,
+                    110
+                  ],
+                  [
+                    253,
+                    85
+                  ],
+                  [
+                    270,
+                    62
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 92,
+                "text": "紅 (琥珀色)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 263,
+                "y": 156,
+                "text": "茶",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "こうちゃ (紅茶)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "こうちゃ",
         "kanji": "紅茶",
         "chinese": "紅茶",
@@ -3158,6 +6106,141 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0252",
+            "word": "牛乳",
+            "reading": "ぎゅうにゅう",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "牛奶",
+            "mnemonic": "牛角雙弧象徵「牛」，白色液滴流進容器就是「牛乳」。",
+            "example": {
+              "jp": "毎朝、牛乳を飲みます。",
+              "zh": "每天早上喝牛奶。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    75
+                  ],
+                  [
+                    80,
+                    105
+                  ],
+                  [
+                    115,
+                    110
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    175,
+                    75
+                  ],
+                  [
+                    150,
+                    105
+                  ],
+                  [
+                    115,
+                    110
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 145,
+                "d": 56,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 205,
+                "text": "牛 (來源)",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 145,
+                "x2": 230,
+                "y2": 145,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "rect",
+                "x": 245,
+                "y": 80,
+                "w": 80,
+                "h": 130,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    248,
+                    135
+                  ],
+                  [
+                    272,
+                    125
+                  ],
+                  [
+                    298,
+                    142
+                  ],
+                  [
+                    322,
+                    132
+                  ]
+                ],
+                "color": "#2563eb"
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 175,
+                "text": "乳 (白液)",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "牛 → 乳 = 牛奶",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "ぎゅうにゅう",
         "kanji": "牛乳",
         "chinese": "牛奶",
@@ -3293,6 +6376,121 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0253",
+            "word": "ジュース",
+            "reading": "ジュース",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "果汁",
+            "mnemonic": "太陽般鮮果被壓榨出汁，沿吸管吸上來就是「ジュース」。",
+            "example": {
+              "jp": "冷たいジュースを飲む。",
+              "zh": "喝冰涼的果汁。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 105,
+                "cy": 100,
+                "d": 70,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 50,
+                "x2": 155,
+                "y2": 50,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 145,
+                "y1": 120,
+                "x2": 205,
+                "y2": 165,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 215,
+                "y": 125,
+                "w": 90,
+                "h": 115,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    218,
+                    160
+                  ],
+                  [
+                    245,
+                    152
+                  ],
+                  [
+                    275,
+                    166
+                  ],
+                  [
+                    302,
+                    156
+                  ]
+                ],
+                "color": "#d97706"
+              },
+              {
+                "type": "line",
+                "x1": 255,
+                "y1": 215,
+                "x2": 285,
+                "y2": 75,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 285,
+                "y1": 75,
+                "x2": 335,
+                "y2": 65,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 185,
+                "text": "鮮果壓榨",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 260,
+                "y": 255,
+                "text": "吸管暢飲果汁",
+                "color": "#16a34a",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ジュース",
         "kanji": null,
         "chinese": "果汁",
@@ -3423,6 +6621,136 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0254",
+            "word": "ビール",
+            "reading": "ビール",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "啤酒",
+            "mnemonic": "金黃酒體頂著綿密泡沫、氣泡不斷上升就是「ビール」。",
+            "example": {
+              "jp": "冷たいビールが飲みたい。",
+              "zh": "想喝冰啤酒。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 105,
+                "w": 110,
+                "h": 130,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    245,
+                    130
+                  ],
+                  [
+                    285,
+                    140
+                  ],
+                  [
+                    285,
+                    195
+                  ],
+                  [
+                    245,
+                    205
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    130,
+                    105
+                  ],
+                  [
+                    155,
+                    70
+                  ],
+                  [
+                    190,
+                    82
+                  ],
+                  [
+                    225,
+                    68
+                  ],
+                  [
+                    250,
+                    105
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 165,
+                "cy": 195,
+                "d": 14,
+                "color": "#d97706"
+              },
+              {
+                "type": "circle",
+                "cx": 210,
+                "cy": 170,
+                "d": 18,
+                "color": "#d97706"
+              },
+              {
+                "type": "arrow",
+                "x1": 190,
+                "y1": 215,
+                "x2": 190,
+                "y2": 120,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 190,
+                "y": 50,
+                "text": "綿密泡沫",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 325,
+                "y": 170,
+                "text": "麥香金黃",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 190,
+                "y": 254,
+                "text": "氣泡上升 = 啤酒",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ビール",
         "kanji": null,
         "chinese": "啤酒",
@@ -3548,6 +6876,119 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0255",
+            "word": "お酒",
+            "reading": "おさけ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "酒類，日本酒",
+            "mnemonic": "加上禮貌的「お」光環，從德利酒壺倒入清酒杯就是「お酒」。",
+            "example": {
+              "jp": "父はお酒が好きです。",
+              "zh": "爸爸喜歡喝酒。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 115,
+                "d": 52,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 115,
+                "text": "お (禮貌)",
+                "color": "#2563eb",
+                "size": 14
+              },
+              {
+                "type": "rect",
+                "x": 150,
+                "y": 115,
+                "w": 60,
+                "h": 105,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 222,
+                "x2": 350,
+                "y2": 222,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 210,
+                "y1": 120,
+                "x2": 275,
+                "y2": 170,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 175,
+                "w": 50,
+                "h": 45,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    280,
+                    165
+                  ],
+                  [
+                    272,
+                    140
+                  ],
+                  [
+                    292,
+                    115
+                  ],
+                  [
+                    284,
+                    90
+                  ]
+                ],
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 180,
+                "y": 78,
+                "text": "酒壺斟酒",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "お + 酒 = 清酒",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "おさけ",
         "kanji": "お酒",
         "chinese": "酒類，日本酒",
@@ -3673,6 +7114,126 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0256",
+            "word": "ビデオ",
+            "reading": "ビデオ",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "錄影帶，錄影機",
+            "mnemonic": "雙捲軸磁帶旋轉流動，把畫面錄入播放就是「ビデオ」。",
+            "example": {
+              "jp": "旅行のビデオを見る。",
+              "zh": "看旅行的錄影。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 75,
+                "w": 250,
+                "h": 140,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 145,
+                "cy": 145,
+                "d": 62,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 145,
+                "d": 62,
+                "color": "#2563eb",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 98,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 178,
+                "y1": 120,
+                "x2": 222,
+                "y2": 120,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    195
+                  ],
+                  [
+                    180,
+                    205
+                  ],
+                  [
+                    220,
+                    190
+                  ],
+                  [
+                    255,
+                    195
+                  ]
+                ],
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 52,
+                "text": "雙捲軸磁帶",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 145,
+                "y": 145,
+                "text": "錄",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 145,
+                "text": "播",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "影像紀錄 = 錄影",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ビデオ",
         "kanji": null,
         "chinese": "錄影帶，錄影機",
@@ -3793,6 +7354,121 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0257",
+            "word": "映画",
+            "reading": "えいが",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "電影",
+            "mnemonic": "光束從放映機映照到大銀幕上的動態畫卷，就是「映画」。",
+            "example": {
+              "jp": "週末に映画を見ます。",
+              "zh": "週末看電影。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 50,
+                "y": 125,
+                "w": 60,
+                "h": 50,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 112,
+                "cy": 150,
+                "d": 20,
+                "color": "#d97706",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 125,
+                "y1": 142,
+                "x2": 215,
+                "y2": 75,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 125,
+                "y1": 158,
+                "x2": 215,
+                "y2": 225,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "rect",
+                "x": 220,
+                "y": 65,
+                "w": 135,
+                "h": 170,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    240,
+                    175
+                  ],
+                  [
+                    270,
+                    120
+                  ],
+                  [
+                    305,
+                    165
+                  ],
+                  [
+                    335,
+                    105
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 80,
+                "y": 205,
+                "text": "映 (投射)",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 288,
+                "y": 208,
+                "text": "画 (銀幕)",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 254,
+                "text": "光影投畫 = 電影",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "えいが",
         "kanji": "映画",
         "chinese": "電影",
@@ -3923,6 +7599,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0258",
+            "word": "CD",
+            "reading": "シーディー",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "CD、光碟",
+            "mnemonic": "圓盤環繞中心孔洞旋轉，雷射光點反射讀取音軌就是「CD」。",
+            "example": {
+              "jp": "好きなCDを買います。",
+              "zh": "買喜歡的CD。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 170,
+                "cy": 145,
+                "d": 150,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 170,
+                "cy": 145,
+                "d": 96,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 170,
+                "cy": 145,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 335,
+                "y1": 65,
+                "x2": 222,
+                "y2": 138,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    275,
+                    145
+                  ],
+                  [
+                    295,
+                    165
+                  ],
+                  [
+                    285,
+                    195
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    305,
+                    135
+                  ],
+                  [
+                    330,
+                    165
+                  ],
+                  [
+                    315,
+                    205
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 310,
+                "y": 50,
+                "text": "雷射讀取",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 310,
+                "y": 225,
+                "text": "音波輸出",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 170,
+                "y": 248,
+                "text": "旋轉圓盤 = 光碟",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "CD",
         "kanji": null,
         "chinese": "CD",
@@ -4043,6 +7838,105 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0259",
+            "word": "手紙",
+            "reading": "てがみ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "信",
+            "mnemonic": "親「手」寫在「紙」上折進信封，這封心意就是「手紙」。",
+            "example": {
+              "jp": "友達に手紙を書きます。",
+              "zh": "寫信給朋友。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 95,
+                "y": 85,
+                "w": 210,
+                "h": 130,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 85,
+                "x2": 200,
+                "y2": 160,
+                "color": "#1e293b"
+              },
+              {
+                "type": "line",
+                "x1": 305,
+                "y1": 85,
+                "x2": 200,
+                "y2": 160,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 160,
+                "d": 26,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 45,
+                "y1": 150,
+                "x2": 88,
+                "y2": 150,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 312,
+                "y1": 140,
+                "x2": 355,
+                "y2": 105,
+                "color": "#16a34a",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 65,
+                "y": 120,
+                "text": "手寫",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 60,
+                "text": "紙 (信封)",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "手寫紙封 = 書信",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "てがみ",
         "kanji": "手紙",
         "chinese": "信",
@@ -4168,6 +8062,122 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0260",
+            "word": "レポート",
+            "reading": "レポート",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "報告",
+            "mnemonic": "將條列重點與趨勢圖表整理成書面文件提交，就是「レポート」。",
+            "example": {
+              "jp": "明日レポートを出します。",
+              "zh": "明天要交報告。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 55,
+                "w": 150,
+                "h": 185,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 85,
+                "x2": 200,
+                "y2": 85,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    160
+                  ],
+                  [
+                    125,
+                    130
+                  ],
+                  [
+                    155,
+                    145
+                  ],
+                  [
+                    195,
+                    105
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 185,
+                "x2": 205,
+                "y2": 185,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 95,
+                "y1": 208,
+                "x2": 185,
+                "y2": 208,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 235,
+                "y1": 145,
+                "x2": 295,
+                "y2": 145,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "rect",
+                "x": 300,
+                "y": 115,
+                "w": 55,
+                "h": 60,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 327,
+                "y": 92,
+                "text": "提交",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 150,
+                "y": 256,
+                "text": "整理數據 = 報告",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "レポート",
         "kanji": null,
         "chinese": "報告",
@@ -4293,6 +8303,121 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0261",
+            "word": "写真",
+            "reading": "しゃしん",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "相片、照片",
+            "mnemonic": "「写」下眼前瞬間、「真」實定格在相框裡，就是「写真」。",
+            "example": {
+              "jp": "ここで写真を撮ります。",
+              "zh": "在這裡拍照片。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 80,
+                "w": 260,
+                "h": 145,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 152,
+                "d": 88,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 155,
+                "cy": 152,
+                "d": 38,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "rect",
+                "x": 225,
+                "y": 105,
+                "w": 85,
+                "h": 95,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    232,
+                    182
+                  ],
+                  [
+                    255,
+                    145
+                  ],
+                  [
+                    278,
+                    165
+                  ],
+                  [
+                    303,
+                    130
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 95,
+                "y1": 75,
+                "x2": 75,
+                "y2": 50,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 115,
+                "y1": 75,
+                "x2": 135,
+                "y2": 50,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 268,
+                "y": 60,
+                "text": "寫下真實",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "瞬間定格 = 相片",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "しゃしん",
         "kanji": "写真",
         "chinese": "相片",
@@ -4408,6 +8533,124 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0262",
+            "word": "店",
+            "reading": "みせ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "商店",
+            "mnemonic": "屋簷下掛著暖簾看板、敞開大門迎客展示商品的地方就是「店」。",
+            "example": {
+              "jp": "駅の前に店があります。",
+              "zh": "車站前面有商店。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 220,
+                "x2": 350,
+                "y2": 220,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 110,
+                "y": 110,
+                "w": 180,
+                "h": 110,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    110
+                  ],
+                  [
+                    140,
+                    82
+                  ],
+                  [
+                    200,
+                    82
+                  ],
+                  [
+                    260,
+                    82
+                  ],
+                  [
+                    305,
+                    110
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "rect",
+                "x": 130,
+                "y": 135,
+                "w": 70,
+                "h": 55,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 225,
+                "y": 145,
+                "w": 45,
+                "h": 75,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "arrow",
+                "x1": 345,
+                "y1": 185,
+                "x2": 278,
+                "y2": 185,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 58,
+                "text": "招牌屋簷",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 325,
+                "y": 158,
+                "text": "入內",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "陳列迎客 = 商店",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "みせ",
         "kanji": "店",
         "chinese": "商店",
@@ -4538,6 +8781,137 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0263",
+            "word": "レストラン",
+            "reading": "レストラン",
+            "pitch": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "meaning": "餐廳",
+            "mnemonic": "圓形餐盤兩旁擺好刀叉、上方冒出熱氣，就是西式「レストラン」。",
+            "example": {
+              "jp": "おいしいレストランへ行く。",
+              "zh": "去好吃的餐廳。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 75,
+                "w": 270,
+                "h": 155,
+                "color": "#94a3b8",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 155,
+                "d": 104,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 155,
+                "d": 64,
+                "color": "#d97706"
+              },
+              {
+                "type": "line",
+                "x1": 108,
+                "y1": 105,
+                "x2": 108,
+                "y2": 205,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 96,
+                "y1": 105,
+                "x2": 120,
+                "y2": 105,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 292,
+                "y1": 105,
+                "x2": 292,
+                "y2": 205,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    185,
+                    130
+                  ],
+                  [
+                    175,
+                    100
+                  ],
+                  [
+                    198,
+                    72
+                  ],
+                  [
+                    190,
+                    48
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    215,
+                    130
+                  ],
+                  [
+                    228,
+                    100
+                  ],
+                  [
+                    208,
+                    72
+                  ],
+                  [
+                    220,
+                    48
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 252,
+                "text": "餐盤刀叉 = 餐廳",
+                "color": "#16a34a",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "レストラン",
         "kanji": null,
         "chinese": "餐廳",
@@ -4673,6 +9047,115 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0264",
+            "word": "庭",
+            "reading": "にわ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "院子",
+            "mnemonic": "「广」屋簷旁圍出一片綠地，就是家門口的「庭」院。",
+            "example": {
+              "jp": "庭に花が咲く。",
+              "zh": "院子裡開了花。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 115,
+                "w": 85,
+                "h": 110,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    115
+                  ],
+                  [
+                    108,
+                    65
+                  ],
+                  [
+                    160,
+                    115
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "rect",
+                "x": 150,
+                "y": 150,
+                "w": 175,
+                "h": 75,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 78,
+                "d": 36,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 140,
+                "x2": 235,
+                "y2": 140,
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "text",
+                "x": 108,
+                "y": 170,
+                "text": "广・屋",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 238,
+                "y": 188,
+                "text": "屋外空地",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "庭 (にわ)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "にわ",
         "kanji": "庭",
         "chinese": "院子",
@@ -4803,6 +9286,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0265",
+            "word": "宿題",
+            "reading": "しゅくだい",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "作業",
+            "mnemonic": "帶回家「宿」夜完成的課「題」，就是「宿題」。",
+            "example": {
+              "jp": "宿題をします。",
+              "zh": "寫作業。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 105,
+                "w": 95,
+                "h": 90,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 102,
+                "y": 150,
+                "text": "題 (任務)",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 62,
+                "d": 30,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 230,
+                "y": 115,
+                "w": 105,
+                "h": 110,
+                "color": "#1e293b",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    220,
+                    115
+                  ],
+                  [
+                    282,
+                    82
+                  ],
+                  [
+                    345,
+                    115
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "arrow",
+                "x1": 156,
+                "y1": 148,
+                "x2": 222,
+                "y2": 148,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 189,
+                "y": 128,
+                "text": "帶回家",
+                "color": "#dc2626",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 282,
+                "y": 170,
+                "text": "宿 (過夜)",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "宿題 = 作業",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "しゅくだい",
         "kanji": "宿題",
         "chinese": "作業",
@@ -4928,6 +9530,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0266",
+            "word": "テニス",
+            "reading": "テニス",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "網球",
+            "mnemonic": "球拍把黃球高高打過「網」線，來回對擊就是「テニス」。",
+            "example": {
+              "jp": "テニスをします。",
+              "zh": "打網球。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 105,
+                "w": 290,
+                "h": 120,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 90,
+                "x2": 200,
+                "y2": 235,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 105,
+                "x2": 115,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 285,
+                "y1": 105,
+                "x2": 285,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    85,
+                    165
+                  ],
+                  [
+                    200,
+                    72
+                  ],
+                  [
+                    315,
+                    165
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "circle",
+                "cx": 315,
+                "cy": 165,
+                "d": 24,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 270,
+                "y1": 118,
+                "x2": 305,
+                "y2": 148,
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 44,
+                "text": "過網對擊",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "テニス (網球)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "テニス",
         "kanji": null,
         "chinese": "網球",
@@ -5063,6 +9775,117 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0267",
+            "word": "サッカー",
+            "reading": "サッカー",
+            "pitch": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "足球",
+            "mnemonic": "腳踢弧線球「サッ」一聲飛進球門，就是「サッカー」。",
+            "example": {
+              "jp": "サッカーをする。",
+              "zh": "踢足球。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 220,
+                "x2": 355,
+                "y2": 220,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 95,
+                "w": 75,
+                "h": 125,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 82,
+                "cy": 198,
+                "d": 32,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    98,
+                    188
+                  ],
+                  [
+                    185,
+                    88
+                  ],
+                  [
+                    295,
+                    145
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 268,
+                "y1": 128,
+                "x2": 298,
+                "y2": 146,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 152,
+                "d": 22,
+                "color": "#d97706",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 168,
+                "y": 66,
+                "text": "サッ! 射門",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 302,
+                "y": 74,
+                "text": "球門",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "サッカー (足球)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "サッカー",
         "kanji": null,
         "chinese": "足球",
@@ -5188,6 +10011,114 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0268",
+            "word": "お花見",
+            "reading": "おはなみ",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "賞花",
+            "mnemonic": "鋪好藍墊子，抬頭「見」滿樹櫻「花」，就是「お花見」。",
+            "example": {
+              "jp": "公園でお花見。",
+              "zh": "在公園賞花。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 175,
+                "y": 195,
+                "w": 150,
+                "h": 30,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 92,
+                "d": 64,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 150,
+                "cy": 78,
+                "d": 56,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 125,
+                "cy": 122,
+                "d": 48,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 146,
+                "x2": 115,
+                "y2": 225,
+                "color": "#1e293b",
+                "strokeWidth": 3
+              },
+              {
+                "type": "arrow",
+                "x1": 235,
+                "y1": 190,
+                "x2": 158,
+                "y2": 118,
+                "color": "#d97706",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "text",
+                "x": 126,
+                "y": 86,
+                "text": "花 (櫻花)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 265,
+                "y": 148,
+                "text": "見 (欣賞)",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "お花見 = 賞花",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "おはなみ",
         "kanji": "お花見",
         "chinese": "賞花",
@@ -5323,6 +10254,106 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0269",
+            "word": "何",
+            "reading": "なに",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "什麼",
+            "mnemonic": "面對未知的問號盒，追問究竟是「なに」（什麼）！",
+            "example": {
+              "jp": "何を食べますか。",
+              "zh": "要吃什麼呢？"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 145,
+                "d": 84,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 145,
+                "text": "何 ?",
+                "color": "#2563eb",
+                "size": 20
+              },
+              {
+                "type": "arrow",
+                "x1": 168,
+                "y1": 120,
+                "x2": 268,
+                "y2": 78,
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "arrow",
+                "x1": 172,
+                "y1": 145,
+                "x2": 268,
+                "y2": 145,
+                "color": "#d97706",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "arrow",
+                "x1": 168,
+                "y1": 170,
+                "x2": 268,
+                "y2": 212,
+                "color": "#16a34a",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "circle",
+                "cx": 302,
+                "cy": 75,
+                "d": 36,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "rect",
+                "x": 284,
+                "y": 127,
+                "w": 36,
+                "h": 36,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 284,
+                "y": 194,
+                "w": 36,
+                "h": 36,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "なに = 什麼",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "なに",
         "kanji": "何",
         "chinese": "什麼",
@@ -5448,6 +10479,126 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0270",
+            "word": "いっしょに",
+            "reading": "いっしょに",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "一起",
+            "mnemonic": "兩條路匯聚到「一所」（同一處）並行，就是「いっしょに」。",
+            "example": {
+              "jp": "いっしょに行こう。",
+              "zh": "一起去吧。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 80,
+                "cy": 92,
+                "d": 38,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 80,
+                "cy": 198,
+                "d": 38,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    102,
+                    92
+                  ],
+                  [
+                    155,
+                    115
+                  ],
+                  [
+                    195,
+                    145
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    102,
+                    198
+                  ],
+                  [
+                    155,
+                    175
+                  ],
+                  [
+                    195,
+                    145
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "circle",
+                "cx": 225,
+                "cy": 145,
+                "d": 60,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 258,
+                "y1": 145,
+                "x2": 335,
+                "y2": 145,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 225,
+                "y": 145,
+                "text": "合流",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 298,
+                "y": 122,
+                "text": "同行",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "いっしょに・一起",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "いっしょに",
         "kanji": null,
         "chinese": "一起",
@@ -5588,6 +10739,98 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0271",
+            "word": "ちょっと",
+            "reading": "ちょっと",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "一下子，稍微",
+            "mnemonic": "整條刻度中只取最前面小小一格，就是「ちょっと」。",
+            "example": {
+              "jp": "ちょっと待って。",
+              "zh": "等一下。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 130,
+                "w": 290,
+                "h": 36,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 130,
+                "w": 38,
+                "h": 36,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 93,
+                "y1": 115,
+                "x2": 93,
+                "y2": 182,
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "arrow",
+                "x1": 74,
+                "y1": 75,
+                "x2": 74,
+                "y2": 122,
+                "color": "#dc2626",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "text",
+                "x": 142,
+                "y": 75,
+                "text": "僅此一小段",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 225,
+                "y": 148,
+                "text": "全部 / 很久",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 74,
+                "y": 200,
+                "text": "一點點",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "ちょっと (稍微)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "ちょっと",
         "kanji": null,
         "chinese": "一下子，稍",
@@ -5718,6 +10961,131 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0272",
+            "word": "いつも",
+            "reading": "いつも",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "總是",
+            "mnemonic": "時間軸上每一格都填滿、從不間斷，就是「いつも」（總是）。",
+            "example": {
+              "jp": "いつも元気です。",
+              "zh": "總是很精神。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 145,
+                "x2": 350,
+                "y2": 145,
+                "color": "#1e293b",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "circle",
+                "cx": 80,
+                "cy": 145,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 140,
+                "cy": 145,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 145,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 260,
+                "cy": 145,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 320,
+                "cy": 145,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    80,
+                    118
+                  ],
+                  [
+                    200,
+                    68
+                  ],
+                  [
+                    320,
+                    118
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "arrow",
+                "x1": 295,
+                "y1": 102,
+                "x2": 320,
+                "y2": 118,
+                "color": "#dc2626",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 48,
+                "text": "100% 不間斷",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 192,
+                "text": "每一次都如此",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "いつも (總是)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "いつも",
         "kanji": null,
         "chinese": "總是",
@@ -5873,6 +11241,120 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0273",
+            "word": "時々",
+            "reading": "ときどき",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "時常，有時",
+            "mnemonic": "時間軸上隔幾格才亮一次，斷斷續續出現就是「時々」。",
+            "example": {
+              "jp": "時々本を読みます。",
+              "zh": "有時會看書。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 145,
+                "x2": 350,
+                "y2": 145,
+                "color": "#94a3b8",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "circle",
+                "cx": 80,
+                "cy": 145,
+                "d": 28,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 140,
+                "cy": 145,
+                "d": 34,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 145,
+                "d": 28,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 260,
+                "cy": 145,
+                "d": 28,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 320,
+                "cy": 145,
+                "d": 34,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    140,
+                    118
+                  ],
+                  [
+                    230,
+                    72
+                  ],
+                  [
+                    320,
+                    118
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "text",
+                "x": 230,
+                "y": 50,
+                "text": "偶爾發生",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 195,
+                "text": "隔一段時間一次",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "時々 (有時)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "ときどき",
         "kanji": "時々",
         "chinese": "時常，有時",
@@ -6038,6 +11520,117 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0274",
+            "word": "それから",
+            "reading": "それから",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "然後",
+            "mnemonic": "做完「それ」（那件事）「から」（之後），接著下一件！",
+            "example": {
+              "jp": "食べて、それから寝る。",
+              "zh": "吃飯，然後睡覺。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 215,
+                "x2": 355,
+                "y2": 215,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 105,
+                "w": 95,
+                "h": 75,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 102,
+                "y": 142,
+                "text": "それ (前事)",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "rect",
+                "x": 250,
+                "y": 105,
+                "w": 95,
+                "h": 75,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 298,
+                "y": 142,
+                "text": "下一件事",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 156,
+                "y1": 142,
+                "x2": 242,
+                "y2": 142,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    102,
+                    98
+                  ],
+                  [
+                    200,
+                    66
+                  ],
+                  [
+                    298,
+                    98
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 46,
+                "text": "から (從那之後)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "それから = 然後",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "それから",
         "kanji": null,
         "chinese": "然後",
@@ -6208,6 +11801,106 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0275",
+            "word": "ええ",
+            "reading": "ええ",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "是，嗯（表贊同）",
+            "mnemonic": "聽完對方提問後點頭回應一聲「ええ」，表示贊同。",
+            "example": {
+              "jp": "ええ、そうです。",
+              "zh": "是的，沒錯。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 105,
+                "w": 90,
+                "h": 65,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 138,
+                "text": "對方提問?",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 152,
+                "y1": 138,
+                "x2": 215,
+                "y2": 138,
+                "color": "#94a3b8",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "circle",
+                "cx": 280,
+                "cy": 138,
+                "d": 94,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 252,
+                "y1": 138,
+                "x2": 272,
+                "y2": 158,
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "line",
+                "x1": 272,
+                "y1": 158,
+                "x2": 310,
+                "y2": 116,
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "arrow",
+                "x1": 280,
+                "y1": 46,
+                "x2": 280,
+                "y2": 82,
+                "color": "#d97706",
+                "strokeWidth": 2.6
+              },
+              {
+                "type": "text",
+                "x": 205,
+                "y": 62,
+                "text": "點頭贊同",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 242,
+                "text": "ええ (嗯・是的)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "ええ",
         "kanji": null,
         "chinese": "是，嗯（表贊同）",
@@ -6338,6 +12031,134 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0276",
+            "word": "いいですね",
+            "reading": "いいですね",
+            "pitch": [
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "meaning": "好呀",
+            "mnemonic": "「いい」是好，「ですね」表共鳴，點頭贊同：好呀！",
+            "example": {
+              "jp": "週末の旅行、いいですね。",
+              "zh": "週末去旅行，好呀。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 145,
+                "d": 54,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 145,
+                "text": "？",
+                "color": "#2563eb",
+                "size": 20
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 198,
+                "text": "對方提議",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 135,
+                "y1": 145,
+                "x2": 205,
+                "y2": 145,
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 270,
+                "cy": 145,
+                "d": 84,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 270,
+                "cy": 145,
+                "d": 112,
+                "color": "#d97706"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    248,
+                    146
+                  ],
+                  [
+                    264,
+                    164
+                  ],
+                  [
+                    295,
+                    126
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    335,
+                    118
+                  ],
+                  [
+                    348,
+                    145
+                  ],
+                  [
+                    335,
+                    172
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 62,
+                "text": "ですね (共鳴)",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 228,
+                "text": "いい (好呀！)",
+                "color": "#16a34a",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "いいですね",
         "kanji": null,
         "chinese": "好呀",
@@ -6463,6 +12284,159 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_0277",
+            "word": "わかりました",
+            "reading": "わかりました",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "我明白了",
+            "mnemonic": "「分」開混亂思緒，一刀切分就「明白」了。",
+            "example": {
+              "jp": "はい、わかりました。",
+              "zh": "好的，我明白了。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    55,
+                    115
+                  ],
+                  [
+                    115,
+                    130
+                  ],
+                  [
+                    60,
+                    155
+                  ],
+                  [
+                    120,
+                    170
+                  ],
+                  [
+                    70,
+                    190
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2.4
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    110,
+                    110
+                  ],
+                  [
+                    65,
+                    140
+                  ],
+                  [
+                    118,
+                    158
+                  ],
+                  [
+                    62,
+                    182
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 90,
+                "y": 218,
+                "text": "混亂・不懂",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 175,
+                "y1": 80,
+                "x2": 175,
+                "y2": 205,
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "arrow",
+                "x1": 140,
+                "y1": 150,
+                "x2": 218,
+                "y2": 150,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 175,
+                "y": 52,
+                "text": "分 (切分釐清)",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "rect",
+                "x": 240,
+                "y": 95,
+                "w": 68,
+                "h": 38,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 240,
+                "y": 152,
+                "w": 68,
+                "h": 38,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 338,
+                "cy": 142,
+                "d": 42,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 338,
+                "y": 142,
+                "text": "懂",
+                "color": "#d97706",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 218,
+                "text": "ました (已明白)",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "わかりました",
         "kanji": null,
         "chinese": "我明白了",

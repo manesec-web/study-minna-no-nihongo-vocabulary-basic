@@ -60,3 +60,37 @@ describe('word.goto', () => {
     expect(result.error.code).toBe('invalid-index')
   })
 })
+
+describe('word.replayDrawing', () => {
+  it('increments drawingPlayCount only when reader has items', () => {
+    const reg = makeRegistry()
+    const session = readerSession()
+    const ok = reg.dispatch(session, 'word.replayDrawing', {})
+    expect(ok.ok).toBe(true)
+    expect(session.drawingPlayCount).toBe(1)
+
+    session.screen = 'home'
+    const blocked = reg.dispatch(session, 'word.replayDrawing', {})
+    expect(blocked.ok).toBe(false)
+    expect(session.drawingPlayCount).toBe(1)
+  })
+
+  it('resets drawingPlayCount on word.next, word.prev, and word.goto', () => {
+    const reg = makeRegistry()
+    const session = readerSession()
+    reg.dispatch(session, 'word.replayDrawing', {})
+    expect(session.drawingPlayCount).toBe(1)
+
+    reg.dispatch(session, 'word.next', {})
+    expect(session.drawingPlayCount).toBe(0)
+
+    reg.dispatch(session, 'word.replayDrawing', {})
+    reg.dispatch(session, 'word.prev', {})
+    expect(session.drawingPlayCount).toBe(0)
+
+    reg.dispatch(session, 'word.replayDrawing', {})
+    session.screen = 'toc'
+    reg.dispatch(session, 'word.goto', { index: 2 })
+    expect(session.drawingPlayCount).toBe(0)
+  })
+})

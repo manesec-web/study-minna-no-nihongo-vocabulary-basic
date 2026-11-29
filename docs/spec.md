@@ -39,7 +39,7 @@ A failure names the file, for example `載入失敗（lesson_2.json）`, prints 
 
 ### Home
 
-A 48×48 icon-only `HouseHeart` link (`<a href="/">`, `aria-label="返回應用首頁"`) sits at the top-right corner of the home content area, matching the right-most top-bar button slot in the reader and flashcards. Clicking it navigates to `/`. The loading screen does not show this link.
+A 48×48 icon-only `Grip` link (`<a href="/">`, `aria-label="返回應用首頁"`) sits at the top-right corner of the home content area, matching the right-most top-bar button slot in the reader and flashcards. Clicking it navigates to `/`. The loading screen does not show this link.
 
 The head is three lines above the entries: the large title `大家の日本語`, the medium subtitle `單詞練習` under it, and the line `涵蓋初級 1 – 50 課的單詞` under that. The theme switch sits on the subtitle line. Three large buttons, stacked, in this order, with these exact labels:
 
@@ -84,6 +84,7 @@ An empty lesson cannot be selected, so a press of `開始` always has at least o
 
 Top bar, pinned: back (to the picker), the title `單詞`, a `目錄` button (`List`), then a settings gear (`Settings`). The body is one entry, top to bottom:
 
+- A 400×300 Rough.js memory whiteboard (`WordWhiteboard`) at the top of the entry when `drawing` steps are present, drawing the 6–12 steps sequentially on reveal (or immediately under `prefers-reduced-motion: reduce`), with a bottom-right icon-only replay button (`RotateCw`, no text label) dispatching `word.replayDrawing`.
 - The display word, centered. When 顯示平假名注音 is on and `kanji` is a string, ruby follows Readings. When the switch is off, or `kanji` is `null`, the display word is drawn with no ruby.
 - `chinese`, centered, printed exactly as stored.
 - One centered row of pills: `第N課`, then the speech label from [`data-contract.md`](data-contract.md), then each tag label. Drawn once.

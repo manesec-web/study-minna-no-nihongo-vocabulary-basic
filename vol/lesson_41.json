@@ -2,6 +2,146 @@
   "lesson_41": {
     "vols": [
       {
+        "drawing": [
+          {
+            "id": "v_1452",
+            "word": "いただきます",
+            "reading": "いただきます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "收下、領受（謙讓語）",
+            "mnemonic": "謙卑低頭舉雙手，從上位者「頂」受領取。",
+            "example": {
+              "jp": "先生に本をいただきます。",
+              "zh": "從老師那裡領受書本。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 140,
+                "x2": 355,
+                "y2": 140,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 85,
+                "d": 44,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 85,
+                "text": "上位者",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "rect",
+                "x": 205,
+                "y": 67,
+                "w": 46,
+                "h": 36,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    228,
+                    108
+                  ],
+                  [
+                    248,
+                    150
+                  ],
+                  [
+                    268,
+                    182
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 248,
+                "y1": 150,
+                "x2": 268,
+                "y2": 185,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    230,
+                    195
+                  ],
+                  [
+                    270,
+                    212
+                  ],
+                  [
+                    310,
+                    195
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 145,
+                "cy": 205,
+                "d": 34,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 162,
+                "y1": 205,
+                "x2": 225,
+                "y2": 200,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 240,
+                "text": "謙卑舉手領受",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 245,
+                "text": "我(謙讓)",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "いただきます",
         "kanji": null,
         "chinese": "收下、領受（謙讓語）",
@@ -128,6 +268,118 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1453",
+            "word": "くださいます",
+            "reading": "くださいます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "給我（尊敬語）",
+            "mnemonic": "上位者「下」賜恩惠，物品從上方向我降落。",
+            "example": {
+              "jp": "部長が時計をくださいます。",
+              "zh": "部長賜給我手錶。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 110,
+                "y": 45,
+                "w": 180,
+                "h": 48,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 69,
+                "text": "尊長・對方",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 115,
+                "x2": 350,
+                "y2": 115,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 98,
+                "x2": 200,
+                "y2": 182,
+                "color": "#dc2626",
+                "strokeWidth": 3.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    155,
+                    130
+                  ],
+                  [
+                    200,
+                    145
+                  ],
+                  [
+                    245,
+                    130
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 285,
+                "y": 150,
+                "text": "下賜 (尊敬)",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 215,
+                "d": 52,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 215,
+                "text": "我 (收下)",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 110,
+                "y": 150,
+                "text": "由上而下",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "くださいます",
         "kanji": null,
         "chinese": "給我（尊敬語）",
@@ -259,6 +511,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1454",
+            "word": "やります",
+            "reading": "やります",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "給（晚輩、動物、植物）",
+            "mnemonic": "由上往下送出給晚輩或動植物，如澆水般單向給予。",
+            "example": {
+              "jp": "花に水をやります。",
+              "zh": "給花澆水。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 80,
+                "d": 48,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 80,
+                "text": "我",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 235,
+                "x2": 355,
+                "y2": 235,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 122,
+                "y1": 98,
+                "x2": 230,
+                "y2": 168,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 215,
+                "y": 110,
+                "text": "單向給予",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 210,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 310,
+                "y1": 235,
+                "x2": 310,
+                "y2": 190,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    290,
+                    195
+                  ],
+                  [
+                    310,
+                    178
+                  ],
+                  [
+                    330,
+                    195
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 275,
+                "y": 252,
+                "text": "晚輩・動植物",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "やります",
         "kanji": null,
         "chinese": "給（晚輩、動物、植物）",
@@ -365,6 +727,145 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1455",
+            "word": "呼びます",
+            "reading": "よびます",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "呼叫、叫做",
+            "mnemonic": "張口發出聲波向外擴散，把遠方的人喚來身邊。",
+            "example": {
+              "jp": "タクシーを呼びます。",
+              "zh": "叫計程車。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 155,
+                "d": 44,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 155,
+                "text": "呼",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    125,
+                    130
+                  ],
+                  [
+                    140,
+                    155
+                  ],
+                  [
+                    125,
+                    180
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    150,
+                    112
+                  ],
+                  [
+                    172,
+                    155
+                  ],
+                  [
+                    150,
+                    198
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    178,
+                    92
+                  ],
+                  [
+                    208,
+                    155
+                  ],
+                  [
+                    178,
+                    218
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 165,
+                "y": 65,
+                "text": "聲波召喚",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 155,
+                "d": 42,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 155,
+                "text": "對方",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 285,
+                "y1": 235,
+                "x2": 115,
+                "y2": 235,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 254,
+                "text": "喚來身邊",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "よびます",
         "kanji": "呼びます",
         "chinese": "呼叫、叫做",
@@ -481,6 +982,139 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1456",
+            "word": "取り替えます",
+            "reading": "とりかえます",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "更換",
+            "mnemonic": "先「取」下舊的，再「替」上新的，雙向對調位置。",
+            "example": {
+              "jp": "電池を取り替えます。",
+              "zh": "更換電池。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 65,
+                "y": 120,
+                "w": 70,
+                "h": 70,
+                "color": "#94a3b8",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 155,
+                "text": "舊",
+                "color": "#dc2626",
+                "size": 20
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 120,
+                "w": 70,
+                "h": 70,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 300,
+                "y": 155,
+                "text": "新",
+                "color": "#16a34a",
+                "size": 20
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    120,
+                    108
+                  ],
+                  [
+                    200,
+                    68
+                  ],
+                  [
+                    278,
+                    108
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 245,
+                "y1": 86,
+                "x2": 282,
+                "y2": 110,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 50,
+                "text": "取下舊物",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    280,
+                    202
+                  ],
+                  [
+                    200,
+                    242
+                  ],
+                  [
+                    122,
+                    202
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 155,
+                "y1": 224,
+                "x2": 118,
+                "y2": 200,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 256,
+                "text": "換上新物",
+                "color": "#2563eb",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "とりかえます",
         "kanji": "取り替えます",
         "chinese": "更換",
@@ -597,6 +1231,127 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1457",
+            "word": "親切にします",
+            "reading": "しんせつにします",
+            "pitch": [
+              1,
+              0,
+              0,
+              0,
+              0,
+              0,
+              1,
+              0
+            ],
+            "meaning": "親切對待",
+            "mnemonic": "溫暖的愛心像光環一樣，主動伸手溫柔包圍對方。",
+            "example": {
+              "jp": "友達に親切にします。",
+              "zh": "親切對待朋友。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 250,
+                "cy": 155,
+                "d": 110,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 250,
+                "cy": 155,
+                "d": 46,
+                "color": "#1e293b",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 250,
+                "y": 155,
+                "text": "對方",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 155,
+                "d": 46,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 155,
+                "text": "我",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "arrow",
+                "x1": 122,
+                "y1": 155,
+                "x2": 188,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    195,
+                    95
+                  ],
+                  [
+                    250,
+                    72
+                  ],
+                  [
+                    305,
+                    95
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 250,
+                "y": 52,
+                "text": "溫暖呵護",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 155,
+                "y": 125,
+                "text": "親切",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "溫柔體貼對待",
+                "color": "#d97706",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "しんせつにします",
         "kanji": "親切にします",
         "chinese": "親切對待",
@@ -708,6 +1463,109 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1458",
+            "word": "可愛い",
+            "reading": "かわいい",
+            "pitch": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "meaning": "可愛",
+            "mnemonic": "圓滾滾的小臉加上閃亮眼神，讓人心花朵朵開。",
+            "example": {
+              "jp": "この猫は可愛いです。",
+              "zh": "這隻貓很可愛。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 150,
+                "d": 130,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 172,
+                "cy": 138,
+                "d": 14,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 228,
+                "cy": 138,
+                "d": 14,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    182,
+                    168
+                  ],
+                  [
+                    200,
+                    184
+                  ],
+                  [
+                    218,
+                    168
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 100,
+                "y1": 105,
+                "x2": 118,
+                "y2": 115,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "line",
+                "x1": 282,
+                "y1": 115,
+                "x2": 300,
+                "y2": 105,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 55,
+                "x2": 200,
+                "y2": 74,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 245,
+                "text": "圓潤討喜・可愛",
+                "color": "#dc2626",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "かわいい",
         "kanji": "可愛い",
         "chinese": "可愛",
@@ -828,6 +1686,120 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1459",
+            "word": "お祝い",
+            "reading": "おいわい",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "祝賀、賀禮",
+            "mnemonic": "繫上紅白蝴蝶結的禮盒與煙火，表達喜慶祝賀。",
+            "example": {
+              "jp": "結婚のお祝いをします。",
+              "zh": "慶祝結婚（送結婚賀禮）。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 145,
+                "w": 110,
+                "h": 80,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 145,
+                "x2": 200,
+                "y2": 225,
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 145,
+                "y1": 185,
+                "x2": 255,
+                "y2": 185,
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    170,
+                    130
+                  ],
+                  [
+                    200,
+                    145
+                  ],
+                  [
+                    230,
+                    130
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 135,
+                "y1": 120,
+                "x2": 95,
+                "y2": 75,
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 265,
+                "y1": 120,
+                "x2": 305,
+                "y2": 75,
+                "color": "#2563eb",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 115,
+                "x2": 200,
+                "y2": 65,
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 46,
+                "text": "喜慶祝賀",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "祝賀・賀禮",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "おいわい",
         "kanji": "お祝い",
         "chinese": "祝賀、賀禮",
@@ -953,6 +1925,109 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1460",
+            "word": "お年玉",
+            "reading": "おとしだま",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1
+            ],
+            "meaning": "壓歲錢",
+            "mnemonic": "新年太陽升起時，象徵圓「玉」的金幣裝進紅包袋。",
+            "example": {
+              "jp": "子供にお年玉をやります。",
+              "zh": "給孩子壓歲錢。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    60,
+                    110
+                  ],
+                  [
+                    110,
+                    62
+                  ],
+                  [
+                    160,
+                    110
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 110,
+                "cy": 85,
+                "d": 36,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 110,
+                "y": 132,
+                "text": "新年到",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "rect",
+                "x": 200,
+                "y": 95,
+                "w": 90,
+                "h": 125,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 158,
+                "d": 46,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 245,
+                "y": 158,
+                "text": "玉",
+                "color": "#d97706",
+                "size": 18
+              },
+              {
+                "type": "arrow",
+                "x1": 140,
+                "y1": 85,
+                "x2": 192,
+                "y2": 125,
+                "color": "#1e293b",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "text",
+                "x": 245,
+                "y": 245,
+                "text": "紅包・壓歲錢",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "おとしだま",
         "kanji": "お年玉",
         "chinese": "壓歲錢",
@@ -1068,6 +2143,126 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1461",
+            "word": "お見舞い",
+            "reading": "おみまい",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "探病、探望",
+            "mnemonic": "帶著花束前往病房，「見」到病友給他溫暖鼓勵。",
+            "example": {
+              "jp": "明日お見舞いに行きます。",
+              "zh": "明天去探病。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 235,
+                "y": 115,
+                "w": 110,
+                "h": 105,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 290,
+                "y1": 132,
+                "x2": 290,
+                "y2": 164,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 274,
+                "y1": 148,
+                "x2": 306,
+                "y2": 148,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 290,
+                "y": 195,
+                "text": "休養中",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "circle",
+                "cx": 95,
+                "cy": 165,
+                "d": 44,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 165,
+                "text": "探望",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    122,
+                    145
+                  ],
+                  [
+                    175,
+                    115
+                  ],
+                  [
+                    225,
+                    145
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 195,
+                "y1": 127,
+                "x2": 228,
+                "y2": 148,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 175,
+                "y": 88,
+                "text": "帶心意去探望",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "探病・慰問",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "おみまい",
         "kanji": "お見舞い",
         "chinese": "探病、探望",
@@ -1183,6 +2378,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1462",
+            "word": "興味",
+            "reading": "きょうみ",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "興趣",
+            "mnemonic": "內心對未知目標發亮，產生強烈的磁力被吸引過去。",
+            "example": {
+              "jp": "日本の歴史に興味がある。",
+              "zh": "對日本歷史有興趣。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 155,
+                "d": 52,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 155,
+                "text": "心",
+                "color": "#2563eb",
+                "size": 18
+              },
+              {
+                "type": "circle",
+                "cx": 295,
+                "cy": 155,
+                "d": 64,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 155,
+                "text": "目標",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    135,
+                    120
+                  ],
+                  [
+                    198,
+                    92
+                  ],
+                  [
+                    258,
+                    120
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    135,
+                    190
+                  ],
+                  [
+                    198,
+                    218
+                  ],
+                  [
+                    258,
+                    190
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 136,
+                "y1": 155,
+                "x2": 254,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 198,
+                "y": 66,
+                "text": "被吸引・發亮",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 198,
+                "y": 246,
+                "text": "濃厚興趣",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "きょうみ",
         "kanji": "興味",
         "chinese": "興趣",
@@ -1333,6 +2647,123 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1463",
+            "word": "情報",
+            "reading": "じょうほう",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "資訊",
+            "mnemonic": "四面八方的「報」告匯聚成節點，傳遞有用的訊號。",
+            "example": {
+              "jp": "新しい情報を集めます。",
+              "zh": "收集新資訊。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 90,
+                "cy": 85,
+                "d": 34,
+                "color": "#94a3b8",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 90,
+                "cy": 215,
+                "d": 34,
+                "color": "#94a3b8",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 85,
+                "d": 34,
+                "color": "#94a3b8",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 150,
+                "d": 62,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 150,
+                "text": "情報",
+                "color": "#2563eb",
+                "size": 17
+              },
+              {
+                "type": "arrow",
+                "x1": 110,
+                "y1": 98,
+                "x2": 166,
+                "y2": 132,
+                "color": "#2563eb",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 110,
+                "y1": 202,
+                "x2": 166,
+                "y2": 168,
+                "color": "#16a34a",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "arrow",
+                "x1": 285,
+                "y1": 98,
+                "x2": 234,
+                "y2": 132,
+                "color": "#d97706",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "rect",
+                "x": 265,
+                "y": 192,
+                "w": 80,
+                "h": 40,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 212,
+                "text": "訊息匯整",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 55,
+                "text": "多方訊號匯聚",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "じょうほう",
         "kanji": "情報",
         "chinese": "資訊",
@@ -1448,6 +2879,132 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1464",
+            "word": "文法",
+            "reading": "ぶんぽう",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "文法",
+            "mnemonic": "「文」字照「法」規軌道排列，就是文法。",
+            "example": {
+              "jp": "日本語の文法を学ぶ。",
+              "zh": "學習日語的文法。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 130,
+                "x2": 355,
+                "y2": 130,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 190,
+                "x2": 355,
+                "y2": 190,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 140,
+                "w": 65,
+                "h": 40,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 87,
+                "y": 160,
+                "text": "主語",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 126,
+                "y1": 160,
+                "x2": 162,
+                "y2": 160,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 168,
+                "y": 140,
+                "w": 65,
+                "h": 40,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 160,
+                "text": "助詞",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 239,
+                "y1": 160,
+                "x2": 275,
+                "y2": 160,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 281,
+                "y": 140,
+                "w": 65,
+                "h": 40,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 313,
+                "y": 160,
+                "text": "動詞",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 85,
+                "text": "文法 = 規則軌道",
+                "color": "#1e293b",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 235,
+                "text": "依序組句不混亂",
+                "color": "#94a3b8",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "ぶんぽう",
         "kanji": "文法",
         "chinese": "文法",
@@ -1578,6 +3135,137 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1465",
+            "word": "発音",
+            "reading": "はつおん",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "發音",
+            "mnemonic": "聲音從嘴裡「発」出，化作擴散的「音」波。",
+            "example": {
+              "jp": "発音がとてもきれいだ。",
+              "zh": "發音非常標準好聽。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 155,
+                "d": 50,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 155,
+                "text": "発",
+                "color": "#d97706",
+                "size": 20
+              },
+              {
+                "type": "arrow",
+                "x1": 118,
+                "y1": 155,
+                "x2": 168,
+                "y2": 155,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    175,
+                    115
+                  ],
+                  [
+                    195,
+                    155
+                  ],
+                  [
+                    175,
+                    195
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    215,
+                    90
+                  ],
+                  [
+                    245,
+                    155
+                  ],
+                  [
+                    215,
+                    220
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    260,
+                    65
+                  ],
+                  [
+                    300,
+                    155
+                  ],
+                  [
+                    260,
+                    245
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 235,
+                "y": 52,
+                "text": "聲波擴散",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 330,
+                "y": 155,
+                "text": "音",
+                "color": "#16a34a",
+                "size": 20
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 235,
+                "text": "發出聲音",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "はつおん",
         "kanji": "発音",
         "chinese": "發音",
@@ -1708,6 +3396,134 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1466",
+            "word": "猿",
+            "reading": "さる",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "猴子",
+            "mnemonic": "圓圓臉配兩隻大招風耳，長長尾巴勾樹枝的猿。",
+            "example": {
+              "jp": "木の上に猿がいる。",
+              "zh": "樹上有隻猴子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 75,
+                "x2": 355,
+                "y2": 75,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 118,
+                "cy": 148,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 222,
+                "cy": 148,
+                "d": 32,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 170,
+                "cy": 150,
+                "d": 84,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 153,
+                "cy": 138,
+                "d": 10,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 187,
+                "cy": 138,
+                "d": 10,
+                "color": "#1e293b"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    150,
+                    168
+                  ],
+                  [
+                    170,
+                    180
+                  ],
+                  [
+                    190,
+                    168
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.2
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    235,
+                    200
+                  ],
+                  [
+                    300,
+                    210
+                  ],
+                  [
+                    330,
+                    150
+                  ],
+                  [
+                    305,
+                    100
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 170,
+                "y": 52,
+                "text": "樹枝上攀爬",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 145,
+                "y": 238,
+                "text": "さる (猴子)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "さる",
         "kanji": "猿",
         "chinese": "猴子",
@@ -1838,6 +3654,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1467",
+            "word": "餌",
+            "reading": "えさ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "飼料、餌",
+            "mnemonic": "左邊是「食」物，右邊用「耳」朵聽動物跑來吃餌。",
+            "example": {
+              "jp": "犬に餌をあげる。",
+              "zh": "給狗餵飼料。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 235,
+                "x2": 355,
+                "y2": 235,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    115,
+                    180
+                  ],
+                  [
+                    150,
+                    228
+                  ],
+                  [
+                    250,
+                    228
+                  ],
+                  [
+                    285,
+                    180
+                  ]
+                ],
+                "color": "#1e293b",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 180,
+                "x2": 285,
+                "y2": 180,
+                "color": "#1e293b"
+              },
+              {
+                "type": "circle",
+                "cx": 170,
+                "cy": 172,
+                "d": 18,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 202,
+                "cy": 166,
+                "d": 20,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 232,
+                "cy": 172,
+                "d": 18,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 85,
+                "x2": 200,
+                "y2": 142,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 62,
+                "text": "投餵「食」物",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 125,
+                "text": "食部",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 312,
+                "y": 125,
+                "text": "耳・吸引",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "えさ",
         "kanji": "餌",
         "chinese": "飼料、餌",
@@ -1943,6 +3878,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1468",
+            "word": "玩具",
+            "reading": "おもちゃ",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "玩具",
+            "mnemonic": "方塊、圓球、三角積木湊在一起，就是小朋友的玩具。",
+            "example": {
+              "jp": "子どもが玩具で遊ぶ。",
+              "zh": "小孩玩玩具。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 235,
+                "x2": 355,
+                "y2": 235,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 75,
+                "y": 175,
+                "w": 60,
+                "h": 60,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 105,
+                "y": 115,
+                "w": 55,
+                "h": 55,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "line",
+                "x1": 185,
+                "y1": 235,
+                "x2": 225,
+                "y2": 165,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 165,
+                "x2": 265,
+                "y2": 235,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 125,
+                "d": 46,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    255,
+                    220
+                  ],
+                  [
+                    280,
+                    175
+                  ],
+                  [
+                    305,
+                    155
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 75,
+                "text": "積木堆疊",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 75,
+                "text": "彈跳球",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 255,
+                "text": "おもちゃ (玩具)",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "おもちゃ",
         "kanji": "玩具",
         "chinese": "玩具",
@@ -2068,6 +4122,130 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1469",
+            "word": "絵本",
+            "reading": "えほん",
+            "pitch": [
+              0,
+              1,
+              0
+            ],
+            "meaning": "繪本",
+            "mnemonic": "打開書「本」，裡面畫滿了色彩繽紛的「絵」。",
+            "example": {
+              "jp": "寝る前に絵本を読む。",
+              "zh": "睡前讀繪本。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 70,
+                "y": 85,
+                "w": 130,
+                "h": 145,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "rect",
+                "x": 200,
+                "y": 85,
+                "w": 130,
+                "h": 145,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 160,
+                "cy": 125,
+                "d": 30,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    85,
+                    205
+                  ],
+                  [
+                    120,
+                    165
+                  ],
+                  [
+                    150,
+                    190
+                  ],
+                  [
+                    185,
+                    155
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 125,
+                "x2": 305,
+                "y2": 125,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 155,
+                "x2": 305,
+                "y2": 155,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 225,
+                "y1": 185,
+                "x2": 280,
+                "y2": 185,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 135,
+                "y": 58,
+                "text": "絵 (圖畫)",
+                "color": "#dc2626",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 265,
+                "y": 58,
+                "text": "本 (書頁)",
+                "color": "#2563eb",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 252,
+                "text": "翻開滿滿圖畫的書",
+                "color": "#1e293b",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "えほん",
         "kanji": "絵本",
         "chinese": "繪本",
@@ -2198,6 +4376,137 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1470",
+            "word": "絵葉書",
+            "reading": "えはがき",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "風景明信片",
+            "mnemonic": "印著風景「絵」的薄「葉」，「書」寫祝福寄出去。",
+            "example": {
+              "jp": "旅先から絵葉書を出す。",
+              "zh": "從旅途中寄出明信片。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 95,
+                "w": 240,
+                "h": 145,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 175,
+                "y1": 105,
+                "x2": 175,
+                "y2": 230,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 142,
+                "cy": 132,
+                "d": 24,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    68,
+                    215
+                  ],
+                  [
+                    105,
+                    155
+                  ],
+                  [
+                    135,
+                    195
+                  ],
+                  [
+                    162,
+                    165
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 252,
+                "y": 108,
+                "w": 30,
+                "h": 35,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 192,
+                "y1": 172,
+                "x2": 280,
+                "y2": 172,
+                "color": "#2563eb"
+              },
+              {
+                "type": "line",
+                "x1": 192,
+                "y1": 200,
+                "x2": 280,
+                "y2": 200,
+                "color": "#2563eb"
+              },
+              {
+                "type": "arrow",
+                "x1": 295,
+                "y1": 110,
+                "x2": 350,
+                "y2": 60,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 68,
+                "text": "風景絵",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 235,
+                "y": 68,
+                "text": "葉書郵寄",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 175,
+                "y": 256,
+                "text": "不需信封的風景卡",
+                "color": "#1e293b",
+                "size": 14
+              }
+            ]
+          }
+        ],
         "japanese": "えはがき",
         "kanji": "絵葉書",
         "chinese": "風景明信片",
@@ -2323,6 +4632,123 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1471",
+            "word": "ドライバー",
+            "reading": "ドライバー",
+            "pitch": [
+              0,
+              1,
+              0,
+              0,
+              0
+            ],
+            "meaning": "螺絲起子",
+            "mnemonic": "手握圓柱握把旋轉「驅動」螺絲，注意在日語多指起子。",
+            "example": {
+              "jp": "ドライバーでねじを締める。",
+              "zh": "用螺絲起子鎖緊螺絲。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 135,
+                "w": 95,
+                "h": 46,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "line",
+                "x1": 150,
+                "y1": 158,
+                "x2": 265,
+                "y2": 158,
+                "color": "#1e293b",
+                "strokeWidth": 4
+              },
+              {
+                "type": "circle",
+                "cx": 300,
+                "cy": 158,
+                "d": 52,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 282,
+                "y1": 158,
+                "x2": 318,
+                "y2": 158,
+                "color": "#1e293b",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    195,
+                    115
+                  ],
+                  [
+                    220,
+                    130
+                  ],
+                  [
+                    220,
+                    186
+                  ],
+                  [
+                    195,
+                    201
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 198,
+                "x2": 188,
+                "y2": 204,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 102,
+                "y": 95,
+                "text": "握把旋轉",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 300,
+                "y": 95,
+                "text": "螺絲",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 242,
+                "text": "工具：螺絲起子",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "ドライバー",
         "kanji": null,
         "chinese": "螺絲起子",
@@ -2443,6 +4869,114 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1472",
+            "word": "ハンカチ",
+            "reading": "ハンカチ",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "手帕",
+            "mnemonic": "對摺再對摺收進口袋的擦汗小方布，就是手帕。",
+            "example": {
+              "jp": "ハンカチで手を拭く。",
+              "zh": "用手帕擦手。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 115,
+                "y": 75,
+                "w": 170,
+                "h": 150,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "line",
+                "x1": 115,
+                "y1": 150,
+                "x2": 285,
+                "y2": 150,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 75,
+                "x2": 200,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 270,
+                "y1": 90,
+                "x2": 215,
+                "y2": 140,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 70,
+                "cy": 125,
+                "d": 16,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "circle",
+                "cx": 75,
+                "cy": 170,
+                "d": 20,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 92,
+                "y1": 150,
+                "x2": 128,
+                "y2": 150,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 52,
+                "text": "對摺小方巾",
+                "color": "#2563eb",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 72,
+                "y": 212,
+                "text": "擦拭水滴",
+                "color": "#16a34a",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 250,
+                "text": "ハンカチ (手帕)",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ハンカチ",
         "kanji": null,
         "chinese": "手帕",
@@ -2548,6 +5082,121 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1473",
+            "word": "くつした",
+            "reading": "くつした",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "襪子",
+            "mnemonic": "穿在「靴」(くつ) 子「下」(した) 面的，就是襪子。",
+            "example": {
+              "jp": "白いくつしたを履く。",
+              "zh": "穿上白色的襪子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 90,
+                "y": 55,
+                "w": 115,
+                "h": 60,
+                "color": "#94a3b8",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 147,
+                "y": 85,
+                "text": "くつ (鞋子)",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 145,
+                "x2": 355,
+                "y2": 145,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "arrow",
+                "x1": 147,
+                "y1": 122,
+                "x2": 147,
+                "y2": 165,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 125,
+                "text": "した (在下面)",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    120,
+                    175
+                  ],
+                  [
+                    120,
+                    235
+                  ],
+                  [
+                    210,
+                    235
+                  ],
+                  [
+                    210,
+                    208
+                  ],
+                  [
+                    155,
+                    205
+                  ],
+                  [
+                    155,
+                    175
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 175,
+                "x2": 155,
+                "y2": 175,
+                "color": "#2563eb",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 215,
+                "text": "襪子本體",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "くつした",
         "kanji": null,
         "chinese": "襪子",
@@ -2658,6 +5307,122 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1474",
+            "word": "手袋",
+            "reading": "てぶくろ",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "手套",
+            "mnemonic": "幫雙「手」穿上的小「袋」子，用來保暖防凍的道具。",
+            "example": {
+              "jp": "寒いので手袋をする。",
+              "zh": "因為很冷所以戴手套。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 145,
+                "y": 65,
+                "w": 110,
+                "h": 105,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    145,
+                    120
+                  ],
+                  [
+                    112,
+                    102
+                  ],
+                  [
+                    112,
+                    135
+                  ],
+                  [
+                    145,
+                    150
+                  ]
+                ],
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 228,
+                "d": 42,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 186,
+                "y1": 212,
+                "x2": 174,
+                "y2": 188,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "line",
+                "x1": 214,
+                "y1": 212,
+                "x2": 226,
+                "y2": 188,
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 200,
+                "y1": 204,
+                "x2": 200,
+                "y2": 168,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 118,
+                "text": "袋 (ふくろ)",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 92,
+                "y": 228,
+                "text": "手 (て)",
+                "color": "#d97706",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 312,
+                "y": 120,
+                "text": "套住雙手保暖",
+                "color": "#1e293b",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "てぶくろ",
         "kanji": "手袋",
         "chinese": "手套",
@@ -2763,6 +5528,134 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1475",
+            "word": "指輪",
+            "reading": "ゆびわ",
+            "pitch": [
+              0,
+              1,
+              1
+            ],
+            "meaning": "戒指",
+            "mnemonic": "套在手「指」(ゆび) 上的圓「輪」(わ)，就是戒指。",
+            "example": {
+              "jp": "きれいな指輪をもらった。",
+              "zh": "收到了漂亮的戒指。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 240,
+                "x2": 355,
+                "y2": 240,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "rect",
+                "x": 172,
+                "y": 85,
+                "w": 56,
+                "h": 155,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 85,
+                "d": 56,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    152,
+                    165
+                  ],
+                  [
+                    200,
+                    185
+                  ],
+                  [
+                    248,
+                    165
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 4
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    152,
+                    165
+                  ],
+                  [
+                    200,
+                    148
+                  ],
+                  [
+                    248,
+                    165
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 185,
+                "d": 22,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "arrow",
+                "x1": 115,
+                "y1": 168,
+                "x2": 146,
+                "y2": 168,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 74,
+                "y": 168,
+                "text": "輪 (圓環)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 110,
+                "text": "指 (手指)",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 205,
+                "text": "戴在指上",
+                "color": "#2563eb",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "ゆびわ",
         "kanji": "指輪",
         "chinese": "戒指",
@@ -2859,6 +5752,100 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1476",
+            "word": "バッグ",
+            "reading": "バッグ",
+            "pitch": [
+              1,
+              0,
+              0
+            ],
+            "meaning": "包包",
+            "mnemonic": "外來語 bag，彎曲提把下裝入隨身物。",
+            "example": {
+              "jp": "バッグを持つ。",
+              "zh": "提著包包。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    165,
+                    110
+                  ],
+                  [
+                    200,
+                    62
+                  ],
+                  [
+                    235,
+                    110
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 3
+              },
+              {
+                "type": "rect",
+                "x": 135,
+                "y": 110,
+                "w": 130,
+                "h": 100,
+                "color": "#1e293b",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "line",
+                "x1": 135,
+                "y1": 145,
+                "x2": 265,
+                "y2": 145,
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 145,
+                "d": 16,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "arrow",
+                "x1": 65,
+                "y1": 95,
+                "x2": 128,
+                "y2": 125,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 75,
+                "y": 78,
+                "text": "小物",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 242,
+                "text": "バッグ (提包)",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "バッグ",
         "kanji": null,
         "chinese": "包包",
@@ -2979,6 +5966,120 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1477",
+            "word": "祖父",
+            "reading": "そふ",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "祖父",
+            "mnemonic": "自己往回追溯兩代的男性長輩，讀音そふ。",
+            "example": {
+              "jp": "祖父は元気です。",
+              "zh": "祖父很健康。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "arrow",
+                "x1": 75,
+                "y1": 230,
+                "x2": 75,
+                "y2": 75,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 152,
+                "text": "上2代",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "rect",
+                "x": 165,
+                "y": 50,
+                "w": 70,
+                "h": 48,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 74,
+                "text": "祖父",
+                "color": "#2563eb",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 74,
+                "text": "そふ (男)",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 98,
+                "x2": 200,
+                "y2": 140,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 158,
+                "d": 34,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 158,
+                "text": "父母",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 175,
+                "x2": 200,
+                "y2": 212,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 230,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 230,
+                "text": "自己",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "そふ",
         "kanji": "祖父",
         "chinese": "祖父",
@@ -3139,6 +6240,119 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1478",
+            "word": "祖母",
+            "reading": "そぼ",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "祖母",
+            "mnemonic": "自己往回追溯兩代的女性長輩，母(ぼ)對そぼ。",
+            "example": {
+              "jp": "祖母に会います。",
+              "zh": "去見祖母。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "arrow",
+                "x1": 75,
+                "y1": 230,
+                "x2": 75,
+                "y2": 75,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 152,
+                "text": "上2代",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 74,
+                "d": 52,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 74,
+                "text": "祖母",
+                "color": "#dc2626",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 74,
+                "text": "そぼ (女)",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 100,
+                "x2": 200,
+                "y2": 140,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 158,
+                "d": 34,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 158,
+                "text": "父母",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 200,
+                "y1": 175,
+                "x2": 200,
+                "y2": 212,
+                "color": "#1e293b",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 230,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 280,
+                "y": 230,
+                "text": "自己",
+                "color": "#16a34a",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "そぼ",
         "kanji": "祖母",
         "chinese": "祖母",
@@ -3284,6 +6498,121 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1479",
+            "word": "孫",
+            "reading": "まご",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "孫子",
+            "mnemonic": "「子」的下一代「小」孩合為孫，自己往下兩代。",
+            "example": {
+              "jp": "かわいい孫です。",
+              "zh": "是可愛的孫子。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 72,
+                "d": 36,
+                "color": "#1e293b",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 72,
+                "text": "自己",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 90,
+                "x2": 120,
+                "y2": 132,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 150,
+                "d": 36,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 150,
+                "text": "子",
+                "color": "#94a3b8",
+                "size": 16
+              },
+              {
+                "type": "arrow",
+                "x1": 138,
+                "y1": 162,
+                "x2": 222,
+                "y2": 212,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 255,
+                "cy": 222,
+                "d": 52,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 255,
+                "y": 222,
+                "text": "孫",
+                "color": "#16a34a",
+                "size": 20
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    165,
+                    65
+                  ],
+                  [
+                    245,
+                    110
+                  ],
+                  [
+                    255,
+                    185
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 120,
+                "text": "下2代・まご",
+                "color": "#d97706",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "まご",
         "kanji": "孫",
         "chinese": "孫子",
@@ -3434,6 +6763,111 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1480",
+            "word": "おじ",
+            "reading": "おじ",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "伯父、叔父、舅舅",
+            "mnemonic": "謙稱自家人！父母同輩的男性親戚，簡短兩拍おじ。",
+            "example": {
+              "jp": "おじは東京にいます。",
+              "zh": "叔叔在東京。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 55,
+                "w": 290,
+                "h": 190,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 76,
+                "text": "自家親戚內",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 135,
+                "d": 44,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 135,
+                "text": "父母",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 157,
+                "x2": 120,
+                "y2": 205,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 222,
+                "text": "自己",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 142,
+                "y1": 135,
+                "x2": 225,
+                "y2": 135,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "rect",
+                "x": 230,
+                "y": 108,
+                "w": 86,
+                "h": 54,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 273,
+                "y": 135,
+                "text": "おじ",
+                "color": "#2563eb",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 273,
+                "y": 185,
+                "text": "父母的兄弟",
+                "color": "#2563eb",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "おじ",
         "kanji": null,
         "chinese": "伯父、叔父、舅舅",
@@ -3589,6 +7023,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1481",
+            "word": "おじさん",
+            "reading": "おじさん",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "叔叔、伯伯",
+            "mnemonic": "おじ加上禮貌的「さん」，用於稱呼外面或他人的叔叔。",
+            "example": {
+              "jp": "隣のおじさんです。",
+              "zh": "是鄰居叔叔。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 241,
+                "cy": 76,
+                "d": 38,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "rect",
+                "x": 205,
+                "y": 105,
+                "w": 72,
+                "h": 120,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 241,
+                "y": 165,
+                "text": "中年男性",
+                "color": "#2563eb",
+                "size": 16
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    155,
+                    85
+                  ],
+                  [
+                    178,
+                    110
+                  ],
+                  [
+                    155,
+                    135
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 65,
+                "y1": 115,
+                "x2": 148,
+                "y2": 115,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 102,
+                "y": 72,
+                "text": "＋さん(尊稱)",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 105,
+                "y": 165,
+                "text": "おじさん",
+                "color": "#1e293b",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "對外部・禮貌稱呼",
+                "color": "#d97706",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "おじさん",
         "kanji": null,
         "chinese": "叔叔、伯伯",
@@ -3739,6 +7283,110 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1482",
+            "word": "おば",
+            "reading": "おば",
+            "pitch": [
+              0,
+              1
+            ],
+            "meaning": "伯母、嬸嬸、阿姨",
+            "mnemonic": "謙稱自家人！父母同輩的女性親戚，簡短兩拍おば。",
+            "example": {
+              "jp": "おばは親切です。",
+              "zh": "阿姨很親切。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 55,
+                "w": 290,
+                "h": 190,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 76,
+                "text": "自家親戚內",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "circle",
+                "cx": 120,
+                "cy": 135,
+                "d": 44,
+                "color": "#1e293b"
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 135,
+                "text": "父母",
+                "color": "#1e293b",
+                "size": 16
+              },
+              {
+                "type": "line",
+                "x1": 120,
+                "y1": 157,
+                "x2": 120,
+                "y2": 205,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "text",
+                "x": 120,
+                "y": 222,
+                "text": "自己",
+                "color": "#1e293b",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 142,
+                "y1": 135,
+                "x2": 232,
+                "y2": 135,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 273,
+                "cy": 135,
+                "d": 68,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 273,
+                "y": 135,
+                "text": "おば",
+                "color": "#dc2626",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 273,
+                "y": 192,
+                "text": "父母的姐妹",
+                "color": "#dc2626",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "おば",
         "kanji": null,
         "chinese": "伯母、嬸嬸、阿姨",
@@ -3879,6 +7527,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1483",
+            "word": "おばさん",
+            "reading": "おばさん",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "阿姨、嬸嬸",
+            "mnemonic": "おば加上禮貌的「さん」，用於稱呼外面或他人的阿姨。",
+            "example": {
+              "jp": "優しいおばさんです。",
+              "zh": "是親切的阿姨。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 45,
+                "y1": 225,
+                "x2": 355,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 245,
+                "cy": 76,
+                "d": 38,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "rect",
+                "x": 208,
+                "y": 105,
+                "w": 74,
+                "h": 120,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 245,
+                "y": 165,
+                "text": "中年女性",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    158,
+                    85
+                  ],
+                  [
+                    180,
+                    110
+                  ],
+                  [
+                    158,
+                    135
+                  ]
+                ],
+                "color": "#d97706",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 68,
+                "y1": 115,
+                "x2": 148,
+                "y2": 115,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 108,
+                "y": 74,
+                "text": "＋さん(尊稱)",
+                "color": "#d97706",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 108,
+                "y": 165,
+                "text": "おばさん",
+                "color": "#1e293b",
+                "size": 19
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "對外部・禮貌稱呼",
+                "color": "#d97706",
+                "size": 15
+              }
+            ]
+          }
+        ],
         "japanese": "おばさん",
         "kanji": null,
         "chinese": "阿姨、嬸嬸",
@@ -4019,6 +7777,124 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1484",
+            "word": "一昨年",
+            "reading": "おととし",
+            "pitch": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "meaning": "前年",
+            "mnemonic": "從今年跳過「去年」再往前一年，特殊讀音おととし。",
+            "example": {
+              "jp": "一昨年、日本へ行った。",
+              "zh": "前年去了日本。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 55,
+                "y1": 175,
+                "x2": 345,
+                "y2": 175,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 300,
+                "cy": 175,
+                "d": 34,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "text",
+                "x": 300,
+                "y": 215,
+                "text": "今年",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "circle",
+                "cx": 200,
+                "cy": 175,
+                "d": 34,
+                "color": "#2563eb",
+                "fill": "#dbeafe"
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 215,
+                "text": "去年",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "circle",
+                "cx": 100,
+                "cy": 175,
+                "d": 44,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "text",
+                "x": 100,
+                "y": 222,
+                "text": "一昨年",
+                "color": "#dc2626",
+                "size": 18
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    292,
+                    148
+                  ],
+                  [
+                    200,
+                    88
+                  ],
+                  [
+                    112,
+                    142
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "arrow",
+                "x1": 122,
+                "y1": 128,
+                "x2": 106,
+                "y2": 148,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 52,
+                "text": "倒退兩年・おととし",
+                "color": "#dc2626",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "おととし",
         "kanji": "一昨年",
         "chinese": "前年",
@@ -4154,6 +8030,94 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1485",
+            "word": "はあ",
+            "reading": "はあ",
+            "pitch": [
+              1,
+              0
+            ],
+            "meaning": "啊（回應）",
+            "mnemonic": "柔和地拉長「はあ」並輕輕點頭，表示附和與明白。",
+            "example": {
+              "jp": "はあ、分かりました。",
+              "zh": "啊，我明白了。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "rect",
+                "x": 55,
+                "y": 100,
+                "w": 80,
+                "h": 60,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 95,
+                "y": 130,
+                "text": "對方說話",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 142,
+                "y1": 130,
+                "x2": 205,
+                "y2": 130,
+                "color": "#2563eb",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 270,
+                "cy": 130,
+                "d": 84,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "circle",
+                "cx": 270,
+                "cy": 130,
+                "d": 52,
+                "color": "#d97706"
+              },
+              {
+                "type": "text",
+                "x": 270,
+                "y": 130,
+                "text": "はあ",
+                "color": "#1e293b",
+                "size": 20
+              },
+              {
+                "type": "arrow",
+                "x1": 245,
+                "y1": 185,
+                "x2": 295,
+                "y2": 210,
+                "color": "#16a34a",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 240,
+                "text": "點頭附和・知道了",
+                "color": "#16a34a",
+                "size": 16
+              }
+            ]
+          }
+        ],
         "japanese": "はあ",
         "kanji": null,
         "chinese": "啊（回應）",
@@ -4264,6 +8228,130 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1486",
+            "word": "申し訳ありません",
+            "reading": "もうしわけありません",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              0,
+              0
+            ],
+            "meaning": "抱歉",
+            "mnemonic": "「沒有可辯解的理由」並深深鞠躬，最正式的道歉。",
+            "example": {
+              "jp": "大変申し訳ありません。",
+              "zh": "非常抱歉。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "line",
+                "x1": 50,
+                "y1": 225,
+                "x2": 350,
+                "y2": 225,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 150,
+                "cy": 120,
+                "d": 34,
+                "color": "#dc2626",
+                "fill": "#fee2e2"
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    95,
+                    225
+                  ],
+                  [
+                    105,
+                    140
+                  ],
+                  [
+                    142,
+                    130
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 3
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 72,
+                "text": "深鞠躬致歉",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "rect",
+                "x": 225,
+                "y": 95,
+                "w": 105,
+                "h": 60,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 277,
+                "y": 125,
+                "text": "辯解・理由",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "line",
+                "x1": 230,
+                "y1": 100,
+                "x2": 325,
+                "y2": 150,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "line",
+                "x1": 325,
+                "y1": 100,
+                "x2": 230,
+                "y2": 150,
+                "color": "#dc2626",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 277,
+                "y": 180,
+                "text": "無從辯解",
+                "color": "#dc2626",
+                "size": 15
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 248,
+                "text": "申し訳ありません",
+                "color": "#1e293b",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "もうしわけありません",
         "kanji": "申し訳ありません",
         "chinese": "抱歉",
@@ -4394,6 +8482,125 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1487",
+            "word": "預かります",
+            "reading": "あずかります",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "保管、收下暫管",
+            "mnemonic": "把對方的東西收進帶鎖保險箱「暫時保管」，讀作あずかります。",
+            "example": {
+              "jp": "荷物を預かります。",
+              "zh": "我來保管行李。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "circle",
+                "cx": 85,
+                "cy": 145,
+                "d": 34,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "text",
+                "x": 85,
+                "y": 190,
+                "text": "對方",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 108,
+                "y1": 145,
+                "x2": 195,
+                "y2": 145,
+                "color": "#2563eb",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 152,
+                "y": 118,
+                "text": "交託",
+                "color": "#2563eb",
+                "size": 15
+              },
+              {
+                "type": "rect",
+                "x": 205,
+                "y": 85,
+                "w": 125,
+                "h": 120,
+                "color": "#16a34a",
+                "fill": "#dcfce7"
+              },
+              {
+                "type": "circle",
+                "cx": 267,
+                "cy": 135,
+                "d": 38,
+                "color": "#d97706",
+                "fill": "#fef3c7"
+              },
+              {
+                "type": "text",
+                "x": 267,
+                "y": 135,
+                "text": "物",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 267,
+                "y": 185,
+                "text": "暫時保管",
+                "color": "#16a34a",
+                "size": 15
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    240,
+                    85
+                  ],
+                  [
+                    267,
+                    50
+                  ],
+                  [
+                    294,
+                    85
+                  ]
+                ],
+                "color": "#16a34a",
+                "strokeWidth": 2.8
+              },
+              {
+                "type": "text",
+                "x": 200,
+                "y": 242,
+                "text": "預かります",
+                "color": "#1e293b",
+                "size": 18
+              }
+            ]
+          }
+        ],
         "japanese": "あずかります",
         "kanji": "預かります",
         "chinese": "保管、收下暫管",
@@ -4510,6 +8717,116 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1488",
+            "word": "先日",
+            "reading": "せんじつ",
+            "pitch": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "meaning": "前些日子",
+            "mnemonic": "「先」於今日的「日」子，就是前幾天。",
+            "example": {
+              "jp": "先日はありがとう。",
+              "zh": "前些日子謝謝你。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "arrow",
+                "x1": 45,
+                "y1": 165,
+                "x2": 355,
+                "y2": 165,
+                "color": "#94a3b8",
+                "strokeWidth": 2
+              },
+              {
+                "type": "circle",
+                "cx": 75,
+                "cy": 165,
+                "d": 14,
+                "color": "#94a3b8"
+              },
+              {
+                "type": "circle",
+                "cx": 195,
+                "cy": 165,
+                "d": 48,
+                "color": "#d97706",
+                "fill": "#fef3c7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 305,
+                "cy": 165,
+                "d": 36,
+                "color": "#2563eb",
+                "fill": "#dbeafe",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    305,
+                    136
+                  ],
+                  [
+                    250,
+                    88
+                  ],
+                  [
+                    195,
+                    132
+                  ]
+                ],
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 250,
+                "y": 65,
+                "text": "回想前幾天",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 75,
+                "y": 218,
+                "text": "過去",
+                "color": "#94a3b8",
+                "size": 14
+              },
+              {
+                "type": "text",
+                "x": 195,
+                "y": 218,
+                "text": "先日・先之日",
+                "color": "#d97706",
+                "size": 17
+              },
+              {
+                "type": "text",
+                "x": 305,
+                "y": 218,
+                "text": "今日",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "せんじつ",
         "kanji": "先日",
         "chinese": "前些日子",
@@ -4660,6 +8977,128 @@
         ]
       },
       {
+        "drawing": [
+          {
+            "id": "v_1489",
+            "word": "助かります",
+            "reading": "たすかります",
+            "pitch": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "meaning": "有幫助、幫了大忙、得救",
+            "mnemonic": "「助」人伸手拉一把，瞬間減輕重擔。",
+            "example": {
+              "jp": "本当に助かります。",
+              "zh": "真的幫了大忙。"
+            },
+            "canvas": {
+              "height": 300,
+              "width": 400
+            },
+            "steps": [
+              {
+                "type": "curve",
+                "points": [
+                  [
+                    45,
+                    185
+                  ],
+                  [
+                    115,
+                    224
+                  ],
+                  [
+                    185,
+                    185
+                  ]
+                ],
+                "color": "#94a3b8",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "circle",
+                "cx": 115,
+                "cy": 174,
+                "d": 44,
+                "color": "#dc2626",
+                "fill": "#fee2e2",
+                "strokeWidth": 2
+              },
+              {
+                "type": "arrow",
+                "x1": 115,
+                "y1": 105,
+                "x2": 115,
+                "y2": 144,
+                "color": "#dc2626",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 82,
+                "text": "重擔",
+                "color": "#dc2626",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 115,
+                "y": 248,
+                "text": "陷入低谷",
+                "color": "#94a3b8",
+                "size": 15
+              },
+              {
+                "type": "arrow",
+                "x1": 146,
+                "y1": 170,
+                "x2": 262,
+                "y2": 108,
+                "color": "#16a34a",
+                "strokeWidth": 3
+              },
+              {
+                "type": "circle",
+                "cx": 298,
+                "cy": 96,
+                "d": 54,
+                "color": "#16a34a",
+                "fill": "#dcfce7",
+                "strokeWidth": 2.5
+              },
+              {
+                "type": "text",
+                "x": 298,
+                "y": 96,
+                "text": "得救",
+                "color": "#16a34a",
+                "size": 18
+              },
+              {
+                "type": "text",
+                "x": 198,
+                "y": 100,
+                "text": "助 (援手)",
+                "color": "#16a34a",
+                "size": 16
+              },
+              {
+                "type": "text",
+                "x": 295,
+                "y": 158,
+                "text": "幫了大忙",
+                "color": "#2563eb",
+                "size": 17
+              }
+            ]
+          }
+        ],
         "japanese": "たすかります",
         "kanji": "助かります",
         "chinese": "有幫助、幫了大忙（也可指得救）",

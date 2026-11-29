@@ -185,7 +185,7 @@ try {
     check(`the string ${forbidden} is absent`, !bodyText.includes(forbidden), forbidden)
   }
 
-  // Top-right HouseHeart portal link on home: aligned with ReaderView's Settings slot and links to `/`.
+  // Top-right Grip portal link on home: aligned with ReaderView's Settings slot and links to `/`.
   check('home shows the top-right portal link', (await page.locator('.home .home-portal').count()) === 1)
   const portalInfo = await page.evaluate(() => {
     const portal = document.querySelector('.home .home-portal')
@@ -209,7 +209,7 @@ try {
     }
   })
   check(
-    'the home portal link is an <a> to / with HouseHeart icon and aria-label',
+    'the home portal link is an <a> to / with Grip icon and aria-label',
     Boolean(portalInfo) &&
       portalInfo.tag === 'A' &&
       portalInfo.href === '/' &&
@@ -1336,6 +1336,33 @@ try {
   check('reader has no 變形原理 control', !readerText.includes('變形原理'))
 
   const currentPage = page.locator('.reader-page--current')
+  await wait(450)
+  const boardCount = await currentPage.locator('.whiteboard-frame').count()
+  check('reader shows the whiteboard at the top of the word page', boardCount === 1)
+  if (boardCount === 1) {
+    const positions = await currentPage.evaluate(() => {
+      const board = document.querySelector('.reader-page--current .whiteboard-frame')?.getBoundingClientRect()
+      const wordBlock = document.querySelector('.reader-page--current .word-block')?.getBoundingClientRect()
+      return { boardTop: board?.top ?? 9999, wordTop: wordBlock?.top ?? 0 }
+    })
+    check('whiteboard sits above .word-block', positions.boardTop < positions.wordTop, JSON.stringify(positions))
+    const pathCount = await currentPage.locator('.whiteboard-svg path').count()
+    check('whiteboard renders Rough.js SVG paths', pathCount > 0, `paths=${pathCount}`)
+    const replayBtn = currentPage.locator('.whiteboard-replay')
+    check('whiteboard has a replay icon button', (await replayBtn.count()) === 1)
+    const replayText = (await replayBtn.textContent())?.trim() ?? 'nonempty'
+    const replaySvgCount = await replayBtn.locator('svg').count()
+    check('whiteboard replay button has icon only and no text', replayText === '' && replaySvgCount === 1, `text="${replayText}" svgs=${replaySvgCount}`)
+    await replayBtn.click()
+    await wait(450)
+    check('clicking whiteboard replay keeps rendered paths', (await currentPage.locator('.whiteboard-svg path').count()) > 0)
+
+    const lightBg = await currentPage.locator('.whiteboard-frame').evaluate((el) => getComputedStyle(el).backgroundColor)
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'dark'))
+    const darkBg = await currentPage.locator('.whiteboard-frame').evaluate((el) => getComputedStyle(el).backgroundColor)
+    await page.evaluate(() => document.documentElement.setAttribute('data-theme', 'light'))
+    check('whiteboard adapts background colour between light and dark themes', lightBg !== darkBg, `${lightBg} vs ${darkBg}`)
+  }
   const sentenceCount = await currentPage.locator('.sentence').count()
   check(
     'reader shows at most 5 example sentences',

@@ -51,6 +51,8 @@ export function createSession() {
     tocQuery: '',
     // Fresh on each study.start. Seeds the reader's 5-sentence sample.
     runSeed: 0,
+    // Incremented by word.replayDrawing; the reader watches it to replay the whiteboard.
+    drawingPlayCount: 0,
     // 字形對照 detail page. Set by glyph.open; null when no pair is open.
     glyph: null,
     // Incremented by glyph.play; the view watches it to replay the strokes.
