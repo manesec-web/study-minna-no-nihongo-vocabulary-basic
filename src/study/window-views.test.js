@@ -108,6 +108,13 @@ describe('readerEntries', () => {
     expect(entries[2].entry.sentences).toEqual([])
   })
 
+  it('hides drawing steps when 不顯示動畫 is on and keeps them otherwise', () => {
+    const hidden = readerEntries(readerItems, readerSlots, readerLibrary, { hideAnimation: true }, 11)
+    expect(hidden[2].entry.drawing).toEqual([])
+    const shown = readerEntries(readerItems, readerSlots, readerLibrary, { hideAnimation: false }, 11)
+    expect(shown[2].entry.drawing).toEqual(readerVol.drawing[0].steps)
+  })
+
   it('shows every sentence when the entry has fewer than 5', () => {
     const short = {
       ...readerVol,

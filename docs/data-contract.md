@@ -1,6 +1,6 @@
 # Word-list contract
 
-Revision 2. The word list is in this repository, under `vol/`. It is the source of truth. The implementing agent does not edit `vol/lesson_*.json` or `vol/schema.json`, does not invent entries, and does not copy `/project/game-japanese-katsuyou-basic/vol/`. That other tree is verb conjugations. This tree is vocabulary.
+Revision 2. The word list is in this repository, under `vol/`. It is the source of truth. Do not edit `vol/lesson_*.json` or `vol/schema.json` outside an explicit user request, and do not invent entries at runtime.
 
 `vol/.pi/` is tool state. The app does not read it, and it is gitignored.
 
@@ -25,7 +25,7 @@ There are 50 lesson files, `lesson_1.json` through `lesson_50.json`, no gaps, no
 
 The root key matches the filename stem. `vols` is the entry array, in file order. That order is the reader order inside the lesson. Lessons run from 1 to 50.
 
-Current counts, already checked against the files: 1,747 entries, 34,940 sentences, every entry has 20 sentences, no lesson is empty (the smallest lesson has 11 entries, the largest 54). 461 entries have `kanji: null`. 700 have a `note`. 1,724 have a `kanji_note`; 23 have `kanji_note: null`. Every `image` is `null`.
+Current counts, already checked against the files: 1,747 entries, 34,940 sentences, every entry has 20 sentences and a 1-element `drawing` array, no lesson is empty (the smallest lesson has 11 entries, the largest 54). 461 entries have `kanji: null`. 700 have a `note`. 1,724 have a `kanji_note`; 23 have `kanji_note: null`. Every `image` is `null`.
 
 ## Entry
 
@@ -46,7 +46,7 @@ Keys, in the order they appear in the files:
 
 Unknown keys are not drawn. A missing required field, a root key that does not match the filename, an `image` that is not `null`, a bad `speech` or `tag`, or a sentence count other than 20 makes `scripts/write-sha256.mjs` exit non-zero. The app does not repair the file.
 
-There is no per-entry `id`, no `group`, no 15 form keys, and no `error_usage`. Identity inside a run is the lesson number plus the index in `vols`.
+There is no per-entry `id` field. Identity inside a run is the lesson number plus the index in `vols`.
 
 ## Display word
 
@@ -107,7 +107,7 @@ The manifest record is `{ "name": "lesson_1.json", "id": "lesson_1", "sha256": "
 
 The build writes one ZIP, `dict/vol.bin`, served as `application/octet-stream` (no `.zip` suffix). Entries are the 50 lesson files, deflate-compressed, names `lesson_N.json`, bytes identical to `vol/`. Fixed timestamps. `schema.json` is not an entry. The packer refuses to pack when `--check` would fail.
 
-IndexedDB database `study-minna-no-nihongo-vocabulary-basic-dict`, object store `lists`, key `lesson_N.json`, value the raw file bytes. This name is not `game-japanese-katsuyou-basic-dict`: both sites are meant to live on `https://manesec-web.github.io`, and IndexedDB is per origin. The older `words-dict` database is migrated to this name on first open — records in the same object store are copied into the new database when the new store is empty, existing new data is kept, and the legacy database is deleted after a successful copy (or when it was empty); a failed copy leaves the old database for a later retry. See [`architecture.md`](architecture.md) → Storage migration.
+IndexedDB database `study-minna-no-nihongo-vocabulary-basic-dict`, object store `lists`, key `lesson_N.json`, value the raw file bytes. The older `words-dict` database is migrated to this name on first open — records in the same object store are copied into the new database when the new store is empty, existing new data is kept, and the legacy database is deleted after a successful copy (or when it was empty); a failed copy leaves the old database for a later retry. See [`architecture.md`](architecture.md) → Storage migration.
 
 Boot, in manifest order:
 

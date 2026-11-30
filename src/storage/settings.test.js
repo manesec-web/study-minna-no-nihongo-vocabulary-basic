@@ -29,10 +29,19 @@ describe('settings storage', () => {
     const settings = defaultSettings()
     settings.words.lessons = [2, 5]
     settings.words.showExamples = false
+    settings.words.hideAnimation = true
     expect(storage.save(settings)).toBe(true)
     expect(storage.load()).toEqual(settings)
     expect(backing.getItem(SETTINGS_KEY)).toBeTruthy()
     expect(backing.getItem(LEGACY_SETTINGS_KEY)).toBe(null)
+  })
+
+  it('normalizes older stored JSON missing hideAnimation to false', () => {
+    const backing = fakeStorage({
+      [SETTINGS_KEY]: JSON.stringify({ words: { lessons: [1], showReading: true, showExamples: true } }),
+    })
+    const storage = createSettingsStorage({ storage: backing })
+    expect(storage.load().words.hideAnimation).toBe(false)
   })
 
   it('resets to defaults when stored JSON is broken', () => {

@@ -1434,13 +1434,16 @@ try {
   await page.locator('.reader .icon-button[aria-label="設定"]').click()
   await page.waitForSelector('.settings', { timeout: 5000 })
   check('settings opens from the reader', (await page.locator('.settings .bar-title').textContent()).trim() === '設定')
-  check('word settings shows two switches', (await page.locator('.settings .switch').count()) === 2)
+  check('word settings shows three switches', (await page.locator('.settings .switch').count()) === 3)
   await page.locator('.settings .row').filter({ hasText: '顯示例句' }).locator('.switch').click()
+  await page.locator('.settings .row').filter({ hasText: '不顯示動畫' }).locator('.switch').click()
   const storedWords = await page.evaluate(() => JSON.parse(localStorage.getItem('study-minna-no-nihongo-vocabulary-basic-settings') || '{}'))
   check('顯示例句 persists to study-minna-no-nihongo-vocabulary-basic-settings', storedWords?.words?.showExamples === false, JSON.stringify(storedWords))
+  check('不顯示動畫 persists to study-minna-no-nihongo-vocabulary-basic-settings', storedWords?.words?.hideAnimation === true, JSON.stringify(storedWords))
   await page.locator('.settings .icon-button').click()
   await page.waitForSelector('.reader', { timeout: 5000 })
   check('例句 block hidden when 顯示例句 is off', (await page.locator('.reader .block-title', { hasText: '例句' }).count()) === 0)
+  check('whiteboard hidden when 不顯示動畫 is on', (await page.locator('.reader-page--current .whiteboard-frame').count()) === 0)
 
   await page.reload({ waitUntil: 'load' })
   await page.waitForSelector('.home-actions', { timeout: 30000 })
@@ -1449,6 +1452,7 @@ try {
   await page.locator('.picker-start').click()
   await page.waitForSelector('.reader', { timeout: 5000 })
   check('例句 stays hidden after reload', (await page.locator('.reader .block-title', { hasText: '例句' }).count()) === 0)
+  check('whiteboard stays hidden after reload', (await page.locator('.reader-page--current .whiteboard-frame').count()) === 0)
 
   // Directory search with a romaji query.
   await page.locator('.reader .icon-button[aria-label="單詞目錄"]').click()

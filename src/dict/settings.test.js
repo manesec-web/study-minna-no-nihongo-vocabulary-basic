@@ -9,7 +9,7 @@ import {
 describe('settings schema', () => {
   it('returns the documented defaults', () => {
     expect(defaultSettings()).toEqual({
-      words: { lessons: [], showReading: true, showExamples: true },
+      words: { lessons: [], showReading: true, showExamples: true, hideAnimation: false },
       card: { lessons: [], direction: 'jp-zh', showReading: true, showStartReading: true, showHiraganaOnly: false },
     })
   })
@@ -20,7 +20,7 @@ describe('settings schema', () => {
       card: { direction: 'zh-jp' },
       analytics: 'GTM-XXX',
     })
-    expect(normalized.words).toEqual({ lessons: [1, 3], showReading: true, showExamples: true })
+    expect(normalized.words).toEqual({ lessons: [1, 3], showReading: true, showExamples: true, hideAnimation: false })
     expect(normalized.card).toEqual({
       lessons: [],
       direction: 'zh-jp',
@@ -62,4 +62,13 @@ describe('settings schema', () => {
     const next = applyPatch(defaultSettings(), { card: { showHiraganaOnly: true } })
     expect(next.card.showHiraganaOnly).toBe(true)
     expect(next.card.showStartReading).toBe(true)
+  })
+
+  it('accepts hideAnimation on words only and defaults it to off', () => {
+    expect(defaultSettings().words.hideAnimation).toBe(false)
+    expect(validatePatch({ words: { hideAnimation: true } }).ok).toBe(true)
+    expect(validatePatch({ card: { hideAnimation: true } }).ok).toBe(false)
+    expect(validatePatch({ words: { hideAnimation: 'yes' } }).ok).toBe(false)
+    const next = applyPatch(defaultSettings(), { words: { hideAnimation: true } })
+    expect(next.words.hideAnimation).toBe(true)
   })

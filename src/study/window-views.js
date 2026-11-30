@@ -113,6 +113,7 @@ function mappedSentences(list, word) {
 export function readerEntries(items, slots, library, settings, runSeed = 0) {
   const showReading = settings?.showReading !== false
   const showExamples = settings?.showExamples !== false
+  const hideAnimation = settings?.hideAnimation === true
   return frames(items, slots).map((frame) => {
     const item = frame.item
     if (!item) return { ...frame, entry: null }
@@ -133,7 +134,7 @@ export function readerEntries(items, slots, library, settings, runSeed = 0) {
         kanjiNote: vol.kanji_note && typeof vol.kanji_note === 'object' ? vol.kanji_note : null,
         speech: speechLabels(vol.speech),
         tags: tagLabels(vol.tags),
-        drawing: extractDrawingSteps(vol.drawing),
+        drawing: hideAnimation ? [] : extractDrawingSteps(vol.drawing),
         showReading,
         sentences: showExamples
           ? mappedSentences(pickEntrySentences(allSentences, item, runSeed), word)

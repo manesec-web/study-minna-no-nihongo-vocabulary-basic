@@ -1,19 +1,8 @@
 # Product spec
 
-Revision 2, 2026-11-23, amended 2026-11-25 (reader: no hairline under the tags, 例句 before 字形對照, five random example sentences, redesigned 字形對照; card setting 只顯示平假名; clickable 字形對照 detail page; home head copy; storage key migration), amended 2026-11-27 (quiz: 10s 提示 button with per-mode hints), amended 2026-11-28 (quiz: Phaser 3 stage scenes, global FX overlay, and upgraded 24-mode visual polish). This file is the behavior authority. The app is built; T1–T9 and the follow-ups are delivered. The word list is in `vol/`: [`data-contract.md`](data-contract.md). Colour values live in [`theme.md`](theme.md). If a behavior is not here, stop and ask. Do not fill the gap from the conjugation app.
+Revision 2, amended 2026-11-25 through 2026-11-30 (reader: no hairline under the tags, 例句 before 字形對照, five random example sentences, redesigned 字形對照, clickable 字形對照 detail page, 400×300 Rough.js memory whiteboard + 不顯示動畫 setting; card setting 只顯示平假名; home head copy + Grip portal link; storage key migration; quiz: 24 modes, Phaser 3 stage scenes & FX overlay, 10s 提示 button, 10–20 word batching, 50-on KanaPad, instant-retry multiple-choice). This file is the behavior authority. The app is built; T1–T9 and the follow-ups are delivered. The word list is in `vol/`: [`data-contract.md`](data-contract.md). Colour values live in [`theme.md`](theme.md). If a behavior is not here, stop and ask.
 
 A single-page site for memorizing Japanese vocabulary. The product name is `大家の單詞`. Phones come first. On a computer the content column stays in the center. The head copy below is the product copy.
-
-There are no wireframes. Do not copy `docs/screenshot-draft/` from the conjugation repo, and do not draw annotation boxes around the phone.
-
-## Mapping
-
-| This site | Reference interaction | Difference |
-|---|---|---|
-| 單詞 (`words`) | 字典 | One block per word. No 15 forms, no 變形原理, no 錯誤單詞 |
-| 練習 (`card`) | 翻卡練習 | Face/back are the word and its gloss, in a chosen direction |
-| 測驗 (`quiz` / `quiz-play`) | — | A setup screen (`quiz`) and a round-based quiz with 24 modes (`quiz-play`). Tap-driven; no keyboard |
-| — | 學習 / 變形說明 / 選字 | Not in this site |
 
 ## Screens
 
@@ -21,7 +10,7 @@ State machine: `loading` → `home` → `picker` → (`reader` | `card`). `home`
 
 The column is `min(100%, 480px)`, centered. At viewport widths of 550px or less the column is full-bleed: no side margins, radius, or shadow, and the gradient and grain are dropped so the column colour is the whole page. Above 550px the column keeps its frame.
 
-Screen ids: `loading`, `home`, `picker`, `reader`, `toc`, `glyph`, `card`, `quiz`, `quiz-play`, `settings`. There is no `learn`, `rule`, or `example` screen. `picker` and `settings` read `session.mode`: `words` or `card`. `quiz` and `quiz-play` have no study mode.
+Screen ids: `loading`, `home`, `picker`, `reader`, `toc`, `glyph`, `card`, `quiz`, `quiz-play`, `settings`. `picker` and `settings` read `session.mode`: `words` or `card`. `quiz` and `quiz-play` have no study mode.
 
 ### Theme
 
@@ -47,7 +36,7 @@ The head is three lines above the entries: the large title `大家の日本語`,
 2. `練習` — `nav.go` to `picker` with mode `card`
 3. `測驗` — `nav.go` to `quiz`. It does not open the picker.
 
-There is no fourth button. The labels `學習`, `字典`, and `翻卡練習` do not appear. Each button is 60px tall.
+There is no fourth button. Each button is 60px tall.
 
 The footer has two lines, `🥺 如果有 BUG 記得告訴我！` and `Build with ❤ by Mane`. Both open one About sheet:
 
@@ -84,7 +73,7 @@ An empty lesson cannot be selected, so a press of `開始` always has at least o
 
 Top bar, pinned: back (to the picker), the title `單詞`, a `目錄` button (`List`), then a settings gear (`Settings`). The body is one entry, top to bottom:
 
-- A 400×300 Rough.js memory whiteboard (`WordWhiteboard`) at the top of the entry when `drawing` steps are present, drawing the 6–12 steps sequentially on reveal (or immediately under `prefers-reduced-motion: reduce`), with a bottom-right icon-only replay button (`RotateCw`, no text label) dispatching `word.replayDrawing`.
+- A 400×300 Rough.js memory whiteboard (`WordWhiteboard`) at the top of the entry when `drawing` steps are present and 不顯示動畫 is off, drawing the 6–12 steps sequentially on reveal (or immediately under `prefers-reduced-motion: reduce`), with a bottom-right icon-only replay button (`RotateCw`, no text label) dispatching `word.replayDrawing`.
 - The display word, centered. When 顯示平假名注音 is on and `kanji` is a string, ruby follows Readings. When the switch is off, or `kanji` is `null`, the display word is drawn with no ruby.
 - `chinese`, centered, printed exactly as stored.
 - One centered row of pills: `第N課`, then the speech label from [`data-contract.md`](data-contract.md), then each tag label. Drawn once.
@@ -130,6 +119,7 @@ Back returns to the reader and keeps the current word.
 
 - `顯示平假名注音` — switch, default on.
 - `顯示例句` — switch, default on. Off hides the `例句：` block.
+- `不顯示動畫` — switch, default off. On hides the hand-drawn memory whiteboard in the word reader.
 
 A separator between settings rows is its own 1px element in `--line`, not a border on the row. The first row has no rule above it. The last row has no rule under it.
 
@@ -256,17 +246,17 @@ Tests cover `私/わたし`, `違います/ちがいます`, and a `kanji: null`
 
 ## Motion
 
-Match these invariants. Timing and scrollbar details that this list does not contradict may follow the conjugation site's Look and motion and paging-window sections. Where they disagree, this spec wins.
+Match these invariants:
 
 - Viewport meta pins scale (`maximum-scale=1, user-scalable=no`). `html` and `body` use `touch-action: manipulation`. Gesture surfaces use `touch-action: pan-y`.
 - Short screens size to `dvh` (`vh` fallback). Root `overscroll-behavior-y: none`. A non-passive `touchmove` guard cancels only a one-finger vertical drag that the nearest scroll container cannot consume.
 - The native vertical scrollbar is hidden. The page draws a 4px thumb. Dropdowns that overflow draw their own thumb. Thumbs are not drawn when the content fits. Under reduced motion they still appear, without a fade.
 - System font stack: `Hiragino Sans`, `Noto Sans TC`, `Noto Sans JP`, `sans-serif`. Do not download a CJK webfont.
-- Controls are 36px with a 10px radius, except the sizes named on each screen. Settings rows are 52px. The quiz page has no keys.
-- Top bars pin to the viewport on the column colour. Icons are Lucide, inlined: `ArrowLeft`, `BadgeQuestionMark`, `Settings`, `List`, `Search`, `X`, `ChevronLeft`, `ChevronRight`, `Moon`, `Sun`. No icon font and no CDN.
-- A pressed button scales down slightly. Dropdown rows tint instead of scaling. Paging is one flat horizontal slide, about 190ms, decelerating, no overshoot, no second slide. Screen changes take about 220ms.
-- The page never scrolls sideways.
-- Under `prefers-reduced-motion: reduce`, the gradient is still, drags are invisible, swipes change the item immediately, card flips are instant, and screen changes are a short fade.
+- Controls are 36px with a 10px radius, except the sizes named on each screen. Settings rows are 52px.
+- Top bars pin to the viewport on the column colour. Icons are Lucide, inlined: `ArrowLeft`, `BadgeQuestionMark`, `Grip`, `RotateCw`, `Settings`, `List`, `Search`, `X`, `ChevronLeft`, `ChevronRight`, `Moon`, `Sun`. No icon font and no CDN.
+- A pressed button scales down slightly. Dropdown rows tint instead of scaling. Paging tracks the finger 1:1 and finishes as one flat horizontal slide, about 190ms (`--ease-slide`), decelerating, no overshoot, no second slide. Screen changes take about 220ms.
+- The page never scrolls sideways (`overflow-x: clip`).
+- Under `prefers-reduced-motion: reduce`, the gradient is still, drags are invisible, swipes change the item immediately, card flips are instant, whiteboard drawings appear complete without step timers, and screen changes are a short fade.
 
 ## Saved settings
 
@@ -278,6 +268,7 @@ localStorage key `study-minna-no-nihongo-vocabulary-basic-settings`:
 | `card` direction | `jp-zh` |
 | 顯示平假名注音 for `words` and for `card` | on |
 | 顯示例句 | on |
+| 不顯示動畫 for `words` | off |
 | 一開始顯示讀音 | on |
 | 只顯示平假名 for `card` | off |
 
@@ -296,8 +287,6 @@ The quiz setup is stored separately under localStorage `study-minna-no-nihongo-v
 
 Unknown quiz fields are dropped on load and invalid values fall back to the default, the same as the word/card settings object.
 
-Do not read or write `game-japanese-katsuyou-basic-settings` or `game-japanese-katsuyou-basic-theme`.
-
 ## Storage migration
 
 The storage keys were renamed from the earlier `words-*` names. The adapters
@@ -312,23 +301,21 @@ are in [`architecture.md`](architecture.md) → Storage migration; in brief:
 
 `npm run build` writes `output/`. `base` is `/study-minna-no-nihongo-vocabulary-basic/`. `npm run dev` and `npm run preview` serve that subpath (`/` redirects to it). Asset and archive URLs are prefixed with the base. The runtime fetches `dict/vol.bin` against `document.baseURI`. The shipped manifest has 50 lessons, so the production build publishes that archive.
 
-The document title is `大家の單詞`, and `index.html` declares the site's logo as icons derived from `docs/img/logo.jpg`: `docs/img/favicon.ico` (16, 32 and 48px), `docs/img/favicon-32.png`, `docs/img/favicon-192.png` and `docs/img/apple-touch-icon.png` (180px), with `docs/img/logo-512.png` kept as the 512px copy of the same artwork. `index.html` references them with relative paths, so Vite hashes each file into `output/assets/` and prefixes it with the base; no root-absolute `/favicon.ico` and no third-party icon host. Do not copy the conjugation logo.
+The document title is `大家の單詞`, and `index.html` declares the site's logo as icons derived from `docs/img/logo.jpg`: `docs/img/favicon.ico` (16, 32 and 48px), `docs/img/favicon-32.png`, `docs/img/favicon-192.png` and `docs/img/apple-touch-icon.png` (180px), with `docs/img/logo-512.png` kept as the 512px copy of the same artwork. `index.html` references them with relative paths, so Vite hashes each file into `output/assets/` and prefixes it with the base; no root-absolute `/favicon.ico` and no third-party icon host.
 
-`predev`, `pretest`, and `prebuild` run `node scripts/write-sha256.mjs --check` only. The check hashes `vol/lesson_*.json`. A build needs no network. `output/` is gitignored. `output/dict/vol.bin` contains 50 lesson entries.
+`predev`, `pretest`, and `prebuild` run `node scripts/write-sha256.mjs --check` only. The check hashes `vol/lesson_*.json` and validates every entry's `drawing` payload. A build needs no network. `output/` is gitignored. `output/dict/vol.bin` contains 50 lesson entries.
 
-## Out of scope until a later spec revision
+## Out of scope
 
-A kana keyboard (the quiz is tap-driven), audio and Opus bins, accounts, a backend, a model call, conjugation forms, 從/到, 學習, and 變形說明. Google Tag IDs stay empty through T9. `image` stays undrawn while every value is `null`.
+A text-input kana keyboard (the quiz is tap-driven), audio recordings, user accounts, a backend, or an in-app model call. `image` stays undrawn while every value is `null`.
 
 ## Analytics
 
-T9, after T8, wires the same page-view path as the conjugation site. The shipped IDs stay empty. Pasting real IDs is a later edit, done only when the user supplies them, and it touches no other file.
+`src/config/analytics.js` exports `GTM_ID` (`GTM-TWMLJCSK`) and `GA4_ID` (`G-JS25JWJVT2`). An empty string, or a string that is not a valid container (`GTM-` plus 4 to 12 letters or digits) or measurement id (`G-` plus 6 to 20 letters or digits), disables that script. Analytics loading and screen tracking are skipped automatically on `localhost` and `127.0.0.1`. The settings screens have neither field, `study-minna-no-nihongo-vocabulary-basic-settings` has no `analytics` section, and a stray `analytics` key is dropped on load like any other unknown field.
 
-`src/config/analytics.js` exports `GTM_ID` and `GA4_ID`. Both ship as `''`. An empty string, or a string that is not a valid container (`GTM-` plus 4 to 12 letters or digits) or measurement id (`G-` plus 6 to 20 letters or digits), disables that script. The settings screens have neither field. `study-minna-no-nihongo-vocabulary-basic-settings` has no `analytics` section. A stray `analytics` key is dropped on load like any other unknown field.
+While an ID is disabled (or on localhost), its script is not added to the page.
 
-While an ID is disabled, its script is not added to the page. With both IDs empty, the built site loads no Google script. Do not copy `GTM-W7387LLQ` or `G-NFDK8SXY0M` from the conjugation site. Do not invent a replacement.
-
-When an ID is present, `src/analytics/gtm.js` loads it the way the reference does: one `dataLayer`, one async `gtm.js` for the container, and gtag.js with `send_page_view: false` for the measurement id. There is no `<noscript>` iframe. A container is not loaded twice.
+When enabled, `src/analytics/gtm.js` loads one `dataLayer`, one async `gtm.js` for the container, and `gtag.js` with `send_page_view: false` for the measurement id. There is no `<noscript>` iframe. A container is not loaded twice.
 
 The browser URL never changes. Screen changes are reported, not routed. Every screen change pushes `{ event: 'page_view', screen_name, page_title, page_location }` and, from the first screen after the landing, sends the same payload through `gtag('event', 'page_view', …)`. `loading` and the first `home` send no second page view; the container's own landing view covers them. A later return to `home` does send one. Turning a word or a card pushes nothing.
 

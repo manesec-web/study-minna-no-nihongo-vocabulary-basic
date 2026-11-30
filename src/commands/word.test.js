@@ -93,4 +93,13 @@ describe('word.replayDrawing', () => {
     reg.dispatch(session, 'word.goto', { index: 2 })
     expect(session.drawingPlayCount).toBe(0)
   })
+
+  it('is disabled when words.hideAnimation is true', () => {
+    const reg = makeRegistry()
+    const session = readerSession()
+    session.settings.words.hideAnimation = true
+    const blocked = reg.dispatch(session, 'word.replayDrawing', {})
+    expect(blocked.ok).toBe(false)
+    expect(session.drawingPlayCount).toBe(0)
+  })
 })

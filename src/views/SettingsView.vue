@@ -58,6 +58,22 @@ function toggle(field) {
           <span class="switch-knob"></span>
         </button>
       </div>
+
+      <span class="hrule" aria-hidden="true"></span>
+
+      <div class="row">
+        <span class="row-label">不顯示動畫</span>
+        <button
+          class="switch"
+          :class="{ 'switch--on': settings.hideAnimation }"
+          type="button"
+          role="switch"
+          :aria-checked="settings.hideAnimation"
+          @click="toggle('hideAnimation')"
+        >
+          <span class="switch-knob"></span>
+        </button>
+      </div>
     </template>
 
     <template v-if="mode === 'card'">

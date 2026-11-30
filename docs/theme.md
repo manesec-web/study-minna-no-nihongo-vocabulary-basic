@@ -1,8 +1,8 @@
 # Blue theme
 
-Revision 2 changes no token. Authority for colour. Behavior of the switch is in [`spec.md`](spec.md) → Theme. Every colour the site paints comes from the tokens below. A `.vue` file, a component, or a JS string does not write a hex colour, an `rgb()`, or a raw gradient.
+Authority for colour. Behavior of the switch is in [`spec.md`](spec.md) → Theme. Every colour the site paints comes from the tokens below. A `.vue` file, a component, or a JS string does not write a hex colour, an `rgb()`, or a raw gradient.
 
-The brand is blue. Light and dark are both blue. The katsuyou palette — indigo accent `#4a3f9f` / `#8a7bf5`, purple highlight `#7c3aed` / `#bda6ff`, warm paper `#fbf7ef`, amber `#c9853f`, and the indigo→amber page gradient — does not appear in this site.
+The brand is blue. Light and dark are both blue.
 
 ## Token roles
 
@@ -28,13 +28,17 @@ The brand is blue. Light and dark are both blue. The katsuyou palette — indigo
 | `--game-meadow`, `--game-meadow-deep`, `--game-burrow`, `--game-burrow-rim`, `--game-mole`, `--game-mole-belly` | 打地鼠 Phaser meadow stripes, dirt burrows, and mole palette |
 | `--game-wood`, `--game-wood-dark`, `--game-belt`, `--game-plate-rim` | 迴轉壽司 wooden counter, conveyor belt slats, and ceramic plate rim |
 | `--game-card-shine`, `--game-tile-bevel`, `--game-shadow-arcade`, `--game-shadow-glow` | Tactile 3D button bevels, card highlights, and active/hint glow elevation |
+| `--board-bg`, `--board-dot`, `--board-border`, `--board-shadow` | Word reader Rough.js whiteboard surface, dot grid, frame border, and elevation |
+| `--board-btn-bg`, `--board-btn-hover`, `--board-btn-border`, `--board-btn-ink` | Word reader whiteboard replay icon button |
+| `--board-ink`, `--board-guide`, `--board-red`, `--board-blue`, `--board-green`, `--board-amber` | Word reader whiteboard stroke and text colours |
+| `--board-fill-yellow`, `--board-fill-blue`, `--board-fill-red`, `--board-fill-green` | Word reader whiteboard hachure fill colours |
 | `--progress-from`, `--progress-to` | Loading bar. Blue to cyan |
 | `--link-strong` | Text links |
 | `--page-background` | The desktop gradient behind the column. Both stops are blue |
 | `--grain-opacity`, `--grain-image` | Faint grain over the gradient |
 | `--radius`, `--shadow` | Column frame |
 
-`--radius` is `28px` in both themes. Motion easings match the katsuyou `app.css` easings (`--ease-slide`, `--ease-exit`, `--ease-turn`); they are not colours.
+`--radius` is `28px` in both themes. Motion easings (`--ease-slide`, `--ease-exit`, `--ease-turn`) are defined in `src/styles/app.css`; they are not colours.
 
 ## Light
 
@@ -110,6 +114,24 @@ The brand is blue. Light and dark are both blue. The katsuyou palette — indigo
   --game-tile-bevel: #c5d6ea;
   --game-shadow-arcade: 0 3px 0 #c5d6ea, 0 8px 16px rgba(16, 40, 80, 0.1);
   --game-shadow-glow: 0 0 0 3px rgba(29, 106, 223, 0.2), 0 8px 20px rgba(29, 106, 223, 0.22);
+  --board-bg: #ffffff;
+  --board-dot: #e2e8f0;
+  --board-border: #e2e8f0;
+  --board-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
+  --board-btn-bg: rgba(255, 255, 255, 0.9);
+  --board-btn-hover: #f1f5f9;
+  --board-btn-border: #cbd5e1;
+  --board-btn-ink: #475569;
+  --board-ink: #1e293b;
+  --board-guide: #94a3b8;
+  --board-red: #dc2626;
+  --board-blue: #2563eb;
+  --board-green: #16a34a;
+  --board-amber: #d97706;
+  --board-fill-yellow: #fef3c7;
+  --board-fill-blue: #dbeafe;
+  --board-fill-red: #fee2e2;
+  --board-fill-green: #dcfce7;
   --grain-opacity: 0.18;
   --grain-image:
     repeating-radial-gradient(circle at 18% 27%, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px),
@@ -202,6 +224,24 @@ color-scheme: dark;
 --game-tile-bevel: #0c1422;
 --game-shadow-arcade: 0 3px 0 #0a101d, 0 8px 18px rgba(0, 0, 0, 0.42);
 --game-shadow-glow: 0 0 0 3px rgba(126, 182, 255, 0.24), 0 8px 22px rgba(0, 0, 0, 0.5);
+--board-bg: #141f31;
+--board-dot: rgba(148, 163, 184, 0.22);
+--board-border: rgba(231, 238, 248, 0.16);
+--board-shadow: 0 6px 24px rgba(0, 0, 0, 0.42);
+--board-btn-bg: rgba(24, 36, 54, 0.88);
+--board-btn-hover: #24354e;
+--board-btn-border: rgba(231, 238, 248, 0.2);
+--board-btn-ink: #cbd5e1;
+--board-ink: #e2e8f0;
+--board-guide: #64748b;
+--board-red: #f87171;
+--board-blue: #60a5fa;
+--board-green: #4ade80;
+--board-amber: #fbbf24;
+--board-fill-yellow: rgba(251, 191, 36, 0.22);
+--board-fill-blue: rgba(96, 165, 250, 0.22);
+--board-fill-red: rgba(248, 113, 113, 0.22);
+--board-fill-green: rgba(74, 222, 128, 0.22);
 --grain-opacity: 0.16;
 --page-background:
   radial-gradient(1200px 700px at 15% 10%, #14386e 0%, transparent 60%),
@@ -213,4 +253,4 @@ color-scheme: dark;
 
 ## Check
 
-A test or a small script scans `src/**/*.{vue,js,css}` and fails when a colour literal appears outside `src/styles/app.css`. `app.css` may contain only the tokens in this file plus layout that refers to `var(--…)`. A comment in `app.css` may name a forbidden katsuyou hex only to say it is absent; the computed custom properties must not use those values.
+A test (`src/styles/color-literal.test.js`) scans `src/**/*.{vue,js,css}` and fails when a colour literal appears outside `src/styles/app.css`. `app.css` holds the tokens in this file plus layout that refers to `var(--…)`.

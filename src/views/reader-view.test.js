@@ -24,4 +24,14 @@ describe('ReaderView and WordWhiteboard', () => {
     expect(buttonMatch).toContain('aria-label="重播手繪記憶圖"')
     expect(buttonMatch.replace(/<[^>]+>/g, '').trim()).toBe('')
   })
+
+  it('renders 不顯示動畫 switch in words mode settings', () => {
+    const source = readFile('./SettingsView.vue')
+    const wordsStart = source.indexOf('<template v-if="mode === \'words\'">')
+    const cardStart = source.indexOf('<template v-if="mode === \'card\'">')
+    const wordsSection = source.slice(wordsStart, cardStart)
+    expect(wordsSection).toContain('不顯示動畫')
+    expect(wordsSection).toContain('settings.hideAnimation')
+    expect(wordsSection).toContain("toggle('hideAnimation')")
+  })
 })

@@ -12,6 +12,7 @@ export function makeDefaults() {
       lessons: [],
       showReading: true,
       showExamples: true,
+      hideAnimation: false,
     },
     card: {
       lessons: [],
@@ -32,6 +33,7 @@ const SCHEMA = {
     lessons: 'lessons',
     showReading: 'boolean',
     showExamples: 'boolean',
+    hideAnimation: 'boolean',
   },
   card: {
     lessons: 'lessons',

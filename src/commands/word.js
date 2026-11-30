@@ -58,7 +58,7 @@ export function specs() {
     {
       id: 'word.replayDrawing',
       params: [],
-      enabled: ready,
+      enabled: (session) => ready(session) && !session.settings.words.hideAnimation,
       run: (session) => {
         session.drawingPlayCount += 1
         return { playCount: session.drawingPlayCount }
