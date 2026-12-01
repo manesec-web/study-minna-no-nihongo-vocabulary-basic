@@ -40,17 +40,15 @@ function plateZh() {
   return plate()?.zh ?? ''
 }
 
-function press(ch) {
-  store.send('quiz.act', { type: 'input', value: ch })
-}
-
-function backspace() {
-  store.send('quiz.act', { type: 'backspace' })
-}
-
-function submit(event) {
+function press(ch, event) {
   const el = event?.currentTarget
-  const res = store.send('quiz.act', { type: 'submit' })
+  const res = store.send('quiz.act', { type: 'input', value: ch })
+  fx.react(el, res)
+}
+
+function backspace(event) {
+  const el = event?.currentTarget
+  const res = store.send('quiz.act', { type: 'backspace' })
   fx.react(el, res)
 }
 
@@ -76,21 +74,27 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <p v-if="effect?.kind === 'reading'" class="quiz-hint-text">提示：讀音是「{{ effect.reading }}」</p>
-    <div class="sushi-typed">{{ state.typed }}</div>
+    <div class="sushi-input-row">
+      <div class="sushi-typed">{{ state.typed }}</div>
+      <button
+        class="button ghost sushi-backspace"
+        type="button"
+        :disabled="state.phase !== 'play'"
+        @click="backspace($event)"
+      >
+        退格
+      </button>
+    </div>
     <div class="sushi-pad">
       <button
         v-for="(ch, at) in state.pad"
         :key="at"
         class="sushi-key"
         type="button"
-        @click="press(ch)"
+        @click="press(ch, $event)"
       >
         {{ ch }}
       </button>
-    </div>
-    <div class="wordle-toolbar">
-      <button class="button ghost" type="button" @click="backspace">退格</button>
-      <button class="button primary" type="button" @click="submit($event)">送出</button>
     </div>
     <p class="reaction-progress">已吃完 {{ state.hit }}/{{ state.queue.length }}</p>
   </div>

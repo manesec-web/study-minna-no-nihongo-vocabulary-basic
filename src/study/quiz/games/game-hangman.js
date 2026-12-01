@@ -1,15 +1,36 @@
 // 五十音劊子手 (hangman): Chinese clue + one underline per kana; guess from a
-// full gojuon keyboard (dakuten, handakuten, small kana, ー included). Guessing
+// randomised 5×5 (25-key) kana pad carrying every kana of the answer. Guessing
 // an existing kana reveals every occurrence; a wrong guess costs a life and a
-// repeated guess is free. The answer is normalised hiragana.
+// repeated guess is free. The answer is normalised hiragana without symbols.
 import { toHiragana } from '../../../dict/ruby.js'
-import { buildKanaPad, fillQueue } from './shared.js'
+import { fillQueue, shuffled } from './shared.js'
 
 export const usesPool = false
 export const usesRng = true
 
+const PAD_SIZE = 25
+const PAD_KANA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽっゃゅょー'
+
+function buildPad(targetChars, rng) {
+  const required = Array.from(new Set(targetChars)).filter(Boolean)
+  const pool = Array.from(PAD_KANA).filter((ch) => !required.includes(ch))
+  const pad = [...required]
+  const used = new Set(pad)
+  for (const ch of shuffled(pool, rng)) {
+    if (pad.length >= PAD_SIZE) break
+    if (used.has(ch)) continue
+    used.add(ch)
+    pad.push(ch)
+  }
+  return shuffled(pad, rng)
+}
+
+function wordKana(word) {
+  return word?.inputKana ?? word?.kana ?? ''
+}
+
 function eligibleWords(faces) {
-  return faces.filter((f) => f.zh && f.kana && Array.from(f.kana).length >= 1)
+  return faces.filter((f) => f.zh && wordKana(f) && Array.from(wordKana(f)).length >= 1)
 }
 
 export function eligible(faces) {
@@ -19,19 +40,18 @@ export function eligible(faces) {
   return { ok: true, reason: null }
 }
 
-function loadWord(round, index) {
+function loadWord(round, index, rng = round.rng) {
   const state = round.state
   const word = state.queue[index]
   state.index = index
-  state.target = Array.from(word.kana)
+  state.target = Array.from(wordKana(word))
   state.clue = word.zh
   state.guessed = []
   state.wrong = 0
   state.wrongAt = null
   state.maxWrong = 6
   state.phase = 'play'
-  // 36-key (6×6) pad that always carries every kana of the answer.
-  state.pad = buildKanaPad(word.kana)
+  state.pad = buildPad(state.target, rng)
   round.reveal = null
   round.flash = null
 }
@@ -64,7 +84,7 @@ export function create(round, faces, _poolFaces, rng) {
     phase: 'play',
     pad: [],
   }
-  loadWord(round, 0)
+  loadWord(round, 0, rng)
 }
 
 export function act(round, action) {

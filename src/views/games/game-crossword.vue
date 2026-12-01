@@ -20,10 +20,12 @@ const extraChars = computed(() => {
   return chars
 })
 
-function hintedCell(row, col) {
+function revealedCorrectCell(row, col) {
   const e = effect.value
-  return e?.kind === 'cells' && Array.isArray(e.cells) &&
-    e.cells.some((cell) => cell.row === row && cell.col === col)
+  if (e?.kind !== 'correct-cells' || !Array.isArray(e.cells)) return false
+  const cell = state.value.layout?.cells?.[row]?.[col]
+  if (!cell || !cell.char || cell.filled !== cell.char) return false
+  return e.cells.some((entry) => entry.row === row && entry.col === col)
 }
 
 function tap(row, col) {
@@ -42,6 +44,7 @@ function check(event) {
   const el = event?.currentTarget
   const res = store.send('quiz.act', { type: 'check' })
   fx.react(el, res)
+  if (state.value.submitStatus === 'fail') fx.missEl(el)
 }
 
 function hintText() {
@@ -69,8 +72,7 @@ function hintText() {
           :class="{
             'crossword-cell--empty': !cell.char,
             'crossword-cell--selected': state.selected && state.selected.row === r && state.selected.col === c,
-            'crossword-cell--correct': cell.correct,
-            'crossword-cell--hint': hintedCell(r, c),
+            'crossword-cell--correct': revealedCorrectCell(r, c),
           }"
           type="button"
           :disabled="!cell.char"
@@ -80,9 +82,17 @@ function hintText() {
         </button>
       </template>
     </div>
+    <p
+      v-if="state.submitStatus"
+      class="crossword-status"
+      :class="`crossword-status--${state.submitStatus}`"
+    >
+      {{ state.submitStatus === 'success' ? '成功' : '失敗' }}
+    </p>
+    <p v-if="effect?.kind === 'correct-cells' && effect.cells.length === 0" class="quiz-hint-text">目前尚無符合的格子</p>
     <div class="wordle-toolbar">
       <button class="button ghost" type="button" @click="backspace">退格</button>
-      <button class="button primary" type="button" @click="check($event)">檢查完成</button>
+      <button class="button primary" type="button" @click="check($event)">提交</button>
     </div>
     <KanaPad :disabled="state.phase !== 'play'" :extra-chars="extraChars" @input="input" />
   </div>

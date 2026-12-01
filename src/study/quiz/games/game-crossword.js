@@ -31,11 +31,12 @@ function candidateWords(faces) {
   const seen = new Set()
   const out = []
   for (const face of faces) {
-    const chars = Array.from(face.kana)
+    const kana = face.inputKana ?? face.kana
+    const chars = Array.from(kana)
     if (chars.length < 2 || chars.length > 6) continue
-    if (!face.zh || seen.has(face.kana)) continue
-    seen.add(face.kana)
-    out.push({ kana: face.kana, zh: face.zh, face })
+    if (!face.zh || seen.has(kana)) continue
+    seen.add(kana)
+    out.push({ kana, zh: face.zh, face })
   }
   return out
 }
@@ -280,6 +281,7 @@ export function create(round, faces, _poolFaces, rng) {
     boardIndex: 0,
     boardTotal,
     usedKana,
+    submitStatus: null,
     phase: 'play',
   }
 }
@@ -296,7 +298,7 @@ export function act(round, action) {
     const ch = toHiragana(action.value)
     if (cell && cell.char && ch) {
       cell.filled = ch
-      cell.correct = ch === cell.char
+      state.submitStatus = null
     }
     return { life: 0, score: 0, clock: null, message: null }
   }
@@ -304,7 +306,7 @@ export function act(round, action) {
     const cell = state.layout.cells[state.selected.row][state.selected.col]
     if (cell) {
       cell.filled = null
-      cell.correct = false
+      state.submitStatus = null
     }
     return { life: 0, score: 0, clock: null, message: null }
   }
@@ -313,25 +315,24 @@ export function act(round, action) {
       row.every((cell) => !cell.char || cell.filled === cell.char),
     )
     if (complete) {
+      state.submitStatus = 'success'
       state.boardIndex += 1
       if (state.boardIndex >= state.boardTotal) {
         round.done = true
         round.cleared = true
         state.phase = 'done'
-        return { life: 0, score: 60, clock: 'stop', message: '完成' }
+        return { life: 0, score: 60, clock: 'stop', message: '成功' }
       }
       state.layout = buildBoard(candidateWords(round.faces), state.usedKana, round.rng)
       state.selected = null
-      return { life: 0, score: 40, clock: 'reset', message: '完成一輪' }
+      return { life: 0, score: 40, clock: null, message: '成功' }
     }
+    state.submitStatus = 'fail'
     round.flash = 'wrong'
-    return { life: 0, score: 0, clock: null, message: null, mistakes: uncompletedWordFaces(state.layout) }
+    return { life: 0, score: 0, clock: null, message: '失敗', mistakes: uncompletedWordFaces(state.layout) }
   }
   if (action.type === 'timeout') {
-    round.done = true
-    round.cleared = false
-    state.phase = 'done'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: uncompletedWordFaces(state.layout) }
+    return { life: 0, score: 0, clock: null, message: null }
   }
   return { life: 0, score: 0, clock: null, message: null }
 }

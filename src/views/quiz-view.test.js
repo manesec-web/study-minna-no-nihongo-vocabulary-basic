@@ -8,6 +8,8 @@ import { act, createRound } from '../study/quiz/engine.js'
 import { evaluateEligibility } from '../study/quiz/eligibility.js'
 import { NEW_GAMES } from '../study/quiz/games/index.js'
 import { GAME_COMPONENTS } from './games/index.js'
+import QuizView from './QuizView.vue'
+import { createSession } from '../engine/session.js'
 
 function source(name) {
   return fs.readFileSync(new URL(name, import.meta.url), 'utf8')
@@ -89,9 +91,11 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(ids).not.toContain('quiz.advance')
   })
 
-  it('disables the concrete mode chips while 隨機模式 is on', () => {
+  it('removes 隨機模式 from quiz setup chips and exposes 1分鐘 and 30秒 timers', () => {
+    expect(SETUP_MODES).not.toContain('random')
+    expect(SETUP_MODES.length).toBe(24)
     const text = source('./QuizView.vue')
-    expect(text).toMatch(/quiz\.random \|\| !eligibility\[mode\]\?\.ok/)
+    expect(text).not.toMatch(/quiz\.toggleRandom/)
     expect(text).toMatch(/\.chip--empty:disabled,\s*\.chip--mode:disabled/)
   })
 
@@ -233,14 +237,19 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(source('./games/game-spottypo.vue')).not.toMatch(/oddone-grid--list/)
   })
 
-  it('猜假名, 五十音劊子手, and 迷你填字 share a 5-column 50-on KanaPad with mode switches', () => {
+  it('猜假名 and 迷你填字 share a 5-column 50-on KanaPad while 五十音劊子手 uses a random 5×5 pad', async () => {
     const css = fs.readFileSync(new URL('../styles/quiz-games.css', import.meta.url), 'utf8')
     expect(css).toMatch(/\.wordle-pad \{\n  display: grid;\n  grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/)
+    expect(css).toMatch(/\.hangman-pad \{\n  display: grid;\n  grid-template-columns: repeat\(5, minmax\(0, 1fr\)\);/)
     expect(css).toMatch(/\.kana-pad-layout \{/)
     expect(css).toMatch(/\.kana-pad-modes \{/)
-    for (const file of ['./games/game-wordle.vue', './games/game-hangman.vue', './games/game-crossword.vue']) {
+    for (const file of ['./games/game-wordle.vue', './games/game-crossword.vue']) {
       expect(source(file), file).toMatch(/<KanaPad\b/)
     }
+    expect(source('./games/game-hangman.vue')).not.toMatch(/<KanaPad\b/)
+    const hangmanHtml = await renderGame('hangman', createRound('hangman', REFS, LIB, REFS, () => 0.3, 0))
+    expect(hangmanHtml).toContain('class="hangman-pad"')
+    expect(hangmanHtml.match(/class="wordle-key"/g)?.length).toBe(25)
   })
 
   it('every concrete mode has a game component', () => {
@@ -301,5 +310,73 @@ describe('the quiz is tap-driven, not a keyboard', () => {
       expect(second, `${mode} second board`).toMatch(/class="board"/)
       expect(second, `${mode} second board`).toMatch(/<button[^>]*class="/)
     }
+  })
+
+  it('QuizView omits 隨機模式 button, renders 1分鐘/30秒 timers, and shows random fallback hint when no mode is checked', async () => {
+    async function renderSetup(quizOverrides) {
+      const session = createSession()
+      session.screen = 'quiz'
+      session.lessons = [{ lesson: 1, hasEntries: true, count: WORDS.length }]
+      session.quiz.lessons = [1]
+      Object.assign(session.quiz, quizOverrides)
+      const app = createSSRApp(QuizView)
+      app.provide('store', { session, send: () => ({ ok: true, result: {} }), deps: { library: LIB } })
+      return renderToString(app)
+    }
+
+    const emptyHtml = await renderSetup({ random: false, modes: [] })
+    expect(emptyHtml).toContain('未選擇模式，將使用隨機模式')
+    expect(emptyHtml).not.toMatch(/class="chip chip--mode[^"]*">\s*隨機模式\s*<\/button>/)
+    expect(emptyHtml).toContain('1分鐘')
+    expect(emptyHtml).toContain('30秒')
+
+    const selectedHtml = await renderSetup({ random: false, modes: ['choice'] })
+    expect(selectedHtml).not.toContain('未選擇模式，將使用隨機模式')
+  })
+
+  it('QuizPlayView hides the countdown bar once the round or game is done', () => {
+    const text = source('./QuizPlayView.vue')
+    expect(text).toContain("phase === 'round' && round && !round.done && round.clock.active && round.clock.seconds > 0")
+  })
+
+  it('迷你填字 uses 提交 with 成功/失敗 only and highlights correct cells green only on 提示', async () => {
+    const round = createRound('crossword', REFS, LIB, REFS, () => 0.3, 30)
+    expect(round.clock.active).toBe(false)
+    let targetCell = null
+    for (let r = 0; r < round.state.layout.cells.length && !targetCell; r += 1) {
+      for (let c = 0; c < round.state.layout.cells[r].length; c += 1) {
+        if (round.state.layout.cells[r][c].char) {
+          targetCell = { row: r, col: c, char: round.state.layout.cells[r][c].char }
+          break
+        }
+      }
+    }
+    act(round, { type: 'tap', value: { row: targetCell.row, col: targetCell.col } })
+    act(round, { type: 'input', value: targetCell.char })
+
+    const beforeHintHtml = await renderGame('crossword', round)
+    expect(beforeHintHtml).toContain('提交')
+    expect(beforeHintHtml).not.toContain('檢查完成')
+    expect(beforeHintHtml).not.toContain('crossword-cell--correct')
+
+    act(round, { type: 'check' })
+    const failHtml = await renderGame('crossword', round)
+    expect(failHtml).toContain('失敗')
+    expect(failHtml).not.toContain('正確')
+    expect(failHtml).not.toContain('錯誤')
+
+    round.hintEffect = { kind: 'correct-cells', cells: [{ row: targetCell.row, col: targetCell.col }] }
+    const afterHintHtml = await renderGame('crossword', round)
+    expect(afterHintHtml).toContain('crossword-cell--correct')
+  })
+
+  it('迴轉壽司 places 退格 to the right of the typed box and has no 送出 button', async () => {
+    const round = createRound('sushi', REFS, LIB, REFS, () => 0.3, 0)
+    const html = await renderGame('sushi', round)
+    expect(html).toMatch(
+      /class="sushi-input-row"[\s\S]*class="sushi-typed"[\s\S]*class="[^"]*sushi-backspace[^"]*"[^>]*>\s*退格\s*<\/button>/,
+    )
+    expect(html).not.toContain('送出')
+    expect(source('./games/game-sushi.vue')).not.toContain('送出')
   })
 })

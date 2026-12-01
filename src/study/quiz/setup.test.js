@@ -27,6 +27,8 @@ describe('quiz setup', () => {
 
   it('validates and applies a patch', () => {
     expect(validateQuizPatch({ count: 50 }).ok).toBe(true)
+    expect(validateQuizPatch({ time: 60 }).ok).toBe(true)
+    expect(validateQuizPatch({ time: 30 }).ok).toBe(true)
     expect(validateQuizPatch({ count: 99 }).ok).toBe(false)
     expect(validateQuizPatch({ bogus: true }).ok).toBe(false)
     const next = applyQuizPatch(defaultQuizSetup(), { lives: 3, random: true })
@@ -40,9 +42,9 @@ describe('quiz setup', () => {
     expect(requestedWordCount({ count: 30 }, 37)).toBe(30)
   })
 
-  it('treats a loaded random setup as random-only, dropping leftover modes', () => {
+  it('migrates a legacy random setup to empty concrete modes with random cleared', () => {
     const setup = normalizeQuizSetup({ random: true, modes: ['choice', 'pairs'] })
-    expect(setup.random).toBe(true)
+    expect(setup.random).toBe(false)
     expect(setup.modes).toEqual([])
   })
 

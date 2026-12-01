@@ -294,26 +294,43 @@ describe('eight new quiz modes', () => {
     expect(round.cleared).toBe(true)
   })
 
-  it('sushi keeps the kana pad stable while typing and rebuilds it when a new plate spawns', () => {
+  it('sushi keeps the kana pad stable while typing, auto-submits a correct reading, and rebuilds the pad for the next plate', () => {
     const round = createRound('sushi', refs(6), lib(), refs(6), seeded(0.42), 0)
     const initialPad = [...round.state.pad]
-    const firstWord = round.state.queue[0]
-    const firstKana = Array.from(firstWord.kana)
+    const firstKana = Array.from(round.state.queue[0].kana)
 
     act(round, { type: 'input', value: firstKana[0] })
     expect(round.state.pad).toEqual(initialPad)
+    expect(round.state.position).toBe(0)
 
     act(round, { type: 'backspace' })
     expect(round.state.pad).toEqual(initialPad)
+    expect(round.state.position).toBe(0)
 
-    for (const ch of firstKana) act(round, { type: 'input', value: ch })
-    expect(round.state.pad).toEqual(initialPad)
-
-    const submitEv = act(round, { type: 'submit' })
+    let submitEv
+    for (const ch of firstKana) submitEv = act(round, { type: 'input', value: ch })
     expect(submitEv.life).toBe(0)
     expect(submitEv.score).toBeGreaterThan(0)
     expect(round.state.position).toBe(1)
+    expect(round.state.hit).toBe(1)
+    expect(round.state.typed).toBe('')
     expect(round.state.pad).not.toEqual(initialPad)
+  })
+
+  it('sushi auto-submits when backspace brings the typed reading to an exact match', () => {
+    const round = createRound('sushi', refs(6), lib(), refs(6), seeded(0.42), 0)
+    const targetKana = round.state.queue[0].kana
+
+    act(round, { type: 'input', value: `${targetKana}ん` })
+    expect(round.state.position).toBe(0)
+    expect(round.state.typed.endsWith('ん')).toBe(true)
+
+    const ev = act(round, { type: 'backspace' })
+    expect(ev.life).toBe(0)
+    expect(ev.score).toBeGreaterThan(0)
+    expect(round.state.position).toBe(1)
+    expect(round.state.hit).toBe(1)
+    expect(round.state.typed).toBe('')
   })
 })
 

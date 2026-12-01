@@ -73,7 +73,7 @@ function keyFor(mode, state) {
   }
 }
 
-function activeFor(mode, state, done, { allowCrossword = false } = {}) {
+function activeFor(mode, state, done) {
   if (done) return false
   const phase = state?.phase
   switch (mode) {
@@ -99,13 +99,11 @@ function activeFor(mode, state, done, { allowCrossword = false } = {}) {
     case 'columns':
     case 'reaction':
       return true
-    case 'crossword':
-      // 迷你填字 never shows the 10s hint button, though the board itself is actionable while playing.
-      return allowCrossword ? phase === 'play' : false
     case 'wordle':
     case 'falling':
     case 'mahjong':
     case 'sushi':
+    case 'crossword':
     case 'wordsearch':
     case 'snake':
     case 'hangman':
@@ -119,7 +117,7 @@ function activeFor(mode, state, done, { allowCrossword = false } = {}) {
 
 export function isRoundActionable(round) {
   if (!round) return false
-  return activeFor(round.mode, round.state, Boolean(round.done), { allowCrossword: true })
+  return activeFor(round.mode, round.state, Boolean(round.done))
 }
 
 // One stable identity for the thing the player is answering right now.
@@ -203,13 +201,14 @@ function spellHint(round) {
 function crosswordHint(round) {
   const layout = round.state?.layout
   if (!layout?.cells) return null
+  const cells = []
   for (let row = 0; row < layout.cells.length; row += 1) {
     for (let col = 0; col < layout.cells[row].length; col += 1) {
       const cell = layout.cells[row][col]
-      if (cell.char && cell.filled == null) return { kind: 'cells', cells: [{ row, col }] }
+      if (cell.char && cell.filled === cell.char) cells.push({ row, col })
     }
   }
-  return null
+  return { kind: 'correct-cells', cells }
 }
 
 // The wordsearch generator places words straight horizontal/vertical, so a
@@ -346,10 +345,12 @@ export function applyHint(round) {
       if (letter) effect = { kind: 'letter', letter }
       break
     }
-    case 'sushi':
-      effect = { kind: 'reading', reading: state?.queue?.[state?.position]?.kana ?? '' }
+    case 'sushi': {
+      const plate = state?.queue?.[state?.position]
+      effect = { kind: 'reading', reading: plate?.inputKana ?? plate?.kana ?? '' }
       if (!effect.reading) effect = null
       break
+    }
     case 'crossword':
       effect = crosswordHint(round)
       break

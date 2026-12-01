@@ -20,6 +20,19 @@ export function readingKana(vol) {
   return toHiragana(base)
 }
 
+// Normalised kana for character-input / grid modes. Strips placeholder symbols
+// and punctuation (e.g. `…メートル` → `めーとる`, `～さん` → `さん`,
+// `おなまえは？` → `おなまえは`), parenthetical variants, and keeps only the
+// first `/`-separated alternative. Returns `''` when non-kana remains.
+export function answerKana(volOrText) {
+  const raw = typeof volOrText === 'string' ? volOrText : readingKana(volOrText)
+  let clean = toHiragana(raw)
+  clean = clean.replace(/（[^）]*）|\([^)]*\)/g, '')
+  clean = clean.split('/')[0]
+  clean = clean.replace(/[…～〜、。？！?!・,.\s「」『』（）()／/]+/g, '')
+  return /^[\u3041-\u3096ー]+$/.test(clean) ? clean : ''
+}
+
 export function splitKana(vol) {
   return Array.from(readingKana(vol))
 }
@@ -32,6 +45,7 @@ export function wordFace(ref, vol) {
     jp: displayWord(vol),
     zh: vol?.chinese ?? '',
     kana: readingKana(vol),
+    inputKana: answerKana(vol),
     japanese: vol?.japanese ?? '',
     kanji: typeof vol?.kanji === 'string' ? vol.kanji : null,
     hasKanji: typeof vol?.kanji === 'string',

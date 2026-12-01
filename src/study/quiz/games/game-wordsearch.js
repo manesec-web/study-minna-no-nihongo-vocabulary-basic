@@ -52,11 +52,12 @@ function candidateWords(faces) {
   const seen = new Set()
   const out = []
   for (const face of faces) {
-    const len = Array.from(face.kana).length
+    const kana = face.inputKana ?? face.kana
+    const len = Array.from(kana).length
     if (len < 2 || len > 7 || !face.zh) continue
-    if (seen.has(face.kana)) continue
-    seen.add(face.kana)
-    out.push({ kana: face.kana, zh: face.zh, face })
+    if (seen.has(kana)) continue
+    seen.add(kana)
+    out.push({ kana, zh: face.zh, face })
   }
   return out
 }

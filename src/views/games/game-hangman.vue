@@ -1,6 +1,5 @@
 <script setup>
 import { computed, inject } from 'vue'
-import KanaPad from '../../components/KanaPad.vue'
 import PhaserStage from '../../components/PhaserStage.vue'
 import { createHangmanScene } from '../../study/quiz/phaser/scenes/HangmanScene.js'
 import { useQuizFx } from '../../ui/quiz-fx.js'
@@ -39,13 +38,22 @@ function guess(ch, event) {
     </p>
     <p class="reaction-progress">第 {{ state.index + 1 }} / {{ state.total }} 題 ・ 錯誤 {{ state.wrong }}/{{ state.maxWrong }}</p>
     <p v-if="effect?.kind === 'letter'" class="quiz-hint-text">提示：其中一個假名是「{{ effect.letter }}」</p>
-    <KanaPad
-      :disabled="state.phase !== 'play'"
-      :extra-chars="state.target"
-      :used-chars="state.guessed"
-      :wrong-char="state.wrongAt"
-      :hint-char="effect?.kind === 'letter' ? effect.letter : null"
-      @input="guess"
-    />
+    <div class="hangman-pad">
+      <button
+        v-for="(ch, at) in state.pad"
+        :key="`${state.index}-${at}-${ch}`"
+        class="wordle-key"
+        :class="{
+          'wordle-key--used': state.guessed.includes(ch),
+          'wordle-key--wrong': state.wrongAt === ch,
+          'wordle-key--hint': effect?.kind === 'letter' && effect.letter === ch,
+        }"
+        type="button"
+        :disabled="state.phase !== 'play' || state.guessed.includes(ch)"
+        @click="guess(ch, $event)"
+      >
+        {{ ch }}
+      </button>
+    </div>
   </div>
 </template>

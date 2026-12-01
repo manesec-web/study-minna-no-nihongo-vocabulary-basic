@@ -52,6 +52,8 @@ Updated 2026-12-01 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 | 2026-11-30 | Home 18-holiday transparent 400×300 abstract Rough.js whiteboard (`holidays.js`, `holiday-drawings.js`, slow `680ms`/`920ms` reveal) + temporary top-right `HolidayPreviewSheet` test button (removed 2026-12-01) | 53 files / 410 tests + build |
 | 2026-12-01 | Redrew 7 holiday whiteboards (`labor-day` full sun, `fathers-day` face, `valentines` heart + arrow, `mid-autumn` mooncake, `new-years-eve` fireworks, `black-friday` flying money, `dragon-boat` opened zongzi) | 53 files / 410 tests + build + Chromium render check |
 | 2026-12-01 | Restored top-right `Grip` portal link on `HomeView.vue`; removed temporary `HolidayPreviewSheet.vue` | 53 files / 410 tests + build |
+| 2026-12-01 | Quiz setup empty-mode fallback to `隨機模式` with `未選擇模式，將使用隨機模式` hint; `迴轉壽司` auto-submit on match + `退格` beside `.sushi-typed` | 53 files / 414 tests + build |
+| 2026-12-01 | Quiz batch polish: removed `隨機模式` setup button, `match3` no life loss, `answerKana` symbol stripping, `hangman` 5×5 pad, ended clock hidden, `crossword` untimed + `提交`/`成功`/`失敗` + green hint, `snake` per-kana clock reset, `1分鐘`/`30秒` timers | 53 files / 422 tests + build |
 
 ## How to resume a future session
 

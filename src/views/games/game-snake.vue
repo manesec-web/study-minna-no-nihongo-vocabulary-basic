@@ -23,7 +23,8 @@ function currentWord() {
 
 // The kana eaten so far of the current word, then one underline per kana left.
 const progress = computed(() => {
-  const chars = Array.from(currentWord().kana)
+  const word = currentWord()
+  const chars = Array.from(word?.inputKana ?? word?.kana ?? '')
   return chars.map((ch, at) => (at < state.value.targetIndex ? ch : '＿')).join('')
 })
 

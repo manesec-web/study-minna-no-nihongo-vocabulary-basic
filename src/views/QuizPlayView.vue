@@ -80,7 +80,7 @@ watch(phase, (now) => {
 async function doHint() {
   store.send('quiz.hint')
   await nextTick()
-  const target = document.querySelector('.quiz-round [class*="--hint"]')
+  const target = document.querySelector('.quiz-round [class*="--hint"], .quiz-round .crossword-cell--correct')
   if (target) fx.hintEl(target)
 }
 
@@ -353,7 +353,7 @@ onBeforeUnmount(() => {
     </header>
 
     <div
-      v-if="round && round.clock.active && round.clock.seconds > 0"
+      v-if="phase === 'round' && round && !round.done && round.clock.active && round.clock.seconds > 0"
       class="quiz-clock"
       :key="round.clock.key"
       :style="{ '--quiz-clock-seconds': round.clock.seconds + 's' }"

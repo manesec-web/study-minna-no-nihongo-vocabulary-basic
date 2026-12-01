@@ -11,7 +11,7 @@ export { buildKanaPad }
 
 export function eligible(faces) {
   const usable = faces.filter((f) => {
-    const len = Array.from(f.kana).length
+    const len = Array.from(f.inputKana ?? f.kana).length
     return len === 4 || len === 5
   })
   if (usable.length === 0) return { ok: false, reason: '需要至少 1 個正規化後為 4 或 5 假名的單詞' }
@@ -44,7 +44,7 @@ export function colorGuess(target, guess) {
 function loadTarget(round, index) {
   const state = round.state
   const target = state.queue[index]
-  const chars = Array.from(target.kana)
+  const chars = Array.from(target.inputKana ?? target.kana)
   state.index = index
   state.target = chars.join('')
   state.length = chars.length
@@ -76,7 +76,7 @@ function advance(round) {
 
 export function create(round, faces, _poolFaces, rng) {
   const usable = faces.filter((f) => {
-    const len = Array.from(f.kana).length
+    const len = Array.from(f.inputKana ?? f.kana).length
     return len === 4 || len === 5
   })
   const source = usable.length ? usable : faces

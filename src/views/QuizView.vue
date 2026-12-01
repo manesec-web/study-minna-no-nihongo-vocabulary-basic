@@ -11,6 +11,7 @@ import {
   SETUP_MODES,
   TIME_LABELS,
   TIME_OPTIONS,
+  usesFallbackRandom,
 } from '../study/quiz/modes.js'
 import { evaluateEligibility } from '../study/quiz/eligibility.js'
 
@@ -18,6 +19,10 @@ const store = inject('store')
 const session = store.session
 const quiz = computed(() => session.quiz)
 const eligibility = computed(() => evaluateEligibility(store.deps.library, quiz.value.lessons))
+
+const showRandomFallbackHint = computed(() =>
+  usesFallbackRandom(quiz.value.modes, quiz.value.random),
+)
 
 const selectAllText = computed(() => selectAllLabel(session.lessons, quiz.value.lessons))
 const startLabel = computed(() => {
@@ -36,8 +41,7 @@ function setCount(count) {
 }
 
 function toggleMode(mode) {
-  if (mode === 'random') store.send('quiz.toggleRandom')
-  else store.send('quiz.toggleMode', { mode })
+  store.send('quiz.toggleMode', { mode })
 }
 
 function setLives(lives) {
@@ -110,6 +114,7 @@ function back() {
 
     <div class="section-head">
       <span class="section-label">模式</span>
+      <span v-if="showRandomFallbackHint" class="section-hint">未選擇模式，將使用隨機模式</span>
     </div>
     <div class="chip-grid chip-grid--mode">
       <button
@@ -117,12 +122,12 @@ function back() {
         :key="mode"
         class="chip chip--mode"
         :class="{
-          'chip--on': mode === 'random' ? quiz.random : quiz.modes.includes(mode),
+          'chip--on': quiz.modes.includes(mode),
         }"
         type="button"
-        :disabled="mode !== 'random' && (quiz.random || !eligibility[mode]?.ok)"
-        :title="mode !== 'random' && eligibility[mode] && !eligibility[mode].ok ? eligibility[mode].reason : undefined"
-        :aria-pressed="mode === 'random' ? quiz.random : quiz.modes.includes(mode)"
+        :disabled="!eligibility[mode]?.ok"
+        :title="eligibility[mode] && !eligibility[mode].ok ? eligibility[mode].reason : undefined"
+        :aria-pressed="quiz.modes.includes(mode)"
         @click="toggleMode(mode)"
       >
         {{ MODE_LABELS[mode] }}
@@ -149,7 +154,7 @@ function back() {
     <div class="section-head">
       <span class="section-label">時間</span>
     </div>
-    <div class="chip-grid chip-grid--auto">
+    <div class="chip-grid chip-grid--time">
       <button
         v-for="time in TIME_OPTIONS"
         :key="time"
@@ -189,7 +194,13 @@ function back() {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
+  gap: 8px;
   margin: 20px 0 10px;
+}
+
+.section-hint {
+  font-size: 0.8rem;
+  color: var(--note);
 }
 
 .section-label {
@@ -217,6 +228,10 @@ function back() {
 
 .chip-grid--auto {
   grid-template-columns: repeat(5, 1fr);
+}
+
+.chip-grid--time {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .chip-grid--mode {

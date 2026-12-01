@@ -34,7 +34,7 @@ export const GOJUON_SMALL_ROWS = [
   ['ゎ', null, null, null, null],
 ]
 
-export const SPECIAL_SYMBOLS = ['ー', '～', '…', '、', '。']
+export const SPECIAL_SYMBOLS = ['ー']
 
 const PLAIN_SET = new Set(GOJUON_PLAIN_ROWS.flat().filter(Boolean))
 const VOICED_SET = new Set(GOJUON_VOICED_ROWS.flat().filter(Boolean))

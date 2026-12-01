@@ -124,6 +124,16 @@ describe('quiz.start', () => {
     expect(session.quiz.run.round.mode).toBe(card)
   })
 
+  it('opens a draw over every mode when neither 隨機模式 nor a concrete mode is checked', () => {
+    const reg = makeRegistry()
+    const session = quizSession({ random: false, modes: [] })
+    const result = reg.dispatch(session, 'quiz.start')
+    expect(result.ok).toBe(true)
+    expect(session.quiz.run.phase).toBe('draw')
+    expect(session.quiz.run.random).toBe(true)
+    expect(session.quiz.run.pool).toEqual(CONCRETE_MODES)
+  })
+
   it('is disabled without a selected lesson', () => {
     const reg = makeRegistry()
     const session = quizSession({ lessons: [] })
@@ -336,5 +346,22 @@ describe('quiz hint lifecycle', () => {
     expect(mExpired.ok).toBe(true)
     expect(matchSession.quiz.run.round.streak).toBe(0)
     expect(matchSession.quiz.run.round.state.combo).toBe(0)
+  })
+
+  it('accepts 60s and 30s time options and deactivates clock when round finishes or lives hit 0', () => {
+    const reg = makeRegistry()
+    const session = quizSession({ modes: ['choice'], lives: 1, time: 60 })
+    expect(reg.dispatch(session, 'quiz.setTime', { time: 30 }).ok).toBe(true)
+    expect(session.quiz.time).toBe(30)
+    expect(reg.dispatch(session, 'quiz.setTime', { time: 60 }).ok).toBe(true)
+    expect(session.quiz.time).toBe(60)
+
+    reg.dispatch(session, 'quiz.start')
+    const round = session.quiz.run.round
+    expect(round.clock.active).toBe(true)
+    const wrong = (round.state.question.correctIndex + 1) % round.state.question.choices.length
+    reg.dispatch(session, 'quiz.choose', { index: wrong })
+    expect(session.quiz.run.phase).toBe('over')
+    expect(round.clock.active).toBe(false)
   })
 })

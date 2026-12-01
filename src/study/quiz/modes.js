@@ -28,10 +28,10 @@ export const CONCRETE_MODES = [
   'hangman',
 ]
 
-// 隨機模式 is a lobby mechanic, not a question type. It is a checkbox in the
-// setup screen but never appears inside `session.quiz.run.modes` as a playable
-// mode. The UI lists it first, then every concrete mode in the spec order.
-export const SETUP_MODES = ['random', ...CONCRETE_MODES]
+// Setup lists the 24 concrete modes. Selecting none automatically uses 隨機模式
+// (the 3×3 draw over every concrete mode); `MODE_LABELS.random` stays here for
+// the draw header in `QuizPlayView`.
+export const SETUP_MODES = [...CONCRETE_MODES]
 
 export const MODE_LABELS = {
   random: '隨機模式',
@@ -63,20 +63,36 @@ export const MODE_LABELS = {
 
 export const COUNT_OPTIONS = ['all', 100, 50, 30, 10]
 export const LIVES_OPTIONS = ['infinite', 10, 5, 3, 1]
-export const TIME_OPTIONS = ['infinite', 10, 5, 3]
+export const TIME_OPTIONS = ['infinite', 60, 30, 10, 5, 3]
 
 export const COUNT_LABELS = { all: '全部', 100: '100', 50: '50', 30: '30', 10: '10' }
 export const LIVES_LABELS = { infinite: '無限', 10: '10次', 5: '5次', 3: '3次', 1: '1次' }
-export const TIME_LABELS = { infinite: '無限', 10: '10秒', 5: '5秒', 3: '3秒' }
+export const TIME_LABELS = { infinite: '無限', 60: '1分鐘', 30: '30秒', 10: '10秒', 5: '5秒', 3: '3秒' }
 
 export function isConcreteMode(mode) {
   return CONCRETE_MODES.includes(mode)
 }
 
+// 隨機模式 is effective when it is checked, or when no concrete mode is checked
+// (an empty selection defaults to 隨機模式 over every concrete mode).
+export function isEffectiveRandom(modes, random = false) {
+  if (random === true) return true
+  const concrete = (Array.isArray(modes) ? modes : []).filter(isConcreteMode)
+  return concrete.length === 0
+}
+
+// True only when 隨機模式 is applied as a fallback: it is not checked and no
+// concrete mode is checked. The setup screen shows a hint in that case.
+export function usesFallbackRandom(modes, random = false) {
+  if (random === true) return false
+  const concrete = (Array.isArray(modes) ? modes : []).filter(isConcreteMode)
+  return concrete.length === 0
+}
+
 // The pool of concrete modes for the 3×3 random draw, or the ordered sequence
-// when 隨機模式 is off. An empty selection means "every concrete mode".
-// 隨機模式 always draws from every concrete mode, even if a leftover
-// selection is still sitting on the setup.
+// when 隨機模式 is off. An empty selection defaults to 隨機模式 across every
+// concrete mode. 隨機模式 always draws from every concrete mode, even if a
+// leftover selection is still sitting on the setup.
 export function resolveModePool(modes, random = false) {
   if (random) return [...CONCRETE_MODES]
   const concrete = (Array.isArray(modes) ? modes : []).filter(isConcreteMode)

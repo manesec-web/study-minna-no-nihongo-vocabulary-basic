@@ -13,8 +13,12 @@ export const usesRng = true
 const PAD_SIZE = 16
 const PAD_KANA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽっゃゅょー'
 
+function wordKana(word) {
+  return word?.inputKana ?? word?.kana ?? ''
+}
+
 function buildPad(word, rng) {
-  const chars = Array.from(word.kana)
+  const chars = Array.from(wordKana(word))
   const pool = Array.from(PAD_KANA).filter((ch) => !chars.includes(ch))
   const pad = [...chars]
   const used = new Set(pad)
@@ -93,7 +97,7 @@ export function romajiToHiragana(input) {
 }
 
 function eligibleWords(faces) {
-  return faces.filter((f) => f.hasKanji && f.kana && f.zh)
+  return faces.filter((f) => f.hasKanji && wordKana(f) && f.zh)
 }
 
 export function eligible(faces) {
@@ -130,32 +134,40 @@ function spawn(round) {
   return true
 }
 
+// Consume the current plate when the typed reading matches exactly. Called after
+// every input/backspace so a correct reading is submitted automatically.
+function tryConsume(round) {
+  const state = round.state
+  const word = state.queue[state.position]
+  const raw = (state.typed || '').trim()
+  if (!raw || !word) return { life: 0, score: 0, clock: null, message: null }
+  const normalized = /^[a-z-]+$/i.test(raw) ? romajiToHiragana(raw) : raw
+  if (normalized === wordKana(word)) {
+    state.hit += 1
+    state.position += 1
+    round.streak += 1
+    const spawned = spawn(round)
+    if (!spawned) {
+      return { life: 0, score: 20 + round.streak * 5, clock: 'stop', message: round.cleared ? '全部吃完' : '結束' }
+    }
+    return { life: 0, score: 10 + round.streak * 5, clock: 'reset', message: '吃完一盤' }
+  }
+  return { life: 0, score: 0, clock: null, message: null }
+}
+
 export function act(round, action) {
   const state = round.state
   if (state.phase !== 'play') return { life: 0, score: 0, clock: null, message: null }
   if (action.type === 'input' && typeof action.value === 'string') {
     state.typed += action.value
-    return { life: 0, score: 0, clock: null, message: null }
+    return tryConsume(round)
   }
   if (action.type === 'backspace') {
     state.typed = state.typed.slice(0, -1)
-    return { life: 0, score: 0, clock: null, message: null }
+    return tryConsume(round)
   }
   if (action.type === 'submit') {
-    const word = state.queue[state.position]
-    const raw = (state.typed || '').trim()
-    const normalized = /^[a-z]+$/i.test(raw) ? romajiToHiragana(raw) : raw
-    if (normalized === word.kana) {
-      state.hit += 1
-      state.position += 1
-      round.streak += 1
-      const spawned = spawn(round)
-      if (!spawned) {
-        return { life: 0, score: 20 + round.streak * 5, clock: 'stop', message: round.cleared ? '全部吃完' : '結束' }
-      }
-      return { life: 0, score: 10 + round.streak * 5, clock: 'reset', message: '吃完一盤' }
-    }
-    return { life: 0, score: 0, clock: null, message: null }
+    return tryConsume(round)
   }
   if (action.type === 'tick') {
     state.x += 1

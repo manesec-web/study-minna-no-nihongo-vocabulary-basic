@@ -80,12 +80,14 @@ export function specs(deps = {}) {
       run.reason = 'lives'
       round.done = true
       round.cleared = false
+      round.clock.active = false
       finishRoundHistory(run, round, false)
       finalizeRun(run)
       syncHint(round)
       return
     }
     if (round.done) {
+      round.clock.active = false
       finishRoundHistory(run, round, round.cleared)
       run.phase = run.roundIndex >= run.batches.length - 1 ? 'over' : 'done'
       if (run.phase === 'over') {

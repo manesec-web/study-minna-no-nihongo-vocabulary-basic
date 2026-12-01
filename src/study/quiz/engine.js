@@ -4,10 +4,11 @@
 // layer owns the session and storage. Word bodies are resolved through the
 // injected library at round build time; the session only keeps item references.
 import { shuffle } from '../shuffle.js'
-import { CONCRETE_MODES, DRAW_CARDS, resolveModePool } from './modes.js'
-import { faceOf, FACES, sameRef, wordFace } from './faces.js'
+import { CONCRETE_MODES, DRAW_CARDS, isEffectiveRandom, resolveModePool } from './modes.js'
+import { answerKana, faceOf, FACES, sameRef, wordFace } from './faces.js'
 import { requestedWordCount } from './setup.js'
 import { NEW_GAMES } from './games/index.js'
+import { fillQueue } from './games/shared.js'
 import { accuracyPercent, pickAccuracyEmoji } from './progress.js'
 
 export function timeSeconds(time) {
@@ -77,12 +78,13 @@ export function partitionBatches(words, rng = Math.random) {
 export function buildQuizRun(library, setup, rng = Math.random) {
   const refs = allRefs(library, setup.lessons)
   const words = shuffled(refs, rng).slice(0, requestedWordCount(setup, refs.length))
-  const pool = resolveModePool(setup.modes, setup.random === true)
+  const random = isEffectiveRandom(setup.modes, setup.random === true)
+  const pool = resolveModePool(setup.modes, random)
   return {
     words,
     batches: partitionBatches(words, rng),
     pool,
-    random: setup.random === true,
+    random,
     roundIndex: -1,
     poolCursor: 0,
     lives: setup.lives === 'infinite' ? null : Number(setup.lives),
@@ -178,6 +180,7 @@ export function createRound(mode, batch, library, poolRefs, rng, timeLimit) {
   const poolFaces = (poolRefs ?? batch).map((ref) =>
     wordFace(ref, library?.entry ? library.entry(ref) : null),
   )
+  const effectiveTimeLimit = mode === 'crossword' ? 0 : (timeLimit || 0)
   const round = {
     mode,
     words: batch,
@@ -191,9 +194,10 @@ export function createRound(mode, batch, library, poolRefs, rng, timeLimit) {
     // A time-limited round starts its countdown when play actually begins.
     // 記憶順序, 翻卡配對, and 消除下落 hold it through their untimed intros
     // (sequence show, opening peek, drop-in deal) and start it later.
-    clock: { active: (timeLimit || 0) > 0 && !['memory', 'pairs', 'match3'].includes(mode), seconds: timeLimit || 0, key: 0 },
-    clockSeconds: timeLimit || 0,
-    baseClockSeconds: timeLimit || 0,
+    // 迷你填字 never uses a countdown even when a time limit is configured.
+    clock: { active: effectiveTimeLimit > 0 && !['memory', 'pairs', 'match3'].includes(mode), seconds: effectiveTimeLimit, key: 0 },
+    clockSeconds: effectiveTimeLimit,
+    baseClockSeconds: effectiveTimeLimit,
     flash: null,
     reveal: null,
     // The 10s hint clock lives at the command layer (see src/study/quiz/hint.js);
@@ -686,7 +690,7 @@ function actMatch3(round, action) {
       return noop()
     } else {
       // Illegal extension: either a non-adjacent cell of the same word, or a
-      // neighbouring different word. This is a clear invalid elimination.
+      // neighbouring different word. Reset the selection and combo without losing a life.
       for (const i of state.selected) cells[i].selected = false
       cell.selected = false
       state.selected = []
@@ -696,7 +700,7 @@ function actMatch3(round, action) {
       const mistakes = first.word === cell.word
         ? [round.faces[first.word]]
         : [round.faces[first.word], round.faces[cell.word]]
-      return { life: -1, score: 0, clock: null, message: '無法消除', mistakes }
+      return { life: 0, score: 0, clock: null, message: '無法消除', mistakes }
     }
 
     if (state.selected.length >= 3) {
@@ -1240,8 +1244,13 @@ function distractorFor(target, rng) {
   return 'あ'
 }
 
+function spellChars(word) {
+  const clean = word?.inputKana ?? answerKana(word?.kana)
+  return Array.from(clean || word?.kana || '')
+}
+
 function buildSpellTiles(word, rng) {
-  const target = Array.from(word.kana)
+  const target = spellChars(word)
   // Eight tiles total: the word's own kana, plus random distractor kana to
   // reach eight when the word is shorter. A word longer than eight keeps all
   // of its characters and gains no distractors.
@@ -1257,13 +1266,15 @@ function buildSpellTiles(word, rng) {
 }
 
 function createSpell(round, faces, _poolFaces, rng) {
-  round.state = { index: 0, phase: 'ask', tiles: [], placed: [], target: [] }
-  buildSpellQuestion(round, faces, rng, 0)
+  const usable = faces.filter((f) => Boolean(f.inputKana ?? answerKana(f.kana)))
+  const queue = fillQueue(usable.length ? usable : faces, faces.length, rng)
+  round.state = { index: 0, phase: 'ask', queue, tiles: [], placed: [], target: [] }
+  buildSpellQuestion(round, queue, rng, 0)
 }
 
-function buildSpellQuestion(round, faces, rng, index) {
-  const word = faces[index]
-  round.state.target = Array.from(word.kana)
+function buildSpellQuestion(round, queue, rng, index) {
+  const word = queue[index]
+  round.state.target = spellChars(word)
   round.state.tiles = buildSpellTiles(word, rng)
   round.state.placed = []
   round.state.prompt = word.zh || word.jp
@@ -1280,6 +1291,7 @@ function placedMatches(state) {
 
 function actSpell(round, action) {
   const state = round.state
+  const queue = state.queue ?? round.faces
   if (action.type === 'tap' && state.phase === 'ask') {
     // Indices past the tile tray address the placed word: tapping a placed tile
     // takes it back, which is the undo/rearrange gesture.
@@ -1307,14 +1319,14 @@ function actSpell(round, action) {
     round.reveal = { text: state.target.join('') }
     round.flash = 'wrong'
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '拼字錯誤', mistakes: [round.faces[state.index]] }
+    return { life: -1, score: 0, clock: 'stop', message: '拼字錯誤', mistakes: [queue[state.index]] }
   }
   if (action.type === 'tap' && state.phase === 'reveal') {
     // Tapping a placed tile in reveal is ignored; the 確定 button advances.
     return noop()
   }
   if (action.type === 'next' && state.phase === 'correct') {
-    const done = state.index + 1 >= round.faces.length
+    const done = state.index + 1 >= queue.length
     if (done) {
       round.done = true
       round.cleared = true
@@ -1322,11 +1334,11 @@ function actSpell(round, action) {
       return { life: 0, score: 0, clock: 'stop', message: null }
     }
     state.index += 1
-    buildSpellQuestion(round, round.faces, round.rng, state.index)
+    buildSpellQuestion(round, queue, round.rng, state.index)
     return { life: 0, score: 0, clock: 'start', message: null }
   }
   if (action.type === 'confirm' && state.phase === 'reveal') {
-    const done = state.index + 1 >= round.faces.length
+    const done = state.index + 1 >= queue.length
     if (done) {
       round.done = true
       round.cleared = true
@@ -1334,7 +1346,7 @@ function actSpell(round, action) {
       return { life: 0, score: 0, clock: 'stop', message: null }
     }
     state.index += 1
-    buildSpellQuestion(round, round.faces, round.rng, state.index)
+    buildSpellQuestion(round, queue, round.rng, state.index)
     return { life: 0, score: 0, clock: 'start', message: null }
   }
   if (action.type === 'timeout' && state.phase === 'ask') {
@@ -1342,7 +1354,7 @@ function actSpell(round, action) {
     round.reveal = { text: state.target.join('') }
     round.flash = 'wrong'
     state.phase = 'reveal'
-    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [round.faces[state.index]] }
+    return { life: -1, score: 0, clock: 'stop', message: '時間到', mistakes: [queue[state.index]] }
   }
   return noop()
 }

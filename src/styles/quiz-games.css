@@ -1234,6 +1234,12 @@
   align-items: start;
 }
 
+.hangman-pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .wordle-pad {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1401,8 +1407,31 @@
 }
 
 .crossword-cell--correct {
+  background: var(--game-success-tint);
   color: var(--game-success);
   border-color: var(--game-success);
+}
+
+.crossword-status {
+  margin: 0 auto;
+  padding: 4px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.crossword-status--success {
+  color: var(--game-success);
+  background: var(--game-success-tint);
+  border-color: var(--game-success);
+}
+
+.crossword-status--fail {
+  color: var(--error);
+  background: var(--game-danger-tint);
+  border-color: var(--error);
 }
 
 .crossword-hint {
@@ -1795,8 +1824,19 @@
   color: var(--ink-soft);
 }
 
+.sushi-input-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
 .sushi-typed {
-  min-height: 36px;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 4px 12px;
   border: 1px solid var(--game-stage-border);
   border-radius: 12px;
@@ -1806,6 +1846,13 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   color: var(--ink);
+}
+
+.sushi-backspace {
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 14px;
+  white-space: nowrap;
 }
 
 .sushi-pad {

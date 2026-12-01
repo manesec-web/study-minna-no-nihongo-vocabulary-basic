@@ -124,9 +124,14 @@ describe('quiz engine', () => {
     }
   })
 
-  it('falls back to every concrete mode when none is checked', () => {
+  it('falls back to 隨機模式 over every concrete mode when none is checked', () => {
     const run = buildQuizRun(fakeLibrary(12), { ...setup, modes: [] }, zeroRandom)
     expect(run.pool).toEqual(CONCRETE_MODES)
+    expect(run.random).toBe(true)
+    run.roundIndex = 0
+    beginNext(run, fakeLibrary(12), zeroRandom, timeSeconds('infinite'))
+    expect(run.phase).toBe('draw')
+    expect(run.draw.cards.length).toBe(DRAW_CARDS)
   })
 
   it('slices to the requested count', () => {
@@ -294,14 +299,15 @@ describe('quiz engine', () => {
     expect(cells[0].selected).toBe(false)
   })
 
-  it('match3 extending the chain with a neighbouring different word costs a life', () => {
+  it('match3 extending the chain with a neighbouring different word does not cost a life', () => {
     const round = createRound('match3', refs(6), fakeLibrary(), refs(6), zeroRandom, 0)
     act(round, { type: 'resolve' }) // end the opening drop-in
     round.state.cells[1].word = 1
     act(round, { type: 'tap', index: 0 })
     const event = act(round, { type: 'tap', index: 1 })
-    expect(event.life).toBe(-1)
+    expect(event.life).toBe(0)
     expect(round.state.selected).toEqual([])
+    expect(round.flash).toBe('wrong')
   })
 
   it('connect returns a real path and clears only after resolve', () => {
@@ -382,13 +388,14 @@ describe('quiz engine', () => {
     expect(hasMatch3Move(round.state.cells)).toBe(true)
   })
 
-  it('match3 penalises a non-adjacent cell of the same word', () => {
+  it('match3 resets selection without losing a life on a non-adjacent cell of the same word', () => {
     const round = createRound('match3', refs(6), fakeLibrary(), refs(6), zeroRandom, 0)
     act(round, { type: 'resolve' }) // end the opening drop-in
     act(round, { type: 'tap', index: 0 })
     const event = act(round, { type: 'tap', index: 24 })
-    expect(event.life).toBe(-1)
+    expect(event.life).toBe(0)
     expect(round.state.selected).toEqual([])
+    expect(round.flash).toBe('wrong')
   })
 
   it('match3 opens with a legal move across several deterministic seeds', () => {
@@ -662,5 +669,29 @@ describe('quiz engine', () => {
     expect(event.clock).toBe('stop')
     expect(round.done).toBe(true)
     expect(round.cleared).toBe(false)
+  })
+
+  it('crossword disables countdown even when a timeLimit is provided', () => {
+    const round = createRound('crossword', refs(6), fakeLibrary(), refs(6), zeroRandom, 30)
+    expect(round.clock.active).toBe(false)
+    expect(round.clock.seconds).toBe(0)
+    expect(round.clockSeconds).toBe(0)
+  })
+
+  it('spell strips placeholder symbols such as … from …メートル', () => {
+    const symWords = [
+      { japanese: '…メートル', kanji: null, chinese: '…公尺' },
+      { japanese: '～さん', kanji: null, chinese: '～先生' },
+    ]
+    const symLib = {
+      getVols: (lesson) => (lesson === 1 ? symWords : []),
+      entry: ({ lesson, index }) => (lesson === 1 ? symWords[index] ?? null : null),
+    }
+    const symRefs = symWords.map((_v, index) => ({ lesson: 1, index }))
+    const round = createRound('spell', symRefs, symLib, symRefs, zeroRandom, 0)
+    const targetText = round.state.target.join('')
+    expect(['めーとる', 'さん']).toContain(targetText)
+    expect(round.state.target).not.toContain('…')
+    expect(round.state.target).not.toContain('～')
   })
 })

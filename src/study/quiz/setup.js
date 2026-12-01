@@ -80,8 +80,12 @@ export function normalizeQuizSetup(raw) {
     }
   }
   if (defaults.lessons) defaults.lessons = cleanLessons(defaults.lessons)
-  // A leftover mode list must not survive 隨機模式: load as random-only.
-  if (defaults.random) defaults.modes = []
+  // Migrate any legacy persisted `random: true` setup cleanly now that the
+  // explicit 隨機模式 button is removed: empty `modes` automatically uses 隨機模式.
+  if (defaults.random) {
+    defaults.modes = []
+    defaults.random = false
+  }
   return defaults
 }
 

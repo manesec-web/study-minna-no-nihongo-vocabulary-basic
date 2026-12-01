@@ -198,7 +198,8 @@ describe('new quiz modes', () => {
     for (const ch of Array.from(wordle.state.target)) expect(wordle.state.pad).toContain(ch)
 
     const hangman = createRound('hangman', refs(10), lib(), refs(10), () => 0.5, 0)
-    expect(hangman.state.pad.length).toBe(36)
+    expect(hangman.state.pad.length).toBe(25)
+    expect(new Set(hangman.state.pad).size).toBe(25)
     for (const ch of hangman.state.target) expect(hangman.state.pad).toContain(ch)
   })
 
@@ -656,5 +657,92 @@ describe('new quiz modes', () => {
     expect(round.done).toBe(true)
     expect(round.cleared).toBe(true)
     expect(round.state.phase).toBe('done')
+  })
+
+  it('crossword omits cell.correct on input, uses submitStatus 成功/失敗, and ignores timeout', () => {
+    const round = createRound('crossword', refs(6), crossLib(), refs(6), () => 0.9, 30)
+    expect(round.clock.active).toBe(false)
+    const layout = round.state.layout
+    let firstCell = null
+    for (let r = 0; r < layout.cells.length && !firstCell; r += 1) {
+      for (let c = 0; c < layout.cells[r].length; c += 1) {
+        if (layout.cells[r][c].char) {
+          firstCell = { row: r, col: c, char: layout.cells[r][c].char }
+          break
+        }
+      }
+    }
+    act(round, { type: 'tap', value: { row: firstCell.row, col: firstCell.col } })
+    act(round, { type: 'input', value: firstCell.char })
+    expect(layout.cells[firstCell.row][firstCell.col].correct).toBeUndefined()
+
+    const failEv = act(round, { type: 'check' })
+    expect(failEv.life).toBe(0)
+    expect(failEv.message).toBe('失敗')
+    expect(round.state.submitStatus).toBe('fail')
+
+    const timeoutEv = act(round, { type: 'timeout' })
+    expect(timeoutEv.life).toBe(0)
+    expect(round.done).toBe(false)
+    expect(round.state.phase).toBe('play')
+
+    for (let r = 0; r < layout.cells.length; r += 1) {
+      for (let c = 0; c < layout.cells[r].length; c += 1) {
+        const cell = layout.cells[r][c]
+        if (!cell.char) continue
+        act(round, { type: 'tap', value: { row: r, col: c } })
+        act(round, { type: 'input', value: cell.char })
+      }
+    }
+    const winEv = act(round, { type: 'check' })
+    expect(winEv.message).toBe('成功')
+    expect(round.state.submitStatus).toBe('success')
+    expect(round.done).toBe(true)
+  })
+
+  it('snake resets countdown on every eaten correct kana (吃一字)', () => {
+    const round = createRound('snake', refs(6), lib(), refs(6), seeded(0.42), 10)
+    const state = round.state
+    const firstTarget = state.targets[0]
+    const row = Math.floor(firstTarget / COLS)
+    const col = firstTarget % COLS
+    const prevCol = (col - 1 + COLS) % COLS
+    state.snake = [row * COLS + prevCol, row * COLS + ((prevCol - 1 + COLS) % COLS), row * COLS + ((prevCol - 2 + COLS) % COLS)]
+    state.dir = 'right'
+    state.pendingDir = null
+    const ev = act(round, { type: 'tick' })
+    expect(ev.message).toBe('吃一字')
+    expect(ev.clock).toBe('reset')
+  })
+
+  it('answerKana strips special symbols across character-input modes (e.g. …メートル -> めーとる)', () => {
+    const symWords = [
+      { japanese: '…メートル', kanji: null, chinese: '…公尺' },
+      { japanese: '～さん', kanji: null, chinese: '～先生' },
+      { japanese: 'おなまえは？', kanji: 'お名前は？', chinese: '您貴姓？' },
+      { japanese: 'はじめまして。', kanji: '初めまして。', chinese: '初次見面。' },
+      { japanese: '～からきました。', kanji: null, chinese: '我從～來。' },
+      { japanese: '…えん', kanji: '…円', chinese: '…日圓' },
+    ]
+    const symLib = {
+      getVols: () => symWords,
+      entry: ({ index }) => symWords[index] ?? null,
+    }
+    const symRefs = symWords.map((_v, index) => ({ lesson: 1, index }))
+    for (const mode of ['wordle', 'hangman', 'sushi', 'fillblank', 'snake', 'crossword', 'wordsearch']) {
+      const round = createRound(mode, symRefs, symLib, symRefs, () => 0.3, 0)
+      if (round.state.target) {
+        const text = Array.isArray(round.state.target) ? round.state.target.join('') : round.state.target
+        expect(text, mode).not.toMatch(/[…～？。]/)
+      }
+      if (round.state.queue) {
+        for (const item of round.state.queue) {
+          expect(item.inputKana, mode).not.toMatch(/[…～？。]/)
+        }
+      }
+      if (round.state.chars) {
+        expect(round.state.chars.join(''), mode).not.toMatch(/[…～？。]/)
+      }
+    }
   })
 })

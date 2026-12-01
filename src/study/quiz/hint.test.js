@@ -136,7 +136,23 @@ describe('quiz hints', () => {
     expect(isRoundActionable(pairs)).toBe(true)
 
     const cross = createRound('crossword', refs(12), lib(), refs(12), zeroRandom, 0)
-    expect(hintRule(cross).active).toBe(false)
+    expect(hintRule(cross).active).toBe(true)
     expect(isRoundActionable(cross)).toBe(true)
+    const cellPos = (() => {
+      for (let row = 0; row < cross.state.layout.cells.length; row += 1) {
+        for (let col = 0; col < cross.state.layout.cells[row].length; col += 1) {
+          const cell = cross.state.layout.cells[row][col]
+          if (cell.char) return { row, col, char: cell.char }
+        }
+      }
+      return null
+    })()
+    expect(cellPos).toBeTruthy()
+    act(cross, { type: 'tap', value: { row: cellPos.row, col: cellPos.col } })
+    act(cross, { type: 'input', value: cellPos.char })
+    expect(applyHint(cross)).toEqual({
+      kind: 'correct-cells',
+      cells: [{ row: cellPos.row, col: cellPos.col }],
+    })
   })
 })

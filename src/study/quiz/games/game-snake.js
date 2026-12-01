@@ -34,8 +34,15 @@ const KANA = 'あいうえおかきくけこさしすせそたちつてとなに
 const DIRVEC = { up: { dr: -1, dc: 0 }, down: { dr: 1, dc: 0 }, left: { dr: 0, dc: -1 }, right: { dr: 0, dc: 1 } }
 const OPPOSITE = { up: 'down', down: 'up', left: 'right', right: 'left' }
 
+function wordKana(word) {
+  return word?.inputKana ?? word?.kana ?? ''
+}
+
 function eligibleWords(faces) {
-  return faces.filter((f) => f.zh && f.kana && Array.from(f.kana).length >= 2 && Array.from(f.kana).length <= 6)
+  return faces.filter((f) => {
+    const len = Array.from(wordKana(f)).length
+    return f.zh && len >= 2 && len <= 6
+  })
 }
 
 export function eligible(faces) {
@@ -145,7 +152,7 @@ function resetSnake(state, rng) {
 // A kana of the current word. `target` tells the rule from the distractors;
 // the walk order of the target cells is kept in `state.targets`.
 function currentChars(state) {
-  return Array.from(state.queue[state.position].kana)
+  return Array.from(wordKana(state.queue[state.position]))
 }
 
 function markFood(state) {
@@ -405,7 +412,7 @@ export function act(round, action) {
       pruneTargets(state)
       markFood(state)
       round.streak += 1
-      return { life: 0, score: 5, clock: null, message: '吃一字' }
+      return { life: 0, score: 5, clock: 'reset', message: '吃一字' }
     }
 
     if (cell) {

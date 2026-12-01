@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-01 (redrew 7 holiday whiteboards: labor-day, fathers-day, valentines, mid-autumn, new-years-eve, black-friday, dragon-boat).
+Last updated: 2026-12-01 (quiz rules polish: remove 隨機模式 button, match3 no life loss, strip symbols via answerKana, hangman 5×5 pad, hide ended countdown, crossword submit/hint rework, snake per-kana timer reset, 1分鐘/30秒 timers).
 
 **Status: complete.** T1–T9 and all post-T9 follow-ups are delivered. Behavior: [`docs/spec.md`](spec.md); plan/checklist: [`AGENTS.md`](../AGENTS.md); dated history: [`docs/changelog.md`](changelog.md); task evidence: [`docs/roadmap.md`](roadmap.md). Planned live URL: `https://manesec-web.github.io/study-minna-no-nihongo-vocabulary-basic/`.
 
@@ -8,10 +8,10 @@ Last updated: 2026-12-01 (redrew 7 holiday whiteboards: labor-day, fathers-day, 
 
 | Command | Result |
 |---|---|
-| `npm test` | **53 files / 410 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
+| `npm test` | **53 files / 422 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
 | `npm run build` | Succeeds offline (`output/index.html`, `output/dict/vol.bin` 50 entries, separate `phaser` chunk) |
 | `node scripts/write-sha256.mjs --check` | 50-lesson SHA-256 manifest and all 1,747 `drawing` payloads consistent |
-| Browser / Playwright check | Not run in this session (`playwright` / Chromium not installed in environment) |
+| Browser / Playwright check | Not run in this session |
 
 - Environment here: Node v26.13.1; Vue 3.5 / Vite 7 / Vitest 3 (`Vite 7` requires Node `^20.19.0` or `>=22.12.0`).
 - Build layout: `output/index.html`; `output/assets/` (app JS/CSS + separate `phaser` chunk + hashed `docs/img/` icons); `output/dict/vol.bin` (50 entries, 1,294 KB zip from 12,115 KB raw, served `application/octet-stream`); `public/logo/` static copy.
@@ -22,6 +22,8 @@ Last updated: 2026-12-01 (redrew 7 holiday whiteboards: labor-day, fathers-day, 
 
 ## Latest delivered highlights (2026-11-28 – 2026-12-01)
 
+- **Quiz rules & UX batch polish (2026-12-01):** removed the `隨機模式` button from `QuizView.vue` (`SETUP_MODES` = 24 concrete modes, migrating legacy `random: true` in `setup.js`); added `1分鐘` (`60`) and `30秒` (`30`) timer chips (`TIME_OPTIONS` in `modes.js`); stopped deducting a life on illegal `消除下落` (`match3`) selections (`engine.js`); added `answerKana` (`faces.js`) to strip special punctuation/placeholder symbols across all 8 character-input/grid modes and narrowed `SPECIAL_SYMBOLS` to `['ー']`; switched `五十音劊子手` (`game-hangman.js`, `game-hangman.vue`) to a randomised 5×5 (25-key) pad; deactivated and hid `.quiz-clock` when a round/game finishes (`commands/quiz.js`, `QuizPlayView.vue`); disabled countdown for `迷你填字` (`engine.js`, `game-crossword.js`), removed green-on-type, changed `檢查完成` to `提交` with `成功`/`失敗` status only, and wired 10s `提示` (`hint.js`, `game-crossword.vue`) to highlight correctly-filled cells green; and reset countdown on every eaten correct kana (`吃一字`) in `單字貪食蛇` (`game-snake.js`).
+- **Quiz setup random fallback & 迴轉壽司 auto-submit (2026-12-01):** when neither `隨機模式` nor any concrete mode is selected in `QuizView.vue`, the `模式` header displays `未選擇模式，將使用隨機模式` (`usesFallbackRandom`) and `buildQuizRun` runs `隨機模式` across every concrete mode (`isEffectiveRandom`); in `迴轉壽司` (`game-sushi.js`, `game-sushi.vue`, `quiz-games.css`), matching the normalised reading auto-submits on `input`/`backspace` (`tryConsume`), removes `送出`, and places `退格` to the right of `.sushi-typed` inside `.sushi-input-row`.
 - **Portal link restored (2026-12-01):** the temporary top-right `Sparkles` holiday test button and `HolidayPreviewSheet.vue` were removed; the `Grip` `<a href="/">` link is back on `HomeView.vue`.
 - **Holiday whiteboard redraws (2026-12-01):** redrew `labor-day` (complete 8-ray sun), `fathers-day` (full face), `valentines` (heart + Cupid arrow), `mid-autumn` (fluted + cut mooncake with yolk), `new-years-eve` (drooping fireworks over skyline), `black-friday` (empty wallet, winged money flying away) and `dragon-boat` (opened zongzi) in `src/study/holiday-drawings.js`; verified visually in headless Chromium (light + dark), `npm test` 53 files / 410 tests pass, `npm run build` succeeds.
 - **Home 18-holiday transparent 400×300 abstract whiteboards (2026-11-30):** added `src/study/holiday-drawings.js` (`HOLIDAY_DRAWINGS`, `HOLIDAY_STEP_DELAY_MS = 680`, `HOLIDAY_STROKE_DURATION_MS = 920`, including redrawn `fathers-day`, `labor-day`, `good-friday`, `new-years-eve`, `black-friday`, `dragon-boat`, `mid-autumn`) and `src/study/holidays.js` (Gregorian, floating weekday, Good Friday, Qingming, and Chinese lunar resolution) powering a borderless, transparent `WordWhiteboard` on `HomeView.vue`; added `holiday.preview` / `holiday.replay` (`src/commands/holiday.js`) and a temporary top-right `Sparkles` test button (removed 2026-12-01; `Grip` portal link restored).

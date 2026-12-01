@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-01 — Quiz rules polish (setup, match3, symbol-free inputs, hangman 5×5, clock hide, crossword submit/hint, snake timer, 1m/30s timers)
+
+- **Removed `隨機模式` setup button & added `1分鐘`/`30秒` timers (`src/study/quiz/modes.js`, `src/study/quiz/setup.js`, `src/views/QuizView.vue`).** Removed `'random'` from `SETUP_MODES` (empty selection still defaults to `隨機模式` with the `未選擇模式，將使用隨機模式` hint), migrated legacy `random: true` setups cleanly in `normalizeQuizSetup`, and added `60` (`1分鐘`) and `30` (`30秒`) to `TIME_OPTIONS` in a 3-column `.chip-grid--time` grid.
+- **`消除下落` no life loss on wrong tap (`src/study/quiz/engine.js`).** Illegal extensions in `actMatch3` reset selection/combo and flash wrong with `life: 0`.
+- **Symbol-free character-input answers (`src/study/quiz/faces.js`, `src/study/quiz/kana-pad.js`, `src/study/quiz/engine.js`, `src/study/quiz/games/game-{wordle,hangman,sushi,crossword,fillblank,wordsearch,snake}.js`, `src/views/games/game-snake.vue`, `src/study/quiz/hint.js`).** Added `answerKana` (`inputKana` on `wordFace`) stripping placeholder/punctuation symbols (e.g. `…メートル` → `めーとる`) across all 8 input/grid modes, and narrowed `SPECIAL_SYMBOLS` in `kana-pad.js` to `['ー']`.
+- **`五十音劊子手` randomised 5×5 pad (`src/study/quiz/games/game-hangman.js`, `src/views/games/game-hangman.vue`, `src/styles/quiz-games.css`).** Replaced `KanaPad` with a shuffled 25-key `.hangman-pad` (5 columns × 5 rows) carrying every target kana.
+- **Hide countdown bar when round/game ends (`src/commands/quiz.js`, `src/views/QuizPlayView.vue`).** Cleared `round.clock.active` whenever `run.lives === 0` or `round.done` and gated `.quiz-clock` on `phase === 'round' && round && !round.done && round.clock.active && round.clock.seconds > 0`.
+- **`迷你填字` untimed + `提交` (`成功`/`失敗`) + green `提示` (`src/study/quiz/engine.js`, `src/study/quiz/games/game-crossword.js`, `src/study/quiz/hint.js`, `src/views/games/game-crossword.vue`, `src/views/QuizPlayView.vue`, `src/styles/quiz-games.css`).** Disabled countdown for `crossword`, stopped painting green on input, renamed `檢查完成` to `提交` with `成功`/`失敗` status (`submitStatus`), and made the 10s `提示` button highlight correctly-filled cells green (`correct-cells`).
+- **`單字貪食蛇` per-kana countdown reset (`src/study/quiz/games/game-snake.js`).** Returned `clock: 'reset'` on eating each correct kana (`吃一字`).
+- **Verification.** `npm test` — **53 files / 422 tests pass** (`pretest` ran `write-sha256.mjs --check` → `manifest ok: 50 lessons`); `npm run build` succeeds offline. Browser / Playwright check not run.
+
+## 2026-12-01 — Quiz setup random fallback hint & 迴轉壽司 auto-submit + inline 退格
+
+- **Empty mode selection defaults to `隨機模式` with hint (`src/study/quiz/modes.js`, `src/study/quiz/engine.js`, `src/views/QuizView.vue`, `docs/spec.md`).** Added `isEffectiveRandom` and `usesFallbackRandom` in `modes.js`. When neither `隨機模式` nor any concrete mode is checked, `QuizView.vue` displays `未選擇模式，將使用隨機模式` in the `模式` section header (`--note` token) and `buildQuizRun` enters the `隨機模式` 3×3 draw over all 24 concrete modes.
+- **`迴轉壽司` auto-submit & inline `退格` (`src/study/quiz/games/game-sushi.js`, `src/views/games/game-sushi.vue`, `src/styles/quiz-games.css`, `docs/spec.md`).** Extracted `tryConsume(round)` in `game-sushi.js` and called it after `input` and `backspace` so an exact normalised match (kana or romaji) consumes the plate automatically without pressing `送出`; replaced the bottom toolbar in `game-sushi.vue` with `.sushi-input-row` placing `退格` to the right of `.sushi-typed`, firing `fx.react` on pad/backspace actions.
+- **Tests & verification.** Updated `src/study/quiz/engine.test.js` and `src/study/quiz/new-games-8.test.js`, and added tests in `src/commands/quiz.test.js` and `src/views/quiz-view.test.js`. `npm test` — **53 files / 414 tests pass** (`pretest` ran `write-sha256.mjs --check` → `manifest ok: 50 lessons`); `npm run build` succeeds offline. Browser / Playwright check not run.
+
 ## 2026-12-01 — Holiday whiteboard redraws (7 boards) & restored `Grip` portal link
 
 - **Restored top-right `Grip` portal link (`src/views/HomeView.vue`, `src/views/home-view.test.js`).** Replaced the temporary `Sparkles` test button with the `<a href="/">` `Grip` link (`aria-label="返回應用首頁"`) and deleted `src/components/HolidayPreviewSheet.vue`; holiday whiteboards still show automatically on matching dates (tap to replay), and `holiday.preview` / `holiday.replay` remain as commands.
