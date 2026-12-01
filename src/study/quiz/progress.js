@@ -76,7 +76,7 @@ export function roundProgress(round) {
       break
     case 'falling': {
       const total = Math.max(1, state.total ?? 1)
-      const completed = round.done ? total : Math.max(0, (state.position ?? 1) - 1)
+      const completed = round.done ? total : Math.max(0, state.resolved ?? 0)
       ratio = completed / total
       break
     }
@@ -108,6 +108,53 @@ export function roundProgress(round) {
 export function roundsRemaining(run) {
   if (!run?.batches) return 0
   return Math.max(0, run.batches.length - Math.max(0, run.roundIndex ?? 0))
+}
+
+export const ACCURACY_EMOJIS = {
+  0: ['💀', '☠️', '😭', '🥲', '🫠'],
+  10: ['😭', '😢', '😿', '🥺', '🫥'],
+  20: ['😔', '😞', '😩', '😫', '😮‍💨'],
+  30: ['😕', '😟', '🙁', '😬', '😓'],
+  40: ['😐', '😶', '😑', '🫤', '🤔'],
+  50: ['🙂', '😊', '😌', '🌱', '✨'],
+  60: ['😁', '😄', '😃', '🌟', '⭐'],
+  70: ['🤩', '😎', '🔥', '💪', '🚀'],
+  80: ['😍', '🥰', '💖', '💯', '🎯'],
+  90: ['🥳', '🎊', '🎉', '🏅', '🏆'],
+  100: [
+    '🎉', '🥳', '🎊', '🎆', '🎇', '🏆', '🥇', '👑', '💐', '🎁',
+    '✨', '🌈', '🪅', '🎈', '🤩', '🙌', '👏', '💖', '❤️‍🔥', '💯',
+  ],
+}
+
+export function accuracyPercent(correct, wrong) {
+  const c = Math.max(0, Number(correct) || 0)
+  const w = Math.max(0, Number(wrong) || 0)
+  if (c + w === 0) return 0
+  return Math.min(100, Math.max(0, Math.round((c / (c + w)) * 100)))
+}
+
+export function accuracyTier(percent) {
+  const clamped = Math.min(100, Math.max(0, Number(percent) || 0))
+  return Math.floor(clamped / 10) * 10
+}
+
+export function pickAccuracyEmoji(percent, rng = Math.random) {
+  const list = ACCURACY_EMOJIS[accuracyTier(percent)] ?? ACCURACY_EMOJIS[0]
+  const value = Math.min(0.999999, Math.max(0, Number(rng()) || 0))
+  return list[Math.floor(value * list.length)]
+}
+
+export function recordAttempt(round, run, event) {
+  if (!round || !run || !event) return
+  if ((event.score || 0) > 0) {
+    round.correctCount = (round.correctCount ?? 0) + 1
+    run.correctCount = (run.correctCount ?? 0) + 1
+  } else if ((event.life || 0) < 0 || (event.mistakes && event.mistakes.length > 0) || event.message === '時間到') {
+    const delta = (event.life || 0) < 0 ? Math.abs(event.life) : 1
+    round.wrongCount = (round.wrongCount ?? 0) + delta
+    run.wrongCount = (run.wrongCount ?? 0) + delta
+  }
 }
 
 export function recordMistakes(run, faces) {

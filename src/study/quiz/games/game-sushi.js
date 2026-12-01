@@ -8,8 +8,8 @@ export const usesPool = false
 export const usesRng = true
 
 // A 4×4 (16-key) on-screen kana pad: it always carries every kana of the
-// current reading, then is topped up with distinct random kana, and is
-// reshuffled after every tap so the plate keeps its conveyor-belt feel.
+// current reading, then is topped up with distinct random kana, and stays
+// stable while typing the current plate until a new plate spawns.
 const PAD_SIZE = 16
 const PAD_KANA = 'あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽっゃゅょー'
 
@@ -135,7 +135,6 @@ export function act(round, action) {
   if (state.phase !== 'play') return { life: 0, score: 0, clock: null, message: null }
   if (action.type === 'input' && typeof action.value === 'string') {
     state.typed += action.value
-    state.pad = shuffled(state.pad, round.rng)
     return { life: 0, score: 0, clock: null, message: null }
   }
   if (action.type === 'backspace') {

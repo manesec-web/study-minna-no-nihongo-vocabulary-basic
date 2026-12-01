@@ -95,6 +95,7 @@ function nextTarget(round, faces, rng) {
 
 export function create(round, faces, _poolFaces, rng) {
   const order = shuffled(faces.map((_f, at) => at), rng)
+  const initialSeconds = round.baseClockSeconds > 0 ? round.baseClockSeconds : INTERNAL_SECONDS
   round.state = {
     order,
     step: 0,
@@ -109,11 +110,11 @@ export function create(round, faces, _poolFaces, rng) {
     downTicks: 0,
     wrongIndex: null,
     score: 0,
-    remaining: INTERNAL_SECONDS,
+    initialSeconds,
+    remaining: initialSeconds,
     turn: 0,
     phase: 'play',
   }
-  if (round.baseClockSeconds > 0) round.state.remaining = round.baseClockSeconds
   buildHoles(round, faces, rng)
 }
 
@@ -138,6 +139,7 @@ export function act(round, action) {
         state.phase = 'done'
         return { life: 0, score: 15 + round.streak, clock: 'stop', message: '完成' }
       }
+      state.remaining = state.initialSeconds
       nextTarget(round, round.faces, round.rng)
       return { life: 0, score: 10 + round.streak, clock: 'reset', message: '命中' }
     }

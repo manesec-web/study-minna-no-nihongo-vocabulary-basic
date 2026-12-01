@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-11-30 (Rough.js memory whiteboards, `不顯示動畫` word setting, and standalone docs refresh).
+Last updated: 2026-12-01 (redrew 7 holiday whiteboards: labor-day, fathers-day, valentines, mid-autumn, new-years-eve, black-friday, dragon-boat).
 
 **Status: complete.** T1–T9 and all post-T9 follow-ups are delivered. Behavior: [`docs/spec.md`](spec.md); plan/checklist: [`AGENTS.md`](../AGENTS.md); dated history: [`docs/changelog.md`](changelog.md); task evidence: [`docs/roadmap.md`](roadmap.md). Planned live URL: `https://manesec-web.github.io/study-minna-no-nihongo-vocabulary-basic/`.
 
@@ -8,11 +8,10 @@ Last updated: 2026-11-30 (Rough.js memory whiteboards, `不顯示動畫` word se
 
 | Command | Result |
 |---|---|
-| `npm test` | **51 files / 392 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
+| `npm test` | **53 files / 410 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
 | `npm run build` | Succeeds offline (`output/index.html`, `output/dict/vol.bin` 50 entries, separate `phaser` chunk) |
 | `node scripts/write-sha256.mjs --check` | 50-lesson SHA-256 manifest and all 1,747 `drawing` payloads consistent |
-| Targeted Playwright reader check (`vite preview`) | All checks passed (`不顯示動畫` default off, 3 switches, localStorage persistence, `.whiteboard-frame` hide/reload/restore, zero `pageerror`) |
-| `node scripts/browser-check.mjs` | Aborted at pre-existing line 820 (`nokanji` instant-retry timeout before reader section) |
+| Browser / Playwright check | Not run in this session (`playwright` / Chromium not installed in environment) |
 
 - Environment here: Node v26.13.1; Vue 3.5 / Vite 7 / Vitest 3 (`Vite 7` requires Node `^20.19.0` or `>=22.12.0`).
 - Build layout: `output/index.html`; `output/assets/` (app JS/CSS + separate `phaser` chunk + hashed `docs/img/` icons); `output/dict/vol.bin` (50 entries, 1,294 KB zip from 12,115 KB raw, served `application/octet-stream`); `public/logo/` static copy.
@@ -21,8 +20,13 @@ Last updated: 2026-11-30 (Rough.js memory whiteboards, `不顯示動畫` word se
 - Browser harness needs Chromium (`CHROMIUM_PATH` when not in the default cache), starts `vite preview` on `PORT` (default `5199`), and accepts `--screenshots` with `SHOT_DIR`.
 - Storage keys: IndexedDB `study-minna-no-nihongo-vocabulary-basic-dict` (`lists`); `localStorage` `study-minna-no-nihongo-vocabulary-basic-settings`, `study-minna-no-nihongo-vocabulary-basic-theme`, `study-minna-no-nihongo-vocabulary-basic-quiz`. Legacy `words-dict` / `words-settings` / `words-theme` keys migrate on first open/read (`LEGACY_*` constants).
 
-## Latest delivered highlights (2026-11-28 – 2026-11-30)
+## Latest delivered highlights (2026-11-28 – 2026-12-01)
 
+- **Portal link restored (2026-12-01):** the temporary top-right `Sparkles` holiday test button and `HolidayPreviewSheet.vue` were removed; the `Grip` `<a href="/">` link is back on `HomeView.vue`.
+- **Holiday whiteboard redraws (2026-12-01):** redrew `labor-day` (complete 8-ray sun), `fathers-day` (full face), `valentines` (heart + Cupid arrow), `mid-autumn` (fluted + cut mooncake with yolk), `new-years-eve` (drooping fireworks over skyline), `black-friday` (empty wallet, winged money flying away) and `dragon-boat` (opened zongzi) in `src/study/holiday-drawings.js`; verified visually in headless Chromium (light + dark), `npm test` 53 files / 410 tests pass, `npm run build` succeeds.
+- **Home 18-holiday transparent 400×300 abstract whiteboards (2026-11-30):** added `src/study/holiday-drawings.js` (`HOLIDAY_DRAWINGS`, `HOLIDAY_STEP_DELAY_MS = 680`, `HOLIDAY_STROKE_DURATION_MS = 920`, including redrawn `fathers-day`, `labor-day`, `good-friday`, `new-years-eve`, `black-friday`, `dragon-boat`, `mid-autumn`) and `src/study/holidays.js` (Gregorian, floating weekday, Good Friday, Qingming, and Chinese lunar resolution) powering a borderless, transparent `WordWhiteboard` on `HomeView.vue`; added `holiday.preview` / `holiday.replay` (`src/commands/holiday.js`) and a temporary top-right `Sparkles` test button (removed 2026-12-01; `Grip` portal link restored).
+- **Quiz polish — whack/pairs/accuracy (2026-11-30):** reset `打地鼠` (`game-whack.js`) `remaining` back to `initialSeconds` on every correct hit; fixed `翻卡配對` (`engine.js`, `game-pairs.vue`, `hint.js`, `commands/quiz.js`) to 6 rows × 4 columns (24 cards / 12 pairs) with a collective 3s peek on `quiz.hint`; and added round-end and final settlement `正確率 <N>%` + 11-tier score emojis (`ACCURACY_EMOJIS`, `accuracyPercent`, `pickAccuracyEmoji`, `recordAttempt` in `progress.js`, `commands/quiz.js`, `QuizPlayView.vue`).
+- **Quiz UX polish — swipe/sushi/falling/streak/memory (2026-11-30):** fixed `極速是非` (`game-swipe.vue`) to highlight only the chosen `❌`/`⭕` button on correct judgement; removed per-tap pad reshuffle in `迴轉壽司` (`game-sushi.js`) so keys stay stable until the next plate; upgraded `隕石防禦` (`game-falling.js`, `FallingScene.js`, `game-falling.vue`) to multiple simultaneous meteors (`MAX_ACTIVE = 3`) with a 3×3 (9-cannon) Chinese grid; added 3s actionable `連擊` decay (`STREAK_DECAY_MS`, `isRoundActionable`, `quiz.expireStreak`); and redrew `記憶順序` card dealing (`memory-deal.js`, `game-memory.vue`, `quiz-games.css`) with decoupled GPU flight/flip animations over stationary slots and a fixed-height `.memory-dock`.
 - **Word settings `不顯示動畫` & docs refresh (2026-11-30):** added `words.hideAnimation` (default `false`) in `src/dict/settings.js`, `src/study/window-views.js`, `src/commands/word.js`, and `src/views/SettingsView.vue` to hide `WordWhiteboard` and disable `word.replayDrawing`; updated `docs/spec.md`, `scripts/browser-check.mjs`, and refreshed all project markdown docs (with `docs/img/main.png` and `docs/img/study.png` in `README.md`).
 - **400×300 Rough.js memory whiteboards (2026-11-30):** generated and validated `drawing` records across all 1,747 entries in `vol/`, enforced mora-aligned pitch and safe coordinates in `scripts/validate-drawing.mjs` + `scripts/write-sha256.mjs`, and built `WordWhiteboard.vue` + `src/study/whiteboard.js` with light/dark `--board-*` tokens and `<RotateCw>` replay (`word.replayDrawing`).
 - **Home portal & Analytics (2026-11-29):** added top-right `Grip` portal `<a href="/">` (`aria-label="返回應用首頁"`) on `HomeView.vue`, and configured `GTM_ID = 'GTM-TWMLJCSK'` / `GA4_ID = 'G-JS25JWJVT2'` in `src/config/analytics.js` with automatic `localhost` / `127.0.0.1` skip in `src/analytics/gtm.js`.

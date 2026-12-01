@@ -21,8 +21,9 @@ export function createFallingScene(Phaser) {
   return class FallingScene extends Stage {
     constructor() {
       super('falling')
-      this.prev = null
-      this.lastPos = null
+      this.rocks = new Map()
+      this.lastShotSeq = 0
+      this.lastImpactSeq = 0
     }
 
     create() {
@@ -55,9 +56,21 @@ export function createFallingScene(Phaser) {
       super.create()
     }
 
+    clearRocks() {
+      for (const entry of this.rocks.values()) {
+        if (entry.moveTween) entry.moveTween.stop()
+        if (entry.trail) entry.trail.destroy()
+        if (entry.sprite) {
+          this.tweens.killTweensOf(entry.sprite)
+          entry.sprite.destroy()
+        }
+      }
+      this.rocks.clear()
+    }
+
     buildStatic(w, h) {
+      this.clearRocks()
       if (this.layer) this.layer.destroy(true)
-      if (this.trail) this.trail.destroy()
       this.layer = this.add.container(0, 0)
       const bg = this.add.graphics()
       this.vgrad(bg, 0, 0, w, h, this.c('gameStageDeep'), this.c('gameStageMid'))
@@ -117,24 +130,7 @@ export function createFallingScene(Phaser) {
         this.turrets.push({ x: tx, y: ground - 28, c: turret, barrel })
       }
 
-      this.rock = this.add.image(-100, -100, 'fall-rock')
-      this.rock.setDepth(5).setVisible(false)
-      this.rockScale = Math.max(0.5, Math.min(1.1, (h * 0.24) / 72))
-      this.rock.setScale(this.rockScale)
-      this.layer.add(this.rock)
-      this.trail = this.add.particles(0, 0, 'fx-orb', {
-        lifespan: 520,
-        speed: { min: 8, max: 26 },
-        angle: { min: -115, max: -65 },
-        scale: { start: 0.9, end: 0 },
-        alpha: { start: 0.8, end: 0 },
-        tint: [this.c('gameFire'), this.c('gameGold')],
-        frequency: 38,
-        follow: this.rock,
-      })
-      this.trail.setDepth(4)
-      this.trail.emitting = false
-      this.rockPos = null
+      this.rockScale = Math.max(0.45, Math.min(0.95, (h * 0.2) / 72))
     }
 
     update(_time, delta) {
@@ -146,36 +142,72 @@ export function createFallingScene(Phaser) {
     }
 
     sync(s) {
-      const p = this.prev
-      this.prev = { key: s.key, hit: s.hit, shotN: s.shotN, active: s.active }
-      if (!this.rock) return
-      if (!s.active) {
-        this.rock.setVisible(false)
-        this.trail.emitting = false
-        return
+      if (!this.layer) return
+      if (s.lastShot && s.lastShot.seq > this.lastShotSeq) {
+        this.lastShotSeq = s.lastShot.seq
+        if (s.lastShot.kind === 'hit') this.laser(s.lastShot.cannonIndex, this.px(s.lastShot))
+        else this.sputter(s.lastShot.cannonIndex)
       }
-      const target = this.px(s)
-      const newMeteor = !p || p.key !== s.key || !p.active
-      if (p && s.hit > p.hit && this.lastPos) {
-        this.laser(s.shotIndex, this.lastPos)
-      } else if (p && p.active && p.key !== s.key && s.hit === p.hit && this.lastPos) {
-        this.impact(this.lastPos)
-      } else if (p && s.shotN !== p.shotN && s.hit === p.hit && !newMeteor) {
-        this.sputter(s.shotIndex)
+      if (s.lastImpact && s.lastImpact.seq > this.lastImpactSeq) {
+        this.lastImpactSeq = s.lastImpact.seq
+        for (const item of s.lastImpact.items ?? []) this.impact(this.px(item))
       }
-      if (this.moveTween) this.moveTween.stop()
-      if (newMeteor) {
-        this.tweens.killTweensOf(this.rock)
-        this.rock.setPosition(target.x, target.y).setVisible(true).setAlpha(0).setAngle(0)
-        this.tweens.add({ targets: this.rock, alpha: 1, duration: this.ms(200) })
-        if (!this.reduced) this.tweens.add({ targets: this.rock, angle: 360, duration: 6000, repeat: -1 })
-        this.trail.emitting = !this.reduced
-      } else {
-        this.moveTween = this.tweens.add({ targets: this.rock, x: target.x, y: target.y, duration: this.reduced ? 1 : s.tickMs, ease: 'Linear' })
+
+      const list = s.active ? (s.meteors ?? []) : []
+      const activeIds = new Set(list.map((m) => m.id))
+
+      for (const [id, entry] of this.rocks.entries()) {
+        if (!activeIds.has(id)) {
+          if (entry.moveTween) entry.moveTween.stop()
+          if (entry.trail) entry.trail.destroy()
+          if (entry.sprite) {
+            this.tweens.killTweensOf(entry.sprite)
+            entry.sprite.destroy()
+          }
+          this.rocks.delete(id)
+        }
       }
-      this.lastPos = target
-      if (s.y > 65) this.rock.setTint(this.c('error'))
-      else this.rock.clearTint()
+
+      for (const m of list) {
+        const target = this.px(m)
+        let entry = this.rocks.get(m.id)
+        if (!entry) {
+          const sprite = this.add.image(target.x, target.y, 'fall-rock')
+            .setDepth(5)
+            .setScale(this.rockScale)
+            .setAlpha(0)
+          this.layer.add(sprite)
+          this.tweens.add({ targets: sprite, alpha: 1, duration: this.ms(200) })
+          if (!this.reduced) this.tweens.add({ targets: sprite, angle: 360, duration: 6000, repeat: -1 })
+          let trail = null
+          if (!this.reduced) {
+            trail = this.add.particles(0, 0, 'fx-orb', {
+              lifespan: 520,
+              speed: { min: 8, max: 26 },
+              angle: { min: -115, max: -65 },
+              scale: { start: 0.9, end: 0 },
+              alpha: { start: 0.8, end: 0 },
+              tint: [this.c('gameFire'), this.c('gameGold')],
+              frequency: 42,
+              follow: sprite,
+            })
+            trail.setDepth(4)
+          }
+          entry = { sprite, trail, moveTween: null }
+          this.rocks.set(m.id, entry)
+        } else {
+          if (entry.moveTween) entry.moveTween.stop()
+          entry.moveTween = this.tweens.add({
+            targets: entry.sprite,
+            x: target.x,
+            y: target.y,
+            duration: this.reduced ? 1 : s.tickMs,
+            ease: 'Linear',
+          })
+        }
+        if (m.y > 65) entry.sprite.setTint(this.c('error'))
+        else entry.sprite.clearTint()
+      }
     }
 
     turretFor(index) {

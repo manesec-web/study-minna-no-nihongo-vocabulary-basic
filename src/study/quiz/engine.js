@@ -8,6 +8,7 @@ import { CONCRETE_MODES, DRAW_CARDS, resolveModePool } from './modes.js'
 import { faceOf, FACES, sameRef, wordFace } from './faces.js'
 import { requestedWordCount } from './setup.js'
 import { NEW_GAMES } from './games/index.js'
+import { accuracyPercent, pickAccuracyEmoji } from './progress.js'
 
 export function timeSeconds(time) {
   return time === 'infinite' ? 0 : Number(time)
@@ -92,6 +93,10 @@ export function buildQuizRun(library, setup, rng = Math.random) {
     draw: null,
     history: [],
     mistakes: [],
+    correctCount: 0,
+    wrongCount: 0,
+    accuracy: 0,
+    resultEmoji: null,
   }
 }
 
@@ -136,6 +141,8 @@ export function beginNext(run, library, rng, timeLimit) {
     run.reason = 'cleared'
     run.round = null
     run.draw = null
+    run.accuracy = accuracyPercent(run.correctCount, run.wrongCount)
+    run.resultEmoji = pickAccuracyEmoji(run.accuracy, rng)
     return
   }
   const batch = run.batches[run.roundIndex]
@@ -179,6 +186,8 @@ export function createRound(mode, batch, library, poolRefs, rng, timeLimit) {
     cleared: false,
     score: 0,
     streak: 0,
+    correctCount: 0,
+    wrongCount: 0,
     // A time-limited round starts its countdown when play actually begins.
     // 記憶順序, 翻卡配對, and 消除下落 hold it through their untimed intros
     // (sequence show, opening peek, drop-in deal) and start it later.
@@ -312,17 +321,63 @@ createChoice.usesPool = true
 
 // ---------- 2) 翻卡配對 ----------
 
-function createPairs(round, faces, _poolFaces, rng) {
+export const PAIRS_PAIRS = 12
+
+function createPairs(round, faces, poolFaces, rng) {
+  const pool = [...faces]
+  if (pool.length < PAIRS_PAIRS && Array.isArray(poolFaces) && poolFaces.length > 0) {
+    for (const extra of shuffled(poolFaces, rng)) {
+      if (pool.some((f) => sameRef(f.ref, extra.ref))) continue
+      pool.push(extra)
+      if (pool.length >= PAIRS_PAIRS) break
+    }
+  }
+  round.faces = pool
+
+  const baseIndices = shuffled(pool.map((_f, at) => at), rng)
+  const pairWords = baseIndices.slice(0, PAIRS_PAIRS)
+  if (pairWords.length > 0) {
+    let cursor = 0
+    while (pairWords.length < PAIRS_PAIRS) {
+      pairWords.push(baseIndices[cursor % baseIndices.length])
+      cursor += 1
+    }
+  }
+
   const cards = []
-  for (let word = 0; word < faces.length; word += 1) {
+  for (const word of pairWords) {
     const twoFaces = shuffled([...FACES], rng).slice(0, 2)
     for (const face of twoFaces) cards.push({ word, face, open: false, matched: false, flash: false })
   }
-  round.state = { cards: shuffled(cards, rng), open: [], locked: true, pending: null, done: false, peek: true }
+  round.state = {
+    cards: shuffled(cards, rng),
+    open: [],
+    locked: true,
+    pending: null,
+    done: false,
+    peek: true,
+    peekCount: 1,
+  }
 }
+
+createPairs.usesPool = true
 
 function actPairs(round, action) {
   const state = round.state
+  if (action.type === 'peek') {
+    for (const card of state.cards) {
+      if (!card.matched) {
+        card.open = false
+        card.flash = false
+      }
+    }
+    state.open = []
+    state.pending = null
+    state.peek = true
+    state.locked = true
+    state.peekCount = (state.peekCount ?? 0) + 1
+    return { life: 0, score: 0, clock: 'stop', message: null }
+  }
   if (action.type === 'resolve') {
     // End the opening 3s all-face-up peek (the view staggered the deal, then
     // held it before dispatching resolve). Play — and the countdown — start

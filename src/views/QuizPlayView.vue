@@ -4,7 +4,7 @@ import { ArrowLeft, BadgeQuestionMark } from 'lucide-vue-next'
 import { MODE_LABELS } from '../study/quiz/modes.js'
 import { playDrawCard } from '../study/quiz/draw-animation.js'
 import { GAME_COMPONENTS } from './games/index.js'
-import { HINT_DELAY_MS } from '../study/quiz/hint.js'
+import { HINT_DELAY_MS, STREAK_DECAY_MS, isRoundActionable } from '../study/quiz/hint.js'
 import { roundProgress, roundsRemaining } from '../study/quiz/progress.js'
 import QuizFxOverlay from '../components/QuizFxOverlay.vue'
 import { createFxApi } from '../study/quiz/phaser/fx-api.js'
@@ -201,7 +201,14 @@ function clearResolveTimer() {
 }
 
 watch(
-  () => [round.value?.mode, round.value?.state?.locked, round.value?.state?.path, round.value?.state?.phase],
+  () => [
+    round.value?.mode,
+    round.value?.state?.locked,
+    round.value?.state?.peek,
+    round.value?.state?.peekCount,
+    round.value?.state?.path,
+    round.value?.state?.phase,
+  ],
   () => {
     clearResolveTimer()
     const current = round.value?.state
@@ -270,6 +277,48 @@ watch(
   { immediate: true },
 )
 
+// 連擊 decays to 0 after STREAK_DECAY_MS of actionable inactivity (pausing
+// during deals, peeks, reveals, and other held phases).
+let streakTicker = null
+let streakElapsedMs = 0
+let lastStreakRound = null
+let lastStreakValue = 0
+
+function clearStreakTicker() {
+  if (streakTicker) {
+    clearInterval(streakTicker)
+    streakTicker = null
+  }
+}
+
+watch(
+  () => [run.value?.phase, round.value, round.value?.streak ?? 0, isRoundActionable(round.value)],
+  ([runPhase, currentRound, streakVal, actionable]) => {
+    if (currentRound !== lastStreakRound || streakVal !== lastStreakValue) {
+      lastStreakRound = currentRound
+      lastStreakValue = streakVal
+      streakElapsedMs = 0
+      clearStreakTicker()
+    }
+    const running = runPhase === 'round' && Boolean(currentRound) && streakVal > 0 && actionable
+    if (!running) {
+      clearStreakTicker()
+      return
+    }
+    if (!streakTicker) {
+      streakTicker = setInterval(() => {
+        streakElapsedMs += 100
+        if (streakElapsedMs >= STREAK_DECAY_MS) {
+          clearStreakTicker()
+          streakElapsedMs = 0
+          store.send('quiz.expireStreak')
+        }
+      }, 100)
+    }
+  },
+  { immediate: true },
+)
+
 onBeforeUnmount(() => {
   drawCancelled = true
   clearTimeout(hudTimer)
@@ -277,6 +326,7 @@ onBeforeUnmount(() => {
   clearAdvanceTimer()
   clearResolveTimer()
   clearHintTicker()
+  clearStreakTicker()
 })
 </script>
 
@@ -361,10 +411,11 @@ onBeforeUnmount(() => {
 
     <div v-else-if="phase === 'done' && lastHistory" class="quiz-done">
       <div class="quiz-result-card">
-        <p class="quiz-done-emoji">{{ lastHistory.cleared ? '🎉' : '😅' }}</p>
+        <p class="quiz-done-emoji">{{ lastHistory.emoji }}</p>
         <p class="quiz-done-title">
           {{ lastHistory.cleared ? '本回合完成' : '本回合結束' }}
         </p>
+        <p class="quiz-done-accuracy">正確率 {{ lastHistory.accuracy }}%</p>
         <p class="quiz-done-score">本回合得分 {{ lastHistory.score }}</p>
         <button class="button primary" type="button" @click="nextRound">下一回合</button>
       </div>
@@ -372,10 +423,11 @@ onBeforeUnmount(() => {
 
     <div v-else-if="phase === 'over'" class="quiz-over">
       <div class="quiz-result-card">
-        <p class="quiz-over-emoji">{{ run.reason === 'cleared' ? '🎉' : '💔' }}</p>
+        <p class="quiz-over-emoji">{{ run.resultEmoji }}</p>
         <h2 class="quiz-over-title">
           {{ run.reason === 'cleared' ? '恭喜，完成所有回合！' : '測驗結束' }}
         </h2>
+        <p class="quiz-over-accuracy">正確率 {{ run.accuracy }}%</p>
         <p class="quiz-over-score">最終得分 {{ score }}</p>
         <p v-if="mistakes.length === 0" class="quiz-mistakes-empty">太棒了，本次沒有錯誤單詞！</p>
         <div v-else class="quiz-mistakes">
@@ -578,6 +630,17 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: 1.3rem;
   font-weight: 700;
+}
+
+.quiz-done-accuracy,
+.quiz-over-accuracy {
+  margin: 0;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 
 .quiz-done-score,

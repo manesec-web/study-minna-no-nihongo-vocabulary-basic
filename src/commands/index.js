@@ -8,6 +8,7 @@ import { specs as wordSpecs } from './word.js'
 import { specs as cardSpecs } from './card.js'
 import { specs as glyphSpecs } from './glyph.js'
 import { specs as quizSpecs } from './quiz.js'
+import { specs as holidaySpecs } from './holiday.js'
 
 export function allSpecs(deps = {}) {
   return [
@@ -21,5 +22,6 @@ export function allSpecs(deps = {}) {
     ...cardSpecs(),
     ...glyphSpecs(deps),
     ...quizSpecs(deps),
+    ...holidaySpecs(),
   ]
 }

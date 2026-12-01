@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest'
 import { CONCRETE_MODES } from './modes.js'
 import { act, createRound } from './engine.js'
-import { recordMistakes, roundProgress, roundsRemaining } from './progress.js'
+import {
+  ACCURACY_EMOJIS,
+  accuracyPercent,
+  accuracyTier,
+  pickAccuracyEmoji,
+  recordAttempt,
+  recordMistakes,
+  roundProgress,
+  roundsRemaining,
+} from './progress.js'
 
 const WORDS = [
   { japanese: 'たべます', kanji: '食べます', chinese: '吃' },
@@ -69,5 +78,40 @@ describe('quiz progress and mistakes', () => {
       { ref: { lesson: 1, index: 0 }, jp: '食べます', kana: 'たべます', zh: '吃', count: 2 },
       { ref: { lesson: 1, index: 1 }, jp: '飲みます', kana: 'のみます', zh: '喝', count: 1 },
     ])
+  })
+
+  it('computes accuracy percentage, tier flooring, and picks emojis from all 11 tiers', () => {
+    expect(accuracyPercent(0, 0)).toBe(0)
+    expect(accuracyPercent(3, 1)).toBe(75)
+    expect(accuracyPercent(10, 0)).toBe(100)
+    expect(accuracyPercent(0, 5)).toBe(0)
+
+    expect(accuracyTier(0)).toBe(0)
+    expect(accuracyTier(9)).toBe(0)
+    expect(accuracyTier(19)).toBe(10)
+    expect(accuracyTier(85)).toBe(80)
+    expect(accuracyTier(99)).toBe(90)
+    expect(accuracyTier(100)).toBe(100)
+
+    for (const tier of [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100]) {
+      const pool = ACCURACY_EMOJIS[tier]
+      expect(pool.length).toBeGreaterThanOrEqual(5)
+      for (let i = 0; i < pool.length; i += 1) {
+        const picked = pickAccuracyEmoji(tier + (tier < 100 ? 4 : 0), () => (i + 0.1) / pool.length)
+        expect(picked).toBe(pool[i])
+      }
+    }
+  })
+
+  it('records correct and wrong attempt counts on round and run', () => {
+    const round = { correctCount: 0, wrongCount: 0 }
+    const run = { correctCount: 0, wrongCount: 0 }
+    recordAttempt(round, run, { life: 0, score: 10 })
+    recordAttempt(round, run, { life: -1, score: 0, mistakes: [{}] })
+    recordAttempt(round, run, { life: 0, score: 0, message: '時間到' })
+    recordAttempt(round, run, { life: 0, score: 0, message: null })
+    expect(round).toEqual({ correctCount: 1, wrongCount: 2 })
+    expect(run).toEqual({ correctCount: 1, wrongCount: 2 })
+    expect(accuracyPercent(round.correctCount, round.wrongCount)).toBe(33)
   })
 })

@@ -293,6 +293,28 @@ describe('eight new quiz modes', () => {
     expect(round.done).toBe(true)
     expect(round.cleared).toBe(true)
   })
+
+  it('sushi keeps the kana pad stable while typing and rebuilds it when a new plate spawns', () => {
+    const round = createRound('sushi', refs(6), lib(), refs(6), seeded(0.42), 0)
+    const initialPad = [...round.state.pad]
+    const firstWord = round.state.queue[0]
+    const firstKana = Array.from(firstWord.kana)
+
+    act(round, { type: 'input', value: firstKana[0] })
+    expect(round.state.pad).toEqual(initialPad)
+
+    act(round, { type: 'backspace' })
+    expect(round.state.pad).toEqual(initialPad)
+
+    for (const ch of firstKana) act(round, { type: 'input', value: ch })
+    expect(round.state.pad).toEqual(initialPad)
+
+    const submitEv = act(round, { type: 'submit' })
+    expect(submitEv.life).toBe(0)
+    expect(submitEv.score).toBeGreaterThan(0)
+    expect(round.state.position).toBe(1)
+    expect(round.state.pad).not.toEqual(initialPad)
+  })
 })
 
 function findLine(grid, kana) {

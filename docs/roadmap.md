@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-11-30 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](spec.md); plan: [`AGENTS.md`](../AGENTS.md); history: [`changelog.md`](changelog.md); current verification: [`progress.md`](progress.md). The product name is `大家の單詞`, and the word list is `vol/`.
+Updated 2026-12-01 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](spec.md); plan: [`AGENTS.md`](../AGENTS.md); history: [`changelog.md`](changelog.md); current verification: [`progress.md`](progress.md). The product name is `大家の單詞`, and the word list is `vol/`.
 
 ## Ground rules
 
@@ -47,6 +47,11 @@ Updated 2026-11-30 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 | 2026-11-28 | Phaser 3 (`phaser@3.90.0`) lazy chunk across 24 modes: `QuizFxOverlay`, 7 `PhaserStage` scenes, CSS-token palette bridge, `記憶順序` deal flight + 3s hold + flip-down, `單字麻將` jade table | 45 files / 347 tests + build + browser checks |
 | 2026-11-29 | 10–20 word round batching, top-bar `%` + `BadgeQuestionMark` hint, `剩X回合` HUD, `測驗結算` mistakes, 5-col 50-on `KanaPad`, instant-retry multiple-choice, home `Grip` link, GTM/GA4 config + localhost skip | 48 files / 371 tests + build + Playwright verification |
 | 2026-11-30 | 400×300 Rough.js memory whiteboards for all 1,747 entries (`WordWhiteboard.vue`, `validate-drawing.mjs`), word setting `不顯示動畫` (`words.hideAnimation`), standalone docs refresh + `README.md` screenshots | 51 files / 392 tests + build + Playwright reader settings check |
+| 2026-11-30 | Quiz UX polish: `極速是非` chosen-button highlight, `迴轉壽司` stable pad, `隕石防禦` multi-meteor + 3×3 cannons, 3s actionable `連擊` decay (`quiz.expireStreak`), and smooth `記憶順序` deal animation | 51 files / 395 tests + build |
+| 2026-11-30 | Quiz polish: `打地鼠` timer reset on hit, `翻卡配對` 6×4 (24 cards) + collective 3s hint peek, and round/final settlement `正確率 %` + 11-tier score emojis | 51 files / 402 tests + build |
+| 2026-11-30 | Home 18-holiday transparent 400×300 abstract Rough.js whiteboard (`holidays.js`, `holiday-drawings.js`, slow `680ms`/`920ms` reveal) + temporary top-right `HolidayPreviewSheet` test button (removed 2026-12-01) | 53 files / 410 tests + build |
+| 2026-12-01 | Redrew 7 holiday whiteboards (`labor-day` full sun, `fathers-day` face, `valentines` heart + arrow, `mid-autumn` mooncake, `new-years-eve` fireworks, `black-friday` flying money, `dragon-boat` opened zongzi) | 53 files / 410 tests + build + Chromium render check |
+| 2026-12-01 | Restored top-right `Grip` portal link on `HomeView.vue`; removed temporary `HolidayPreviewSheet.vue` | 53 files / 410 tests + build |
 
 ## How to resume a future session
 
@@ -56,7 +61,7 @@ Updated 2026-11-30 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 ## Verification commands
 
 ```bash
-npm test                                # 51 files / 392 tests; pretest checks manifest + drawing
+npm test                                # 53 files / 410 tests; pretest checks manifest + drawing
 npm run build                           # offline build -> output/dict/vol.bin (50 entries) + phaser chunk
 node scripts/write-sha256.mjs --check   # 50-lesson SHA-256 + drawing validation
 node scripts/browser-check.mjs          # headless Chromium walk-through against vite preview

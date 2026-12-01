@@ -7,7 +7,6 @@ const store = inject('store')
 const fx = useQuizFx()
 const props = defineProps({ round: { type: Object, required: true } })
 const state = computed(() => props.round.state)
-const effect = computed(() => props.round.hintEffect)
 
 const gridEl = ref(null)
 const dealStage = ref('up') // 'up' → 'down' → 'play'
@@ -49,7 +48,7 @@ watch(
       dealStage.value = 'down'
       downTimer = setTimeout(() => {
         dealStage.value = 'play'
-      }, 760)
+      }, 800)
     }
   },
   { immediate: true },
@@ -78,7 +77,7 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="board board--pairs">
-    <div v-if="state.peek" class="pairs-peek" role="timer" aria-label="翻牌預覽倒數">
+    <div v-if="state.peek" :key="state.peekCount" class="pairs-peek" role="timer" aria-label="翻牌預覽倒數">
       <div class="pairs-peek-fill"></div>
     </div>
     <div ref="gridEl" class="pairs-grid">
@@ -90,9 +89,8 @@ onBeforeUnmount(() => {
           'pair-card--open': card.open || card.matched,
           'pair-card--matched': card.matched,
           'pair-card--flash': card.flash,
-          'pair-card--hint': effect?.kind === 'pair' && (effect.a === at || effect.b === at),
-          'pair-card--deal-up': state.peek && dealStage === 'up',
-          'pair-card--deal-down': !state.peek && dealStage === 'down',
+          'pair-card--deal-up': state.peek && dealStage === 'up' && !card.matched,
+          'pair-card--deal-down': !state.peek && dealStage === 'down' && !card.matched,
         }"
         :style="{ '--flip-delay': flipDelay(at) }"
         type="button"

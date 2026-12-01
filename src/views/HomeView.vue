@@ -1,13 +1,19 @@
 <script setup>
-import { inject, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { Grip } from 'lucide-vue-next'
 import SiteHead from '../components/SiteHead.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import BuildFooter from '../components/BuildFooter.vue'
 import AboutSheet from '../components/AboutSheet.vue'
+import WordWhiteboard from '../components/WordWhiteboard.vue'
+import { HOLIDAY_STEP_DELAY_MS, HOLIDAY_STROKE_DURATION_MS } from '../study/holiday-drawings.js'
+import { resolveActiveHoliday } from '../study/holidays.js'
 
 const store = inject('store')
+const session = store.session
 const sheetOpen = ref(false)
+
+const activeHoliday = computed(() => resolveActiveHoliday(session.holidayPreview))
 
 function enter(mode) {
   store.send('nav.go', { screen: 'picker', mode })
@@ -16,10 +22,14 @@ function enter(mode) {
 function openQuiz() {
   store.send('nav.go', { screen: 'quiz' })
 }
+
+function replayHoliday() {
+  store.send('holiday.replay')
+}
 </script>
 
 <template>
-  <section class="home">
+  <section class="home" :class="{ 'home--holiday': activeHoliday }">
     <a
       class="icon-button home-portal"
       href="/"
@@ -37,6 +47,23 @@ function openQuiz() {
           </span>
         </template>
       </SiteHead>
+    </div>
+
+    <div
+      v-if="activeHoliday"
+      class="home-holiday"
+      @click="replayHoliday"
+    >
+      <WordWhiteboard
+        :steps="activeHoliday.steps"
+        :active="true"
+        :replay-count="session.holidayPlayCount"
+        :label="activeHoliday.name"
+        :step-delay-ms="HOLIDAY_STEP_DELAY_MS"
+        :stroke-duration-ms="HOLIDAY_STROKE_DURATION_MS"
+        transparent
+        :show-replay="false"
+      />
     </div>
 
     <div class="home-actions">
@@ -61,6 +88,10 @@ function openQuiz() {
   gap: 32px;
 }
 
+.home--holiday {
+  gap: 16px;
+}
+
 .home-portal {
   position: absolute;
   top: 0;
@@ -70,6 +101,16 @@ function openQuiz() {
 
 .home-head {
   margin-top: max(48px, 8vh);
+}
+
+.home--holiday .home-head {
+  margin-top: max(28px, 4vh);
+}
+
+.home-holiday {
+  width: min(100%, 300px);
+  margin: 0 auto;
+  cursor: pointer;
 }
 
 .home-actions {

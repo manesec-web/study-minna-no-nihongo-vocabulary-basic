@@ -1,10 +1,11 @@
 <script setup>
-import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, inject, onBeforeUnmount, ref, watch } from 'vue'
 import { faceOf } from '../../study/quiz/faces.js'
 import {
   CHECK_FLIP_DELAY_MS,
   CHECK_FX_DELAY_MS,
   CHECK_STAGGER_MS,
+  DEAL_FLIGHT_MS,
   DEAL_STAGGER_MS,
   DEAL_TOTAL_MS,
   FLIP_DOWN_MS,
@@ -24,14 +25,15 @@ const effect = computed(() => props.round.hintEffect)
 
 const slotsEl = ref(null)
 const pileEl = ref(null)
+const pileStackEl = ref(null)
 
 // How many cards have left the bottom pile during `deal`, plus each slot's
 // measured pixel offset from the pile and the 3s hold countdown.
 const dealtCount = ref(0)
 const dealOffsets = ref([
-  { dx: 0, dy: 140 },
-  { dx: 0, dy: 140 },
-  { dx: 0, dy: 140 },
+  { dx: 0, dy: 140, scale: 0.88, rot: -4 },
+  { dx: 0, dy: 140, scale: 0.88, rot: 0 },
+  { dx: 0, dy: 140, scale: 0.88, rot: 4 },
 ])
 const flippingDown = ref(false)
 const checkRevealed = ref(false)
@@ -71,11 +73,20 @@ function wordVisible(at) {
   return false
 }
 
+function cardPresent(at) {
+  const p = phase.value
+  if (p === 'stack') return false
+  if (p === 'deal') return dealtCount.value > at
+  return true
+}
+
 function slotStyle(at) {
-  const offset = dealOffsets.value[at] ?? { dx: 0, dy: 140 }
+  const offset = dealOffsets.value[at] ?? { dx: 0, dy: 140, scale: 0.88, rot: 0 }
   return {
     '--deal-dx': `${offset.dx}px`,
     '--deal-dy': `${offset.dy}px`,
+    '--deal-scale': `${offset.scale ?? 0.88}`,
+    '--deal-rot': `${offset.rot ?? 0}deg`,
     '--flip-delay': `${at * FLIP_STAGGER_MS}ms`,
     '--check-delay': `${at * CHECK_STAGGER_MS}ms`,
   }
@@ -83,7 +94,7 @@ function slotStyle(at) {
 
 function tapPile() {
   const slotNodes = slotsEl.value?.querySelectorAll('.memory-slot')
-  dealOffsets.value = measureDealOffsets(pileEl.value, slotNodes, slotCount.value)
+  dealOffsets.value = measureDealOffsets(pileStackEl.value ?? pileEl.value, slotNodes, slotCount.value)
   store.send('quiz.tap', { index: 0 })
 }
 
@@ -108,14 +119,15 @@ watch(
     const count = slotCount.value
     if (p === 'deal') {
       const stagger = reduced ? 30 : DEAL_STAGGER_MS
-      const total = reduced ? 140 : Math.max(DEAL_TOTAL_MS, (count - 1) * DEAL_STAGGER_MS + 580)
+      const landDelay = reduced ? 20 : DEAL_FLIGHT_MS
+      const total = reduced ? 140 : Math.max(DEAL_TOTAL_MS, (count - 1) * DEAL_STAGGER_MS + DEAL_FLIGHT_MS + 100)
       const dealSlot = (n) => {
         dealtCount.value = n
         timers.push(
           setTimeout(() => {
             const el = slotsEl.value?.querySelectorAll('.memory-slot')?.[n - 1]
             if (el) fx.burstEl(el, { count: 8, spread: 65, tone: 'accent' })
-          }, reduced ? 20 : 420),
+          }, landDelay),
         )
       }
       for (let n = 1; n <= count; n += 1) {
@@ -195,50 +207,69 @@ onBeforeUnmount(() => clearTimers())
         }"
         :style="slotStyle(at)"
       >
-        <span class="memory-slot-inner">
-          <span class="memory-slot-face memory-slot-front">
-            <span class="memory-slot-number" aria-hidden="true">{{ at + 1 }}</span>
-            <template v-if="wordVisible(at)">{{ faceText(slot) }}</template>
-            <template v-else-if="(phase === 'ask' || phase === 'check') && slot.placed >= 0">{{ placedText(slot) }}</template>
-          </span>
+        <span class="memory-slot-base" aria-hidden="true">
+          <span class="memory-slot-number">{{ at + 1 }}</span>
+        </span>
+        <span
+          v-if="cardPresent(at)"
+          class="memory-card"
+          :class="{ 'memory-card--dealing': phase === 'deal' && dealtCount > at }"
+        >
           <span
-            class="memory-slot-face memory-slot-back"
-            :class="{ 'memory-slot-back--card': !(phase === 'check' && checkRevealed) }"
+            class="memory-slot-inner"
+            :class="{ 'memory-slot-inner--deal-flip': phase === 'deal' && dealtCount > at }"
           >
-            <span class="memory-slot-number" aria-hidden="true">{{ at + 1 }}</span>
-            <template v-if="phase === 'check' && checkRevealed">
-              <span class="memory-slot-verdict">{{ slot.correct ? '✓' : '✗' }}</span>
-              <span v-if="!slot.correct" class="memory-slot-answer">{{ correctText(slot) }}</span>
-            </template>
-            <span v-else class="memory-card-emblem" aria-hidden="true">?</span>
+            <span class="memory-slot-face memory-slot-front">
+              <span class="memory-slot-number" aria-hidden="true">{{ at + 1 }}</span>
+              <template v-if="wordVisible(at)">{{ faceText(slot) }}</template>
+              <template v-else-if="(phase === 'ask' || phase === 'check') && slot.placed >= 0">{{ placedText(slot) }}</template>
+            </span>
+            <span
+              class="memory-slot-face memory-slot-back"
+              :class="{ 'memory-slot-back--card': !(phase === 'check' && checkRevealed) }"
+            >
+              <span class="memory-slot-number" aria-hidden="true">{{ at + 1 }}</span>
+              <template v-if="phase === 'check' && checkRevealed">
+                <span class="memory-slot-verdict">{{ slot.correct ? '✓' : '✗' }}</span>
+                <span v-if="!slot.correct" class="memory-slot-answer">{{ correctText(slot) }}</span>
+              </template>
+              <span v-else class="memory-card-emblem" aria-hidden="true">?</span>
+            </span>
           </span>
         </span>
       </div>
     </div>
 
-    <button
-      v-if="phase === 'stack' || phase === 'deal'"
-      ref="pileEl"
-      class="memory-pile"
-      :class="{ 'memory-pile--dealing': phase === 'deal' }"
-      type="button"
-      :disabled="phase === 'deal'"
-      aria-label="翻開三張單詞"
-      @click="tapPile"
-    >
-      <span class="memory-pile-stack" aria-hidden="true">
-        <span v-for="n in pileRemaining" :key="n" class="memory-pile-card"></span>
-      </span>
-      <span class="memory-pile-hint">{{ phase === 'deal' ? '發牌中…' : '點一下發牌' }}</span>
-    </button>
+    <div v-if="phase === 'stack' || phase === 'deal' || phase === 'countdown'" class="memory-dock">
+      <button
+        v-if="phase === 'stack' || phase === 'deal'"
+        ref="pileEl"
+        class="memory-pile"
+        :class="{ 'memory-pile--dealing': phase === 'deal' }"
+        type="button"
+        :disabled="phase === 'deal'"
+        aria-label="翻開三張單詞"
+        @click="tapPile"
+      >
+        <span ref="pileStackEl" class="memory-pile-stack" aria-hidden="true">
+          <span
+            v-for="n in slotCount"
+            :key="n"
+            class="memory-pile-card"
+            :class="{ 'memory-pile-card--dealt': n > pileRemaining }"
+          ></span>
+        </span>
+        <span class="memory-pile-hint">{{ phase === 'deal' ? '發牌中…' : '點一下發牌' }}</span>
+      </button>
 
-    <div
-      v-else-if="phase === 'countdown'"
-      class="memory-countdown"
-      role="timer"
-      aria-label="記憶倒數"
-    >
-      <div class="memory-countdown-fill"></div>
+      <div
+        v-else
+        class="memory-countdown"
+        role="timer"
+        aria-label="記憶倒數"
+      >
+        <div class="memory-countdown-fill"></div>
+      </div>
     </div>
 
     <div

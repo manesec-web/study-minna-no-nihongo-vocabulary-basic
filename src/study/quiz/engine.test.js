@@ -623,6 +623,38 @@ describe('quiz engine', () => {
     }
   })
 
+  it('pairs always deals 24 cards (6 rows × 4 columns / 12 pairs) and supports collective peek', () => {
+    const small = createRound('pairs', refs(4), fakeLibrary(4), refs(4), zeroRandom, 5)
+    expect(small.state.cards.length).toBe(24)
+
+    const big = createRound('pairs', refs(14), fakeLibrary(14), refs(14), zeroRandom, 5)
+    expect(big.state.cards.length).toBe(24)
+    expect(big.state.peek).toBe(true)
+    expect(big.state.peekCount).toBe(1)
+
+    const initResEv = act(big, { type: 'resolve' })
+    expect(big.state.peek).toBe(false)
+    expect(big.state.locked).toBe(false)
+    expect(initResEv.clock).toBe('start')
+
+    const openIdx = big.state.cards.findIndex((c) => !c.matched)
+    act(big, { type: 'tap', index: openIdx })
+    expect(big.state.cards[openIdx].open).toBe(true)
+
+    const peekEv = act(big, { type: 'peek' })
+    expect(peekEv.clock).toBe('stop')
+    expect(big.state.peek).toBe(true)
+    expect(big.state.locked).toBe(true)
+    expect(big.state.peekCount).toBe(2)
+    expect(big.state.cards[openIdx].open).toBe(false)
+    expect(big.state.open).toEqual([])
+
+    const resEv = act(big, { type: 'resolve' })
+    expect(resEv.clock).toBe('start')
+    expect(big.state.peek).toBe(false)
+    expect(big.state.locked).toBe(false)
+  })
+
   it('a timeout ends 翻卡配對 without a life loss', () => {
     const round = createRound('pairs', refs(4), fakeLibrary(), refs(4), zeroRandom, 5)
     const event = act(round, { type: 'timeout' })

@@ -206,6 +206,23 @@ describe('quiz round interactions', () => {
     expect(session.quiz.run.phase).toBe('over')
     expect(session.quiz.run.reason).toBe('cleared')
     expect(session.quiz.run.mistakes).toEqual([])
+    expect(session.quiz.run.accuracy).toBe(100)
+    expect(session.quiz.run.history[0].accuracy).toBe(100)
+    expect(session.quiz.run.history[0].emoji).toBeTruthy()
+    expect(session.quiz.run.resultEmoji).toBeTruthy()
+  })
+
+  it('records 0% accuracy and 0%-tier emoji when failing immediately on 1 life', () => {
+    const reg = makeRegistry()
+    const session = quizSession({ modes: ['choice'], lives: 1, count: 'all' })
+    reg.dispatch(session, 'quiz.start')
+    const round = session.quiz.run.round
+    const wrong = (round.state.question.correctIndex + 1) % round.state.question.choices.length
+    reg.dispatch(session, 'quiz.choose', { index: wrong })
+    expect(session.quiz.run.phase).toBe('over')
+    expect(session.quiz.run.accuracy).toBe(0)
+    expect(session.quiz.run.history[0].accuracy).toBe(0)
+    expect(['💀', '☠️', '😭', '🥲', '🫠']).toContain(session.quiz.run.resultEmoji)
   })
 
   it('records missed words into run.mistakes across the run', () => {
@@ -265,5 +282,59 @@ describe('quiz hint lifecycle', () => {
     expect(round.hint.used).toBe(false)
     expect(round.hint.active).toBe(true)
     expect(round.hintEffect).toBe(null)
+  })
+
+  it('quiz.hint in pairs triggers collective 3s peek, closes open cards, and unlocks on quiz.resolve', () => {
+    const reg = makeRegistry()
+    const session = quizSession({ modes: ['pairs'], lives: 3, time: 5 })
+    reg.dispatch(session, 'quiz.start')
+    reg.dispatch(session, 'quiz.resolve')
+
+    const round = session.quiz.run.round
+    expect(round.state.cards.length).toBe(24)
+    expect(round.clock.active).toBe(true)
+
+    reg.dispatch(session, 'quiz.tap', { index: 0 })
+    expect(round.state.cards[0].open).toBe(true)
+
+    reg.dispatch(session, 'quiz.hintReady')
+    const hintRes = reg.dispatch(session, 'quiz.hint')
+    expect(hintRes.ok).toBe(true)
+    expect(round.hintEffect).toEqual({ kind: 'peek' })
+    expect(round.state.peek).toBe(true)
+    expect(round.state.locked).toBe(true)
+    expect(round.state.cards[0].open).toBe(false)
+    expect(round.clock.active).toBe(false)
+
+    reg.dispatch(session, 'quiz.resolve')
+    expect(round.state.peek).toBe(false)
+    expect(round.state.locked).toBe(false)
+    expect(round.clock.active).toBe(true)
+  })
+
+  it('quiz.expireStreak clears active streak and match3 combo, and is disabled at 0', () => {
+    const reg = makeRegistry()
+    const session = quizSession({ modes: ['choice'], lives: 3 })
+    reg.dispatch(session, 'quiz.start')
+
+    const disabled = reg.dispatch(session, 'quiz.expireStreak')
+    expect(disabled.ok).toBe(false)
+    expect(disabled.error.code).toBe('command-disabled')
+
+    const round = session.quiz.run.round
+    reg.dispatch(session, 'quiz.choose', { index: round.state.question.correctIndex })
+    expect(round.streak).toBe(1)
+    const expired = reg.dispatch(session, 'quiz.expireStreak')
+    expect(expired.ok).toBe(true)
+    expect(round.streak).toBe(0)
+
+    const matchSession = quizSession({ modes: ['match3'], lives: 3 })
+    reg.dispatch(matchSession, 'quiz.start')
+    matchSession.quiz.run.round.streak = 2
+    matchSession.quiz.run.round.state.combo = 2
+    const mExpired = reg.dispatch(matchSession, 'quiz.expireStreak')
+    expect(mExpired.ok).toBe(true)
+    expect(matchSession.quiz.run.round.streak).toBe(0)
+    expect(matchSession.quiz.run.round.state.combo).toBe(0)
   })
 })

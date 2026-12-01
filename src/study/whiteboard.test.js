@@ -128,4 +128,24 @@ describe('mountWhiteboard', () => {
       vi.useRealTimers()
     }
   })
+
+  it('forwards custom strokeDurationMs to rendered path transitions', () => {
+    vi.useFakeTimers()
+    try {
+      const svg = createFakeSvg()
+      const ctrl = mountWhiteboard(svg, [steps[0]], {
+        stepDelayMs: 50,
+        strokeDurationMs: 920,
+        reducedMotion: () => false,
+      })
+      ctrl.play()
+      vi.advanceTimersByTime(1)
+      const paths = svg.querySelectorAll('path')
+      expect(paths.length).toBeGreaterThan(0)
+      expect(paths[0].style.transition).toBe('stroke-dashoffset 920ms ease-out')
+      ctrl.destroy()
+    } finally {
+      vi.useRealTimers()
+    }
+  })
 })

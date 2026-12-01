@@ -60,5 +60,8 @@ export function createSession() {
     // Quiz setup + run. The setup persists under its own storage key; `run` is
     // null until quiz.start builds it.
     quiz: defaultQuizSetup(),
+    // Temporary home holiday whiteboard preview state + replay counter.
+    holidayPreview: null,
+    holidayPlayCount: 0,
   }
 }

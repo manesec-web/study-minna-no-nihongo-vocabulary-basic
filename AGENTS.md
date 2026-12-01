@@ -17,6 +17,9 @@
 
 T1–T9 are complete, along with all post-T9 follow-ups:
 
+- **2026-11-30 (home holiday 400×300 abstract whiteboards):** added 18 borderless, transparent 400×300 Rough.js abstract holiday drawings (`src/study/holiday-drawings.js`, `src/study/holidays.js`, slower `680ms`/`920ms` reveal, zero `text` primitives) shown automatically on matching holiday dates between the home head and buttons, plus `holiday.preview` / `holiday.replay` (`src/commands/holiday.js`); the temporary top-right `Sparkles` preview sheet was removed on 2026-12-01 and the `Grip` portal link restored.
+- **2026-11-30 (quiz polish — whack/pairs/accuracy):** reset `打地鼠` remaining timer on correct hit (`initialSeconds`); fixed `翻卡配對` to 6 rows × 4 columns (24 cards / `PAIRS_PAIRS = 12`) with collective 3s peek on `quiz.hint`; and added round-end + final settlement `正確率 <N>%` and 11-tier score emojis (`ACCURACY_EMOJIS`, `accuracyPercent`, `pickAccuracyEmoji`, `recordAttempt`).
+- **2026-11-30 (quiz UX polish — swipe/sushi/falling/streak/memory):** fixed `極速是非` to highlight only the chosen `❌`/`⭕` button on correct judgement; kept `迴轉壽司` 4×4 kana pad stable until the plate advances; upgraded `隕石防禦` to multi-meteor simultaneous waves (`MAX_ACTIVE = 3`) with a 3×3 (9-cannon) grid (`FallingScene.js` multi-rock tracking); added 3s actionable `連擊` decay (`STREAK_DECAY_MS` + `quiz.expireStreak`); and reworked `記憶順序` card dealing (`memory-deal.js`, `game-memory.vue`, `quiz-games.css`) with decoupled GPU flight + flip animations over stationary slots and a fixed-height `.memory-dock`.
 - **2026-11-30 (word settings `不顯示動畫`):** added `words.hideAnimation` (default `false`, persisted in `study-minna-no-nihongo-vocabulary-basic-settings`) to hide `WordWhiteboard` in `ReaderView` and disable `word.replayDrawing`; updated docs and `README.md` with `docs/img/main.png` and `docs/img/study.png`.
 - **2026-11-30 (Rough.js memory whiteboards):** generated and validated 400×300 Rough.js memory drawings for all 1,747 entries across `vol/`, added `scripts/validate-drawing.mjs`, `WordWhiteboard.vue`, `src/study/whiteboard.js`, `word.replayDrawing`, and light/dark `--board-*` CSS tokens.
 - **2026-11-29 (home portal + analytics config + quiz polish):** added the top-right `Grip` portal `<a href="/">` link on `HomeView`, configured `GTM_ID` / `GA4_ID` in `src/config/analytics.js` with `localhost` skip, added 10–20 word round batching (`partitionBatches`), top-bar `<mode> <N>%`, top-right 10s `BadgeQuestionMark` hint button, `剩X回合` / `生命` / `分數` / `連擊` HUD, deduplicated mistake settlement (`測驗結算`), 5-column 50-on `KanaPad`, and instant-retry `✗` disabled choices across all 7 multiple-choice modes.
@@ -35,10 +38,10 @@ scripts/                  write-sha256.mjs (--check + drawing validation), valid
 src/main.js               boot → settings/theme/analytics → Vue mount
 src/App.vue               screen switch + shared shell
 src/engine/               registry.js (dispatch), session.js, errors.js, settle.js
-src/commands/*.js         one specs() file per area (35 command ids)
+src/commands/*.js         one specs() file per area (38 command ids)
 src/dict/                 hash, archive (unzipit), boot, library, ruby, romaji, settings, labels, glyph
 src/study/                items, shuffle, highlight, toc, results, sentence-sample, whiteboard,
-                          window-views, glyph-strokes, quiz/ (24 modes, kana-pad, hint, phaser/)
+                          holidays, holiday-drawings, window-views, glyph-strokes, quiz/ (24 modes, kana-pad, hint, phaser/)
 src/analytics/            page-view.js (pure rules), gtm.js (GTM + gtag.js adapters, skips localhost)
 src/config/analytics.js   GTM_ID / GA4_ID — edit here to change Analytics IDs ('' disables)
 src/data/                 vol-manifest.json (50 lessons, generated, committed)
@@ -48,15 +51,15 @@ src/ui/                   store, bootstrap, boot-progress, theme, theme-root, qu
 src/vendor/kaki-jun/      vendored stroke-order library (NOTICE.md)
 src/views/                10 thin screens + games/ (24 game-*.vue boards)
 src/components/           SiteHead, ThemeToggle, BuildFooter, AboutSheet, RubyWord,
-                          WordWhiteboard, CompletePanel, PageScrollBar, PhaserStage,
-                          QuizFxOverlay, KanaPad
+                          WordWhiteboard, CompletePanel, PageScrollBar,
+                          PhaserStage, QuizFxOverlay, KanaPad
 src/styles/               app.css (blue light/dark tokens + shared layout), quiz-games.css
 index.html                title 大家の單詞, theme-color #0d2a52, relative docs/img/ icon links
 vite.config.js            outDir output, base /study-minna-no-nihongo-vocabulary-basic/, dict plugin
 output/                   build output, NOT committed; output/dict/vol.bin + phaser chunk
 ```
 
-## Commands (35 ids; all via `dispatch`)
+## Commands (38 ids; all via `dispatch`)
 
 | id | Effect |
 |---|---|
@@ -79,6 +82,8 @@ output/                   build output, NOT committed; output/dict/vol.bin + pha
 | `quiz.confirm` / `quiz.next` / `quiz.resolve` | Acknowledge reveal, advance question/memory phase, or resolve held animations (`pairs`/`match3`/`connect`) |
 | `quiz.timeout` / `quiz.nextRound` | Handle countdown expiration and advance to the next batch/draw |
 | `quiz.hintReady` / `quiz.hint` | Mark 10s hint button available while actionable and apply one-shot `round.hintEffect` |
+| `quiz.expireStreak` | Clear `round.streak` (and `match3` combo) after 3s of actionable inactivity |
+| `holiday.preview` / `holiday.replay` | Set/clear temporary home holiday whiteboard preview (`params.id`) or replay the animation |
 
 Screens: `loading`, `home`, `picker`, `reader`, `toc`, `glyph`, `card`, `quiz`, `quiz-play`, `settings`. Storage keys: `study-minna-no-nihongo-vocabulary-basic-settings`, `study-minna-no-nihongo-vocabulary-basic-theme`, `study-minna-no-nihongo-vocabulary-basic-quiz` (localStorage), and `study-minna-no-nihongo-vocabulary-basic-dict` (IndexedDB, store `lists`), with one-time migration from `words-*` keys.
 

@@ -60,7 +60,7 @@ function createSvgElement(svg, tag) {
   return doc.createElementNS(SVG_NS, tag)
 }
 
-function renderStep(svg, rc, step, seed, { animate = true, scheduleRaf } = {}) {
+function renderStep(svg, rc, step, seed, { animate = true, strokeDurationMs = STROKE_DURATION_MS, scheduleRaf } = {}) {
   if (!step || typeof step !== 'object') return
 
   const stroke = resolveStrokeColor(step.color)
@@ -145,7 +145,7 @@ function renderStep(svg, rc, step, seed, { animate = true, scheduleRaf } = {}) {
 
   if (node) {
     svg.appendChild(node)
-    if (animate) animateNode(node, STROKE_DURATION_MS)
+    if (animate) animateNode(node, strokeDurationMs)
   }
 }
 
@@ -153,6 +153,7 @@ export function mountWhiteboard(svg, steps = [], options = {}) {
   const list = Array.isArray(steps) ? steps : []
   const rc = rough.svg(svg)
   const stepDelayMs = options.stepDelayMs ?? STEP_DELAY_MS
+  const strokeDurationMs = options.strokeDurationMs ?? STROKE_DURATION_MS
   const reducedMotion = options.reducedMotion ?? prefersReducedMotion
   let timers = []
   let rafs = []
@@ -195,7 +196,7 @@ export function mountWhiteboard(svg, steps = [], options = {}) {
     clearBoard()
     list.forEach((step, idx) => {
       const id = setTimeout(() => {
-        renderStep(svg, rc, step, idx + 1, { animate: true, scheduleRaf })
+        renderStep(svg, rc, step, idx + 1, { animate: true, strokeDurationMs, scheduleRaf })
       }, idx * stepDelayMs)
       timers.push(id)
     })

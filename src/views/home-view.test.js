@@ -6,13 +6,16 @@ function readView(name) {
 }
 
 describe('home page', () => {
-  it('renders a top-right Grip portal link to /', () => {
+  it('renders a top-right Grip portal link to / and the transparent holiday whiteboard', () => {
     const source = readView('./HomeView.vue')
     expect(source).toMatch(/import\s*\{[^}]*\bGrip\b[^}]*\}\s*from\s*['"]lucide-vue-next['"]/)
     expect(source).toMatch(/<a\b[^>]*class="icon-button home-portal"[^>]*href="\/"/)
-    expect(source).toMatch(/<a\b[^>]*aria-label="[^"]+"/)
+    expect(source).toMatch(/<a\b[^>]*aria-label="返回應用首頁"/)
     expect(source).toContain('<Grip :size="22"')
     expect(source).not.toMatch(/<a\b[^>]*home-portal[^>]*target="_blank"/)
+    expect(source).not.toContain('Sparkles')
+    expect(source).not.toContain('HolidayPreviewSheet')
+    expect(source).toMatch(/<WordWhiteboard[\s\S]*?transparent[\s\S]*?:show-replay="false"/)
   })
 
   it('positions the portal link at the top-right corner of the home column', () => {

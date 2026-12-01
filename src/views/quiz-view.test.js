@@ -148,10 +148,12 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(text).not.toMatch(/cell\.cleared \|\| state\.locked/)
   })
 
-  it('pairs is a fixed 4-column grid (4 per row, 5 rows)', () => {
+  it('pairs is a fixed 4-column grid (4 per row, 6 rows = 24 cards)', () => {
     const text = fs.readFileSync(new URL('../styles/quiz-games.css', import.meta.url), 'utf8')
     expect(text).toMatch(/\.pairs-grid \{\n  display: grid;\n  grid-template-columns: repeat\(4, 1fr\);/)
     expect(text).not.toMatch(/max-width: 550px/)
+    const round = createRound('pairs', REFS, LIB, REFS, () => 0.3, 0)
+    expect(round.state.cards.length).toBe(24)
   })
 
   it('pairs peek drains over 3 seconds', () => {
@@ -190,7 +192,7 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(css).toMatch(/\.choice-mark \{[\s\S]*?position: absolute;/)
   })
 
-  it('極速是非 judges with icon-only ⭕/❌ buttons and turns a mis-judged card red', () => {
+  it('極速是非 judges with icon-only ⭕/❌ buttons and turns a mis-judged card red', async () => {
     const text = source('./games/game-swipe.vue')
     expect(text).toMatch(/aria-label="錯誤配對"[\s\S]*?@click="judge\(false\)"\s*>❌<\/button>/)
     expect(text).toMatch(/aria-label="正確配對"[\s\S]*?@click="judge\(true\)"\s*>⭕<\/button>/)
@@ -200,6 +202,20 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(text).not.toMatch(/button primary swipe-action/)
     expect(text).toMatch(/'swipe-card--wrong': state\.phase === 'wrong'/)
     expect(text).toMatch(/'swipe-action--wrong': state\.phase === 'wrong' && state\.chosen === (false|true)/)
+    expect(text).toMatch(/'swipe-action--correct': state\.phase === 'correct' && state\.chosen === false/)
+    expect(text).toMatch(/'swipe-action--correct': state\.phase === 'correct' && state\.chosen === true/)
+    const html = await renderGame('swipe', {
+      mode: 'swipe',
+      hintEffect: null,
+      state: {
+        phase: 'correct',
+        chosen: false,
+        resolved: true,
+        question: { promptFace: 'jp', japanese: '食べます', chinese: '喝', isMatch: false },
+      },
+    })
+    expect(html).toMatch(/class="[^"]*swipe-action--correct[^"]*"[^>]*aria-label="錯誤配對"/)
+    expect(html).not.toMatch(/class="[^"]*swipe-action--correct[^"]*"[^>]*aria-label="正確配對"/)
     const css = fs.readFileSync(new URL('../styles/quiz-games.css', import.meta.url), 'utf8')
     expect(css).toMatch(/\.swipe-card--wrong \{\n  border-color: var\(--error\);\n  color: var\(--error\);\n\}/)
     // The shell advances 極速是非 after ~0.5s (correct) / ~3s (wrong).
@@ -248,6 +264,7 @@ describe('the quiz is tap-driven, not a keyboard', () => {
       'quiz.nextRound',
       'quiz.hintReady',
       'quiz.hint',
+      'quiz.expireStreak',
     ]) {
       expect(ids).toContain(id)
     }
@@ -264,6 +281,12 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(text).not.toMatch(/quiz-mode-label/)
     expect(text).toMatch(/quiz\.hintReady/)
     expect(text).toMatch(/quiz\.hint'?\)/)
+    expect(text).toMatch(/STREAK_DECAY_MS/)
+    expect(text).toMatch(/quiz\.expireStreak/)
+    expect(text).toMatch(/正確率 \{\{ lastHistory\.accuracy \}\}%/)
+    expect(text).toMatch(/lastHistory\.emoji/)
+    expect(text).toMatch(/正確率 \{\{ run\.accuracy \}\}%/)
+    expect(text).toMatch(/run\.resultEmoji/)
   })
 
   it('every question mode renders its board on the second question, not only the first', async () => {

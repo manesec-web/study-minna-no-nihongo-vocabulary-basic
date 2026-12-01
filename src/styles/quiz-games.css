@@ -241,7 +241,7 @@
 .pairs-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
 
 .pairs-peek {
@@ -519,11 +519,30 @@
   position: relative;
   aspect-ratio: 3 / 4;
   min-width: 0;
-  perspective: 900px;
 }
 
 .memory-slot--deal {
   z-index: 4;
+}
+
+.memory-slot-base {
+  position: absolute;
+  inset: 0;
+  border: 1px dashed var(--game-stage-border);
+  border-radius: 14px;
+  background: var(--tint);
+}
+
+.memory-card {
+  position: absolute;
+  inset: 0;
+  perspective: 900px;
+  will-change: transform;
+}
+
+.memory-card--dealing {
+  z-index: 4;
+  animation: memory-card-fly 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .memory-slot-number {
@@ -550,8 +569,9 @@
   transition: none;
 }
 
-.memory-slot--deal .memory-slot-inner {
-  animation: memory-slot-deal 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+.memory-slot-inner--deal-flip {
+  transition: none;
+  animation: memory-card-flip-in 380ms cubic-bezier(0.25, 0.8, 0.25, 1) 80ms both;
 }
 
 .memory-slot--flip-down .memory-slot-inner {
@@ -661,16 +681,29 @@
   color: var(--ink-soft);
 }
 
-@keyframes memory-slot-deal {
+@keyframes memory-card-fly {
   0% {
-    transform: translate(var(--deal-dx, 0px), var(--deal-dy, 140px)) scale(0.84) rotate(-6deg) rotateY(180deg);
-  }
-  55% {
-    transform: translate(calc(var(--deal-dx, 0px) * 0.2), calc(var(--deal-dy, 140px) * 0.2 - 14px)) scale(1.05) rotate(0deg) rotateY(70deg);
+    transform: translate3d(var(--deal-dx, 0px), var(--deal-dy, 140px), 0) scale(var(--deal-scale, 0.88)) rotate(var(--deal-rot, 0deg));
   }
   100% {
-    transform: translate(0, 0) scale(1) rotate(0deg) rotateY(0deg);
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
   }
+}
+
+@keyframes memory-card-flip-in {
+  0% {
+    transform: rotateY(180deg);
+  }
+  100% {
+    transform: rotateY(0deg);
+  }
+}
+
+.memory-dock {
+  min-height: 156px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .memory-pile {
@@ -713,6 +746,13 @@
   border-radius: 14px;
   background: linear-gradient(150deg, var(--accent), var(--highlight));
   box-shadow: var(--shadow-card);
+  transition: opacity 110ms ease, transform 160ms ease;
+}
+
+.memory-pile-card--dealt {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.94);
+  pointer-events: none;
 }
 
 .memory-pile-card::after {
@@ -1407,6 +1447,11 @@
   transition: top 700ms linear, left 180ms ease;
 }
 
+.falling-meteor--danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
 .falling-cannons {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1414,14 +1459,16 @@
 }
 
 .falling-cannon {
-  min-height: 50px;
-  padding: 6px 8px;
+  min-height: 44px;
+  padding: 6px 6px;
   border: 1px solid var(--game-stage-border);
   border-radius: 12px;
   background: var(--surface);
   color: var(--ink);
   font: inherit;
+  font-size: 0.9rem;
   font-weight: 600;
+  overflow-wrap: anywhere;
   cursor: pointer;
   box-shadow: var(--game-shadow-arcade);
   transition: transform 100ms ease, border-color 120ms ease;
@@ -1993,7 +2040,8 @@
   .pair-card--deal-up .pair-card-inner,
   .pair-card--deal-down .pair-card-inner,
   .match3-cell--drop,
-  .memory-slot--deal .memory-slot-inner {
+  .memory-card--dealing,
+  .memory-slot-inner--deal-flip {
     animation-delay: 0ms !important;
     animation-duration: 160ms !important;
   }

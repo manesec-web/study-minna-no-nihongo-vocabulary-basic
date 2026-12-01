@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { applyHint, hintRule, HINT_DELAY_MS } from './hint.js'
+import { applyHint, hintRule, HINT_DELAY_MS, isRoundActionable, STREAK_DECAY_MS } from './hint.js'
 import { act, createRound } from './engine.js'
 import { CONCRETE_MODES } from './modes.js'
 
@@ -114,5 +114,29 @@ describe('quiz hints', () => {
     const effect = applyHint(round)
     expect(effect.kind).toBe('choice')
     expect(effect.index).toBe(round.state.question.correctIndex)
+  })
+
+  it('a pairs hint triggers a collective peek effect', () => {
+    const round = createRound('pairs', refs(6), lib(), refs(6), zeroRandom, 0)
+    expect(applyHint(round)).toEqual({ kind: 'peek' })
+  })
+
+  it('uses a 3 second actionable streak decay clock', () => {
+    expect(STREAK_DECAY_MS).toBe(3000)
+
+    const mem = createRound('memory', refs(6), lib(), refs(6), zeroRandom, 0)
+    expect(isRoundActionable(mem)).toBe(false)
+    mem.state.phase = 'ask'
+    expect(isRoundActionable(mem)).toBe(true)
+
+    const pairs = createRound('pairs', refs(4), lib(), refs(4), zeroRandom, 0)
+    expect(isRoundActionable(pairs)).toBe(false)
+    pairs.state.peek = false
+    pairs.state.locked = false
+    expect(isRoundActionable(pairs)).toBe(true)
+
+    const cross = createRound('crossword', refs(12), lib(), refs(12), zeroRandom, 0)
+    expect(hintRule(cross).active).toBe(false)
+    expect(isRoundActionable(cross)).toBe(true)
   })
 })

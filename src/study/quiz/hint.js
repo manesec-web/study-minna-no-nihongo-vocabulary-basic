@@ -15,6 +15,7 @@ import { findConnectPath, findMatch3Group } from './engine.js'
 import { SIZE } from './games/game-wordsearch.js'
 
 export const HINT_DELAY_MS = 10000
+export const STREAK_DECAY_MS = 3000
 
 function countAliveConnect(state) {
   return (state.cells ?? []).filter((cell) => !cell.cleared).length
@@ -48,6 +49,7 @@ function keyFor(mode, state) {
     case 'reaction':
       return `reaction:${state?.target?.word ?? 0}`
     case 'falling':
+      return `falling:${state?.meteor?.id ?? state?.resolved ?? 0}`
     case 'sushi':
     case 'snake':
       return `${mode}:${state?.position ?? 0}`
@@ -71,7 +73,7 @@ function keyFor(mode, state) {
   }
 }
 
-function activeFor(mode, state, done) {
+function activeFor(mode, state, done, { allowCrossword = false } = {}) {
   if (done) return false
   const phase = state?.phase
   switch (mode) {
@@ -98,8 +100,8 @@ function activeFor(mode, state, done) {
     case 'reaction':
       return true
     case 'crossword':
-      // 迷你填字 never shows the 10s hint button.
-      return false
+      // 迷你填字 never shows the 10s hint button, though the board itself is actionable while playing.
+      return allowCrossword ? phase === 'play' : false
     case 'wordle':
     case 'falling':
     case 'mahjong':
@@ -113,6 +115,11 @@ function activeFor(mode, state, done) {
     default:
       return false
   }
+}
+
+export function isRoundActionable(round) {
+  if (!round) return false
+  return activeFor(round.mode, round.state, Boolean(round.done), { allowCrossword: true })
 }
 
 // One stable identity for the thing the player is answering right now.
@@ -133,20 +140,6 @@ function choiceHintIndex(round) {
   const correct = round.state?.correct
   if (correct != null) return options.indexOf(correct)
   return -1
-}
-
-function pairsHint(round) {
-  const byWord = new Map()
-  ;(round.state?.cards ?? []).forEach((card, index) => {
-    if (card.matched) return
-    const list = byWord.get(card.word) ?? []
-    list.push(index)
-    byWord.set(card.word, list)
-  })
-  for (const list of byWord.values()) {
-    if (list.length >= 2) return { kind: 'pair', a: list[0], b: list[1] }
-  }
-  return null
 }
 
 function columnsHint(round) {
@@ -301,10 +294,15 @@ export function applyHint(round) {
       effect = { kind: 'index', index: (state?.cards ?? []).findIndex((card) => card.word === state?.target?.word) }
       if (effect.index < 0) effect = null
       break
-    case 'falling':
-      effect = { kind: 'index', index: (state?.cannons ?? []).findIndex((cannon) => cannon.word === state?.meteor?.word) }
-      if (effect.index < 0) effect = null
+    case 'falling': {
+      const targetWord = state?.meteor?.word
+      const targetZh = targetWord != null ? round.faces?.[targetWord]?.zh : null
+      const idx = (state?.cannons ?? []).findIndex(
+        (cannon) => cannon.word === targetWord || (targetZh && cannon.zh === targetZh),
+      )
+      effect = idx >= 0 ? { kind: 'index', index: idx } : null
       break
+    }
     case 'whack': {
       const index = (state?.holes ?? []).findIndex((hole) => hole.word === state?.targetWord)
       if (index >= 0) effect = { kind: 'index', index }
@@ -316,7 +314,7 @@ export function applyHint(round) {
       break
     }
     case 'pairs':
-      effect = pairsHint(round)
+      effect = { kind: 'peek' }
       break
     case 'columns':
       effect = columnsHint(round)

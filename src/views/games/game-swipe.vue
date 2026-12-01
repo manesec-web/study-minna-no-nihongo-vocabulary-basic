@@ -51,6 +51,7 @@ onBeforeUnmount(() => detach())
         :class="{
           'swipe-action--hint': effect?.kind === 'judge' && effect.correct === false,
           'swipe-action--wrong': state.phase === 'wrong' && state.chosen === false,
+          'swipe-action--correct': state.phase === 'correct' && state.chosen === false,
         }"
         type="button"
         aria-label="錯誤配對"
@@ -62,7 +63,7 @@ onBeforeUnmount(() => detach())
         :class="{
           'swipe-action--hint': effect?.kind === 'judge' && effect.correct === true,
           'swipe-action--wrong': state.phase === 'wrong' && state.chosen === true,
-          'swipe-action--correct': state.phase === 'correct',
+          'swipe-action--correct': state.phase === 'correct' && state.chosen === true,
         }"
         type="button"
         aria-label="正確配對"

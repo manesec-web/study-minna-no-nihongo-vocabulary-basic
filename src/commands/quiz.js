@@ -6,7 +6,7 @@ import { CONCRETE_MODES, COUNT_OPTIONS, LIVES_OPTIONS, TIME_OPTIONS } from '../s
 import { applyQuizPatch, validateQuizPatch } from '../study/quiz/setup.js'
 import { act, beginNext, buildQuizRun, createRound, drawModeAt, timeSeconds } from '../study/quiz/engine.js'
 import { applyHint, hintRule } from '../study/quiz/hint.js'
-import { recordMistakes } from '../study/quiz/progress.js'
+import { accuracyPercent, pickAccuracyEmoji, recordAttempt, recordMistakes } from '../study/quiz/progress.js'
 
 export function specs(deps = {}) {
   const library = deps.library
@@ -43,10 +43,22 @@ export function specs(deps = {}) {
     }
   }
 
+  function finishRoundHistory(run, round, cleared) {
+    const accuracy = accuracyPercent(round.correctCount, round.wrongCount)
+    const emoji = pickAccuracyEmoji(accuracy, random)
+    run.history.push({ mode: round.mode, cleared, score: round.score, accuracy, emoji })
+  }
+
+  function finalizeRun(run) {
+    run.accuracy = accuracyPercent(run.correctCount, run.wrongCount)
+    run.resultEmoji = pickAccuracyEmoji(run.accuracy, random)
+  }
+
   function applyEvent(session, event) {
     const run = session.quiz.run
     const round = run.round
     if (!round || !event) return
+    recordAttempt(round, run, event)
     if (event.mistakes?.length) recordMistakes(run, event.mistakes)
     if (event.life < 0 && run.lives !== null) run.lives = Math.max(0, run.lives + event.life)
     const score = event.score || 0
@@ -68,14 +80,18 @@ export function specs(deps = {}) {
       run.reason = 'lives'
       round.done = true
       round.cleared = false
-      run.history.push({ mode: round.mode, cleared: false, score: round.score })
+      finishRoundHistory(run, round, false)
+      finalizeRun(run)
       syncHint(round)
       return
     }
     if (round.done) {
-      run.history.push({ mode: round.mode, cleared: round.cleared, score: round.score })
+      finishRoundHistory(run, round, round.cleared)
       run.phase = run.roundIndex >= run.batches.length - 1 ? 'over' : 'done'
-      if (run.phase === 'over') run.reason = round.cleared ? 'cleared' : 'incomplete'
+      if (run.phase === 'over') {
+        run.reason = round.cleared ? 'cleared' : 'incomplete'
+        finalizeRun(run)
+      }
     }
     syncHint(round)
   }
@@ -308,7 +324,26 @@ export function specs(deps = {}) {
         const round = session.quiz.run.round
         const effect = applyHint(round)
         round.hint.used = true
+        if (round.mode === 'pairs' && effect?.kind === 'peek') {
+          const event = act(round, { type: 'peek' }, { library, random })
+          applyEvent(session, event)
+        }
         return { effect, round: round }
+      },
+    },
+    {
+      id: 'quiz.expireStreak',
+      params: [],
+      enabled: (session) => {
+        const run = activeRun(session)
+        const round = run?.phase === 'round' ? run.round : null
+        return Boolean(round && !round.done && round.streak > 0)
+      },
+      run: (session) => {
+        const round = session.quiz.run.round
+        round.streak = 0
+        if (round.mode === 'match3' && round.state) round.state.combo = 0
+        return { streak: 0 }
       },
     },
   ]

@@ -4,6 +4,7 @@ import { evaluateEligibility } from './eligibility.js'
 import { colorGuess } from './games/game-wordle.js'
 import { buildKanaPad, KANA_CORE } from './games/shared.js'
 import { COLS, DISTRACTOR_MAX, DISTRACTOR_MIN, ROWS, START_LENGTH } from './games/game-snake.js'
+import { CANNON_COUNT, MAX_ACTIVE, SPAWN_EVERY_TICKS } from './games/game-falling.js'
 
 const WORDS = [
   { japanese: 'たべます', kanji: '食べます', chinese: '吃' },
@@ -443,12 +444,62 @@ describe('new quiz modes', () => {
     expect(state.snake[0]).toBe(row * COLS)
   })
 
-  it('falling shoots the matching cannon and misses the wrong one', () => {
-    const round = createRound('falling', refs(6), lib(), refs(6), zeroRandom, 0)
-    const correct = round.state.cannons.findIndex((c) => c.word === round.state.meteor.word)
-    const event = act(round, { type: 'shoot', index: correct })
-    expect(event.life).toBe(0)
-    expect(event.score).toBeGreaterThan(0)
+  it('falling shoots the matching cannon, supports 9 cannons and multiple simultaneous meteors, and resolves landings', () => {
+    const round = createRound('falling', refs(10), lib(10), refs(10), seeded(0.31), 0)
+    expect(round.state.cannons.length).toBe(CANNON_COUNT)
+    expect(round.state.meteors.length).toBe(1)
+
+    // Tick enough times to spawn a 2nd and 3rd meteor in distinct lanes.
+    for (let t = 0; t < SPAWN_EVERY_TICKS * 2; t += 1) {
+      act(round, { type: 'tick' })
+    }
+    expect(round.state.meteors.length).toBeGreaterThanOrEqual(2)
+    expect(round.state.meteors.length).toBeLessThanOrEqual(MAX_ACTIVE)
+    const lanes = round.state.meteors.map((m) => m.lane)
+    expect(new Set(lanes).size).toBe(lanes.length)
+
+    // Every active meteor has a matching Chinese cannon on the 3×3 grid.
+    for (const m of round.state.meteors) {
+      const zh = round.faces[m.word].zh
+      expect(round.state.cannons.some((c) => c.zh === zh)).toBe(true)
+    }
+
+    // Wrong cannon loses a life without clearing active meteors.
+    const activeZhs = new Set(round.state.meteors.map((m) => round.faces[m.word].zh))
+    const wrongIdx = round.state.cannons.findIndex((c) => !activeZhs.has(c.zh))
+    const missEv = act(round, { type: 'shoot', index: wrongIdx })
+    expect(missEv.life).toBe(-1)
+    expect(round.state.wrongIndex).toBe(wrongIdx)
+
+    // Shooting a non-lowest active meteor destroys only that meteor while others stay active.
+    const snapshotCannons = round.state.cannons.map((c) => c.zh)
+    const highest = [...round.state.meteors].sort((a, b) => a.y - b.y)[0]
+    const targetCannon = round.state.cannons.findIndex((c) => c.zh === round.faces[highest.word].zh)
+    const countBefore = round.state.meteors.length
+    const hitEv = act(round, { type: 'shoot', index: targetCannon })
+    expect(hitEv.life).toBe(0)
+    expect(hitEv.score).toBeGreaterThan(0)
+    expect(round.state.meteors.length).toBe(countBefore - 1)
+    expect(round.state.meteors.some((m) => m.id === highest.id)).toBe(false)
+    expect(round.state.resolved).toBe(1)
+    // Cannons already on the board stay in place instead of jumping.
+    expect(round.state.cannons.map((c) => c.zh)).toEqual(snapshotCannons)
+
+    // Let active meteors land until one impacts, costing a life and advancing resolved.
+    const resolvedBefore = round.state.resolved
+    let landedEv = null
+    for (let t = 0; t < 30; t += 1) {
+      const ev = act(round, { type: 'tick' })
+      if (ev.life < 0) {
+        landedEv = ev
+        break
+      }
+    }
+    expect(landedEv).toBeTruthy()
+    expect(landedEv.life).toBeLessThan(0)
+    expect(landedEv.mistakes.length).toBeGreaterThan(0)
+    expect(round.state.resolved).toBeGreaterThan(resolvedBefore)
+    expect(round.done).toBe(false)
   })
 
   it('whack shows one mole at a time on a 1s-up / 2s-down cycle', () => {
@@ -521,6 +572,33 @@ describe('new quiz modes', () => {
     const event = act(round, { type: 'tap', index: wrongIndex })
     expect(event.life).toBe(0)
     expect(round.state.remaining).toBeLessThan(before)
+  })
+
+  it('whack resets remaining time on a correct hit in both infinite and timed rounds', () => {
+    const inf = createRound('whack', refs(6), lib(), refs(6), zeroRandom, 0)
+    expect(inf.state.initialSeconds).toBe(60)
+    act(inf, { type: 'tick' })
+    act(inf, { type: 'tick' })
+    act(inf, { type: 'tick' })
+    const wrongIdx = inf.state.visibleIndex
+    act(inf, { type: 'tap', index: wrongIdx })
+    expect(inf.state.remaining).toBeLessThan(60)
+    const hitInf = inf.state.holes.findIndex((h) => h.visible && h.word === inf.state.targetWord)
+    const evInf = act(inf, { type: 'tap', index: hitInf })
+    expect(evInf.clock).toBe('reset')
+    expect(inf.state.remaining).toBe(60)
+
+    const timed = createRound('whack', refs(6), lib(), refs(6), zeroRandom, 10)
+    expect(timed.state.initialSeconds).toBe(10)
+    act(timed, { type: 'tick' })
+    act(timed, { type: 'tick' })
+    act(timed, { type: 'tick' })
+    act(timed, { type: 'tap', index: timed.state.visibleIndex })
+    expect(timed.state.remaining).toBeLessThan(10)
+    const hitTimed = timed.state.holes.findIndex((h) => h.visible && h.word === timed.state.targetWord)
+    const evTimed = act(timed, { type: 'tap', index: hitTimed })
+    expect(evTimed.clock).toBe('reset')
+    expect(timed.state.remaining).toBe(10)
   })
 
   it('nokanji prompt has no kanji and chooses a Chinese meaning', () => {

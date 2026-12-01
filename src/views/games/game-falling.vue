@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, inject, onBeforeUnmount, onMounted } from 'vue'
 import { faceOf } from '../../study/quiz/faces.js'
 import { createVisibilityInterval } from '../../study/quiz/visibility-interval.js'
 import PhaserStage from '../../components/PhaserStage.vue'
@@ -16,36 +16,29 @@ const effect = computed(() => props.round.hintEffect)
 const reduced = prefersReducedMotion()
 const TICK_MS = reduced ? 1400 : 700
 
-// Which cannon the player last fired, so the stage can aim the laser.
-const shotN = ref(0)
-const shotIndex = ref(0)
-
 const snapshot = computed(() => ({
-  key: state.value.position,
-  active: state.value.phase === 'play' && Boolean(state.value.meteor),
-  lane: state.value.meteor?.lane ?? 2,
-  y: state.value.meteor?.y ?? 0,
-  hit: state.value.hit,
-  shotN: shotN.value,
-  shotIndex: shotIndex.value,
+  active: state.value.phase === 'play',
+  meteors: (state.value.meteors ?? []).map((m) => ({ id: m.id, lane: m.lane, y: m.y })),
+  lastShot: state.value.lastShot,
+  lastImpact: state.value.lastImpact,
   tickMs: TICK_MS,
 }))
 
-const plateStyle = computed(() => ({
-  left: `${laneX(state.value.meteor?.lane) * 100}%`,
-  top: `${laneY(state.value.meteor?.y) * 100}%`,
-  transitionDuration: reduced ? '1ms' : `${TICK_MS}ms`,
-}))
+function plateStyle(meteor) {
+  return {
+    left: `${laneX(meteor?.lane) * 100}%`,
+    top: `${laneY(meteor?.y) * 100}%`,
+    transitionDuration: reduced ? '1ms' : `${TICK_MS}ms`,
+  }
+}
 
-function meteorText() {
-  const word = props.round.faces?.[state.value.meteor?.word]
-  return word && state.value.meteor ? faceOf(word, state.value.meteor.face) : ''
+function meteorText(meteor) {
+  const word = props.round.faces?.[meteor?.word]
+  return word && meteor ? faceOf(word, meteor.face) : ''
 }
 
 function shoot(index, event) {
   const el = event?.currentTarget
-  shotIndex.value = index
-  shotN.value += 1
   const res = store.send('quiz.act', { type: 'shoot', index })
   fx.react(el, res)
 }
@@ -70,12 +63,13 @@ onBeforeUnmount(() => {
     <div class="falling-lane">
       <PhaserStage fill :factory="createFallingScene" :state="snapshot" />
       <div
-        v-if="state.meteor"
-        :key="state.position"
+        v-for="m in state.meteors"
+        :key="m.id"
         class="falling-meteor"
-        :style="plateStyle"
+        :class="{ 'falling-meteor--danger': m.y > 65 }"
+        :style="plateStyle(m)"
       >
-        {{ meteorText() }}
+        {{ meteorText(m) }}
       </div>
     </div>
     <div class="falling-cannons">

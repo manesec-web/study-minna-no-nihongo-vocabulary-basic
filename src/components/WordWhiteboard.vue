@@ -8,6 +8,10 @@ const props = defineProps({
   active: { type: Boolean, default: false },
   replayCount: { type: Number, default: 0 },
   label: { type: String, default: '單詞手繪記憶圖' },
+  transparent: { type: Boolean, default: false },
+  showReplay: { type: Boolean, default: true },
+  stepDelayMs: { type: Number, default: undefined },
+  strokeDurationMs: { type: Number, default: undefined },
 })
 
 defineEmits(['replay'])
@@ -19,7 +23,10 @@ function rebuild() {
   controller?.destroy()
   controller = null
   if (!svgEl.value || !props.steps.length) return
-  controller = mountWhiteboard(svgEl.value, props.steps)
+  controller = mountWhiteboard(svgEl.value, props.steps, {
+    stepDelayMs: props.stepDelayMs,
+    strokeDurationMs: props.strokeDurationMs,
+  })
   if (props.active) controller.play()
   else controller.renderStatic()
 }
@@ -56,7 +63,7 @@ watch(
 </script>
 
 <template>
-  <div class="whiteboard-frame">
+  <div class="whiteboard-frame" :class="{ 'whiteboard-frame--transparent': transparent }">
     <svg
       ref="svgEl"
       class="whiteboard-svg"
@@ -66,6 +73,7 @@ watch(
       :aria-label="label"
     ></svg>
     <button
+      v-if="showReplay"
       class="whiteboard-replay"
       type="button"
       aria-label="重播手繪記憶圖"
@@ -91,6 +99,15 @@ watch(
   background-size: 20px 20px;
   border: 1.5px solid var(--board-border);
   box-shadow: var(--board-shadow);
+}
+
+.whiteboard-frame--transparent {
+  background: transparent;
+  background-image: none;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0 auto;
 }
 
 .whiteboard-svg {
