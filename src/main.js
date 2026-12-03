@@ -15,6 +15,7 @@ import { createQuizStorage } from './storage/quiz.js'
 import { systemTheme, themeState } from './ui/theme.js'
 import { applyTheme, watchSystemTheme } from './ui/theme-root.js'
 import { createScrollGuard } from './ui/scroll-guard.js'
+import { createZoomGuard } from './ui/zoom-guard.js'
 import { createGtm } from './analytics/gtm.js'
 import { GA4_ID, GTM_ID } from './config/analytics.js'
 
@@ -71,10 +72,13 @@ const stopWatchingSystem = watchSystemTheme(systemQuery, (value) => {
 const app = createApp(App).provide('store', store)
 const scrollGuard = createScrollGuard()
 scrollGuard.attach()
+const zoomGuard = createZoomGuard()
+zoomGuard.attach()
 app.mount('#app')
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
+    zoomGuard.detach()
     scrollGuard.detach()
     stopWatchingSystem()
     app.unmount()
