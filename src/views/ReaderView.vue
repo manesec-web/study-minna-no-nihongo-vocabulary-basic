@@ -9,11 +9,14 @@ import { dragAxis, dragDirection, dragShift, paintRowOffset } from '../ui/drag.j
 import { prefersReducedMotion, slideRow } from '../ui/motion.js'
 import { PAGING_GAP, READER_WINDOW } from '../ui/window.js'
 import { usePagingWindow } from '../ui/paging-window.js'
+import { audioState, sentenceAudioTarget, wordAudioTarget } from '../study/reader-audio.js'
 
 const store = inject('store')
 const session = store.session
 const library = store.deps.library
 let pointer = null
+let suppressAudioClick = false
+let suppressClickTimer = null
 
 // Paging is a finger-tracking drag: while the finger is down, the paging row
 // translates with it 1:1 so the word is under the hand. On release past the
@@ -35,13 +38,38 @@ const paging = computed(() => held.value || sliding.value)
 
 const pagingSlotRow = usePagingWindow(session, READER_WINDOW)
 const slots = computed(() =>
-  readerEntries(session.items, pagingSlotRow.value, library, session.settings.words, session.runSeed),
+  readerEntries(session.items, pagingSlotRow.value, library, session.settings.words, session.runSeed).map((slot) => {
+    if (!slot.entry) return slot
+    return {
+      ...slot,
+      wordAudio: wordAudioTarget(slot),
+      sentenceAudio: slot.entry.sentences.map((sentence, index) =>
+        sentenceAudioTarget(slot, sentence, index),
+      ),
+    }
+  }),
 )
 
-// A new word opens at the top of the page.
+function stateClass(target) {
+  const state = audioState(session.audio.states, target)
+  return state ? `audio-tap--${state}` : ''
+}
+
+function playAudio(audio) {
+  store.send('audio.play', audio)
+}
+
+function stopAudio() {
+  store.send('audio.stop')
+}
+
+// A new word opens at the top of the page and stops any active pronunciation.
 watch(
   () => session.index,
-  () => window.scrollTo({ top: 0, behavior: 'auto' }),
+  () => {
+    stopAudio()
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  },
 )
 
 onMounted(() => window.scrollTo({ top: 0, behavior: 'auto' }))
@@ -105,13 +133,18 @@ function settleBack() {
 }
 
 onBeforeUnmount(() => {
+  clearTimeout(suppressClickTimer)
+  suppressClickTimer = null
   endSlide()
+  stopAudio()
 })
 
 function onDown(event) {
   if (event.pointerType === 'mouse' && event.button !== 0) return
   if (paging.value) return
-  const pair = event.target?.closest?.('.kanji-pair')
+  const targetEl = event.target instanceof Element ? event.target : null
+  const pair = targetEl?.closest('.kanji-pair') ?? null
+  const audioEl = targetEl?.closest('[data-target]') ?? null
   pointer = {
     x: event.clientX,
     y: event.clientY,
@@ -119,6 +152,14 @@ function onDown(event) {
     lastDx: 0,
     width: rowWidth(),
     pairIndex: pair ? Number(pair.dataset.detailIndex) : null,
+    audio: audioEl
+      ? {
+          target: audioEl.getAttribute('data-target'),
+          lesson: Number(audioEl.getAttribute('data-lesson')),
+          text: audioEl.getAttribute('data-text') ?? '',
+          reading: audioEl.getAttribute('data-reading') ?? '',
+        }
+      : null,
   }
   // Above 550px text selection matters more than swiping; only the footer
   // buttons page there and nothing is captured.
@@ -152,12 +193,24 @@ function onMove(event) {
 
 function onUp(event) {
   if (!pointer) return
-  const { axis, lastDx, pairIndex } = pointer
+  const { axis, lastDx, pairIndex, audio } = pointer
   pointer = null
   held.value = false
+  if (audio) {
+    // Suppress the follow-up synthetic click after a pointer interaction so
+    // pointer tap never double-triggers alongside keyboard @click.
+    suppressAudioClick = true
+    clearTimeout(suppressClickTimer)
+    suppressClickTimer = setTimeout(() => {
+      suppressAudioClick = false
+      suppressClickTimer = null
+    }, 0)
+  }
   if (axis === null) {
-    // A tap on a 字形對照 pair opens its detail page; any other tap does nothing.
+    // A tap on a 字形對照 pair opens its detail page; a tap on the word or an
+    // example sentence plays its pronunciation; any other tap does nothing.
     if (pairIndex !== null) openPair(pairIndex)
+    else if (audio) playAudio(audio)
     return
   }
   if (!swipeEnabled(window.innerWidth)) return
@@ -176,6 +229,16 @@ function onUp(event) {
 function onLeave() {
   pointer = null
   held.value = false
+}
+
+function onAudioClick(_event, audio) {
+  if (suppressAudioClick) {
+    suppressAudioClick = false
+    clearTimeout(suppressClickTimer)
+    suppressClickTimer = null
+    return
+  }
+  playAudio(audio)
 }
 
 function back() {
@@ -242,13 +305,23 @@ function replayDrawing() {
               @replay="replayDrawing"
             />
             <div class="word-block">
-              <div class="word">
+              <button
+                class="word audio-tap"
+                :class="stateClass(entry.wordAudio.target)"
+                type="button"
+                lang="ja"
+                :data-target="entry.wordAudio.target"
+                :data-lesson="entry.wordAudio.lesson"
+                :data-text="entry.wordAudio.text"
+                :data-reading="entry.wordAudio.reading"
+                @click="onAudioClick($event, entry.wordAudio)"
+              >
                 <RubyWord
                   :text="entry.entry.displayWord"
                   :reading="entry.entry.japanese"
                   :show-reading="entry.entry.showReading"
                 />
-              </div>
+              </button>
               <p class="gloss">{{ entry.entry.chinese }}</p>
               <div class="pills">
                 <span class="pill">第{{ entry.entry.lesson }}課</span>
@@ -264,13 +337,21 @@ function replayDrawing() {
             <div v-if="entry.entry.sentences.length" class="block">
               <h3 class="block-title">例句：</h3>
               <div v-for="(sentence, at) in entry.entry.sentences" :key="at" class="sentence">
-                <p class="sentence-ja" lang="ja">
-                  <span
-                    v-for="(part, partIndex) in sentence.parts"
-                    :key="partIndex"
-                    :class="{ 'sentence-hit': part.highlight }"
-                  >{{ part.text }}</span>
-                </p>
+                <button
+                  class="sentence-ja audio-tap"
+                  :class="stateClass(entry.sentenceAudio[at].target)"
+                  type="button"
+                  lang="ja"
+                  :data-target="entry.sentenceAudio[at].target"
+                  :data-lesson="entry.sentenceAudio[at].lesson"
+                  :data-text="entry.sentenceAudio[at].text"
+                  :data-reading="entry.sentenceAudio[at].reading"
+                  @click="onAudioClick($event, entry.sentenceAudio[at])"
+                ><span
+                  v-for="(part, partIndex) in sentence.parts"
+                  :key="partIndex"
+                  :class="{ 'sentence-hit': part.highlight }"
+                >{{ part.text }}</span></button>
                 <p class="sentence-zh">{{ sentence.chinese }}</p>
               </div>
             </div>
@@ -332,6 +413,10 @@ function replayDrawing() {
         <ChevronRight :size="18" aria-hidden="true" />
       </button>
     </footer>
+
+    <transition name="toast">
+      <div v-if="session.audio.hint" class="toast" role="status">{{ session.audio.hint }}</div>
+    </transition>
   </section>
 </template>
 
@@ -410,6 +495,25 @@ function replayDrawing() {
 .word-block + .block {
   border-top: none;
   padding-top: 8px;
+}
+
+/* A word or Japanese sentence is a tap target for its audio. The tint uses the
+   same grey as the settings icon-button hover. */
+.audio-tap {
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 140ms ease, background-color 300ms ease;
+}
+
+.audio-tap:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .word {
@@ -606,8 +710,11 @@ function replayDrawing() {
 }
 
 .sentence-ja {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
   margin: 0;
-  padding-left: 8px;
+  padding: 2px 8px;
   font-size: 0.98rem;
   line-height: 1.65;
   text-align: left;
@@ -623,6 +730,51 @@ function replayDrawing() {
   padding-left: 8px;
   font-size: 0.84rem;
   color: var(--ink-soft);
+}
+
+/* Hover shows on a mouse pointer only, so a touch does not leave a stuck tint.
+   Playback holds the same grey; download pulses it. The background-color
+   transition fades the tint back out when the state is removed. */
+@media (hover: hover) and (pointer: fine) {
+  .audio-tap:hover {
+    background: var(--tint);
+  }
+}
+
+.audio-tap:active {
+  transform: scale(0.97);
+  background: var(--tint);
+}
+
+.audio-tap--playing {
+  background: var(--tint);
+}
+
+.audio-tap--downloading {
+  animation: audio-pulse 1s ease-in-out infinite;
+}
+
+@keyframes audio-pulse {
+  0%,
+  100% {
+    background: transparent;
+  }
+  50% {
+    background: var(--tint);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .audio-tap {
+    transition: none;
+  }
+  .audio-tap:active {
+    transform: none;
+  }
+  .audio-tap--downloading {
+    animation: none;
+    background: var(--tint);
+  }
 }
 
 .reader-controls {
@@ -651,5 +803,38 @@ function replayDrawing() {
   align-items: center;
   justify-content: center;
   gap: 6px;
+}
+
+.toast {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--tooltip);
+  color: var(--tooltip-ink);
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  box-shadow: var(--shadow-pop);
+  z-index: 30;
+}
+
+.toast-enter-active,
+.toast-leave-active {
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.toast-enter-from,
+.toast-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -64px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast-enter-active,
+  .toast-leave-active {
+    transition: none;
+  }
 }
 </style>

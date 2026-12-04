@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-01 (quiz rules polish: remove 隨機模式 button, match3 no life loss, strip symbols via answerKana, hangman 5×5 pad, hide ended countdown, crossword submit/hint rework, snake per-kana timer reset, 1分鐘/30秒 timers).
+Last updated: 2026-12-04 (home beta notice above `單詞` button in `HomeView.vue`).
 
 **Status: complete.** T1–T9 and all post-T9 follow-ups are delivered. Behavior: [`docs/spec.md`](spec.md); plan/checklist: [`AGENTS.md`](../AGENTS.md); dated history: [`docs/changelog.md`](changelog.md); task evidence: [`docs/roadmap.md`](roadmap.md). Planned live URL: `https://manesec-web.github.io/study-minna-no-nihongo-vocabulary-basic/`.
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-01 (quiz rules polish: remove 隨機模式 button, match3 
 
 | Command | Result |
 |---|---|
-| `npm test` | **53 files / 422 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
+| `npm test` | **57 files / 450 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
 | `npm run build` | Succeeds offline (`output/index.html`, `output/dict/vol.bin` 50 entries, separate `phaser` chunk) |
 | `node scripts/write-sha256.mjs --check` | 50-lesson SHA-256 manifest and all 1,747 `drawing` payloads consistent |
 | Browser / Playwright check | Not run in this session |
@@ -20,7 +20,11 @@ Last updated: 2026-12-01 (quiz rules polish: remove 隨機模式 button, match3 
 - Browser harness needs Chromium (`CHROMIUM_PATH` when not in the default cache), starts `vite preview` on `PORT` (default `5199`), and accepts `--screenshots` with `SHOT_DIR`.
 - Storage keys: IndexedDB `study-minna-no-nihongo-vocabulary-basic-dict` (`lists`); `localStorage` `study-minna-no-nihongo-vocabulary-basic-settings`, `study-minna-no-nihongo-vocabulary-basic-theme`, `study-minna-no-nihongo-vocabulary-basic-quiz`. Legacy `words-dict` / `words-settings` / `words-theme` keys migrate on first open/read (`LEGACY_*` constants).
 
-## Latest delivered highlights (2026-11-28 – 2026-12-01)
+## Latest delivered highlights (2026-11-28 – 2026-12-04)
+
+- **Home beta notice (2026-12-04):** added `.home-notice` (`role="note"`) inside `.home-actions` directly above the `單詞` button in `HomeView.vue` displaying `當前是beta版本：`, `1. 語音包正在處理`, `2. 游戲模式可能會有bug` using `--line`, `--surface`, `--note`, and `--ink-soft` tokens (`docs/spec.md`, `src/views/home-view.test.js`).
+
+- **Reader TTS pronunciation (2026-12-04):** added tappable word (`.word.audio-tap`) and Japanese sentence (`.sentence-ja.audio-tap`) buttons in `ReaderView.vue` matching `/project/game-japanese-katsuyou-basic` styling (`.audio-tap--playing`, `.audio-tap--downloading` pulse, `.toast` `該音頻暫時無法播放` hint, zero colour literals outside `app.css`), `session.audio` (`src/engine/session.js`), `src/study/reader-audio.js`, `audio.play` / `audio.stop` (`src/commands/audio.js`, `src/commands/index.js`), and browser `window.speechSynthesis` TTS (`src/dict/audio-player.js`) behind a swappable `{ play, stop }` interface ready for future recorded Opus audio replacement.
 
 - **Quiz rules & UX batch polish (2026-12-01):** removed the `隨機模式` button from `QuizView.vue` (`SETUP_MODES` = 24 concrete modes, migrating legacy `random: true` in `setup.js`); added `1分鐘` (`60`) and `30秒` (`30`) timer chips (`TIME_OPTIONS` in `modes.js`); stopped deducting a life on illegal `消除下落` (`match3`) selections (`engine.js`); added `answerKana` (`faces.js`) to strip special punctuation/placeholder symbols across all 8 character-input/grid modes and narrowed `SPECIAL_SYMBOLS` to `['ー']`; switched `五十音劊子手` (`game-hangman.js`, `game-hangman.vue`) to a randomised 5×5 (25-key) pad; deactivated and hid `.quiz-clock` when a round/game finishes (`commands/quiz.js`, `QuizPlayView.vue`); disabled countdown for `迷你填字` (`engine.js`, `game-crossword.js`), removed green-on-type, changed `檢查完成` to `提交` with `成功`/`失敗` status only, and wired 10s `提示` (`hint.js`, `game-crossword.vue`) to highlight correctly-filled cells green; and reset countdown on every eaten correct kana (`吃一字`) in `單字貪食蛇` (`game-snake.js`).
 - **Quiz setup random fallback & 迴轉壽司 auto-submit (2026-12-01):** when neither `隨機模式` nor any concrete mode is selected in `QuizView.vue`, the `模式` header displays `未選擇模式，將使用隨機模式` (`usesFallbackRandom`) and `buildQuizRun` runs `隨機模式` across every concrete mode (`isEffectiveRandom`); in `迴轉壽司` (`game-sushi.js`, `game-sushi.vue`, `quiz-games.css`), matching the normalised reading auto-submits on `input`/`backspace` (`tryConsume`), removes `送出`, and places `退格` to the right of `.sushi-typed` inside `.sushi-input-row`.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-04 — Home beta notice above 單詞 button
+
+- **Home beta notice (`src/views/HomeView.vue`, `src/views/home-view.test.js`, `docs/spec.md`).** Added `.home-notice` (`role="note"`) inside `.home-actions` directly above the `單詞` button displaying `當前是beta版本：`, `1. 語音包正在處理`, and `2. 游戲模式可能會有bug`, styled with `--line`, `--surface`, `--note`, and `--ink-soft` tokens (zero colour literals).
+- **Verification.** `npm test` — **57 files / 450 tests pass** (`pretest` ran `write-sha256.mjs --check` → `manifest ok: 50 lessons`); `npm run build` succeeds offline (`output/index.html`, `output/dict/vol.bin`). Browser / Playwright check not run.
+
+## 2026-12-04 — Reader TTS pronunciation & swappable audio player
+
+- **Tappable word & sentence buttons (`src/views/ReaderView.vue`, `src/study/reader-audio.js`, `docs/spec.md`).** Replaced static `.word` and `.sentence-ja` elements in `ReaderView.vue` with `<button type="button" class="... audio-tap">` controls styled to match `/project/game-japanese-katsuyou-basic` (transparent background, 8px radius, fine-pointer `--tint` hover, `.audio-tap--playing` fixed `--tint`, `.audio-tap--downloading` pulse, `.toast` hint with `--tooltip`/`--tooltip-ink`/`--shadow-pop`, zero colour literals outside `src/styles/app.css`). Taps resolve cleanly alongside mobile swipe paging and desktop text-selection drag without double-firing on pointer + click, and active audio stops when changing words or unmounting.
+- **Browser Web Speech API TTS player (`src/dict/audio-player.js`).** Implemented `createTtsPlayer()` (`play`, `stop`), `ttsSpeechText` (prefers `entry.japanese` reading for words and strips placeholder symbols/alternates), and `pickJapaneseVoice` (`ja-JP` local voice priority) with synchronous `synth.speak()` execution in the user gesture stack and monotonic token + strong reference guards so future recorded Opus archive playback can replace the player in one file.
+- **Session state & commands (`src/engine/session.js`, `src/commands/audio.js`, `src/commands/index.js`).** Added `session.audio = { verified: {}, states: {}, hint: null }` and registered `audio.play` / `audio.stop` (40 commands total), validating params and displaying the 2.2s `該音頻暫時無法播放` toast on playback failure.
+- **Tests & verification.** Added `src/dict/audio-player.test.js`, `src/study/reader-audio.test.js`, and `src/commands/audio.test.js`, and extended `src/views/reader-view.test.js`. `npm test` — **57 files / 449 tests pass** (`pretest` ran `write-sha256.mjs --check` → `manifest ok: 50 lessons`); `npm run build` succeeds offline (`output/index.html`, `output/dict/vol.bin` 50 entries). Browser / Playwright check not run.
+
 ## 2026-12-01 — Quiz rules polish (setup, match3, symbol-free inputs, hangman 5×5, clock hide, crossword submit/hint, snake timer, 1m/30s timers)
 
 - **Removed `隨機模式` setup button & added `1分鐘`/`30秒` timers (`src/study/quiz/modes.js`, `src/study/quiz/setup.js`, `src/views/QuizView.vue`).** Removed `'random'` from `SETUP_MODES` (empty selection still defaults to `隨機模式` with the `未選擇模式，將使用隨機模式` hint), migrated legacy `random: true` setups cleanly in `normalizeQuizSetup`, and added `60` (`1分鐘`) and `30` (`30秒`) to `TIME_OPTIONS` in a 3-column `.chip-grid--time` grid.

@@ -34,4 +34,17 @@ describe('ReaderView and WordWhiteboard', () => {
     expect(wordsSection).toContain('settings.hideAnimation')
     expect(wordsSection).toContain("toggle('hideAnimation')")
   })
+
+  it('renders tappable audio buttons for word and sentences with playback states and toast', () => {
+    const source = readFile('./ReaderView.vue')
+    expect(source).toContain('class="word audio-tap"')
+    expect(source).toContain('class="sentence-ja audio-tap"')
+    expect(source).toContain("store.send('audio.play'")
+    expect(source).toContain("store.send('audio.stop')")
+    expect(source).toContain('.audio-tap--playing')
+    expect(source).toContain('.audio-tap--downloading')
+    expect(source).toContain('transform 140ms ease')
+    expect(source).toMatch(/\.audio-tap:active\s*\{[^}]*transform:\s*scale\(0\.97\)/)
+    expect(source).toContain('<div v-if="session.audio.hint" class="toast" role="status">')
+  })
 })

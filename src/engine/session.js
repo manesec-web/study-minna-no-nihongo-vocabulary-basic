@@ -63,5 +63,9 @@ export function createSession() {
     // Temporary home holiday whiteboard preview state + replay counter.
     holidayPreview: null,
     holidayPlayCount: 0,
+    // Audio playback: `verified` is reserved for future recorded lesson bins,
+    // `states` maps a clickable target id to its transient visual state
+    // ('downloading' | 'playing'), and `hint` is the transient toast text.
+    audio: { verified: {}, states: {}, hint: null },
   }
 }

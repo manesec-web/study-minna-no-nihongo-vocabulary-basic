@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-01 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](spec.md); plan: [`AGENTS.md`](../AGENTS.md); history: [`changelog.md`](changelog.md); current verification: [`progress.md`](progress.md). The product name is `大家の單詞`, and the word list is `vol/`.
+Updated 2026-12-04 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](spec.md); plan: [`AGENTS.md`](../AGENTS.md); history: [`changelog.md`](changelog.md); current verification: [`progress.md`](progress.md). The product name is `大家の單詞`, and the word list is `vol/`.
 
 ## Ground rules
 
@@ -31,7 +31,7 @@ Updated 2026-12-01 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 
 ## Backlog
 
-- B1 Recordings for `word` and `sentences[].japanese`: pending (needs a spec revision).
+- B1 Recordings for `word` and `sentences[].japanese`: **TTS delivered** (2026-12-04; tappable `.audio-tap` buttons in `ReaderView.vue` + `audio.play`/`audio.stop` + swappable `src/dict/audio-player.js` using browser Web Speech API `ja-JP`; awaiting recorded Opus audio archive swap).
 - B2 Logo under `docs/img/`, icon links in `index.html`, and `public/logo/` output: **done** (2026-11-26 / 2026-11-29).
 - B3 Google Analytics (`GTM_ID` and `GA4_ID` in `src/config/analytics.js` with localhost skip): **done** (2026-11-29).
 - B4 Quiz (24 tap-driven mini-games + `隨機模式`, Phaser 3 stages & FX, 10s hint button, 10–20 word batching, 50-on `KanaPad`, HUD & mistake settlement): **done** (2026-11-25 – 2026-11-29).
@@ -54,6 +54,8 @@ Updated 2026-12-01 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 | 2026-12-01 | Restored top-right `Grip` portal link on `HomeView.vue`; removed temporary `HolidayPreviewSheet.vue` | 53 files / 410 tests + build |
 | 2026-12-01 | Quiz setup empty-mode fallback to `隨機模式` with `未選擇模式，將使用隨機模式` hint; `迴轉壽司` auto-submit on match + `退格` beside `.sushi-typed` | 53 files / 414 tests + build |
 | 2026-12-01 | Quiz batch polish: removed `隨機模式` setup button, `match3` no life loss, `answerKana` symbol stripping, `hangman` 5×5 pad, ended clock hidden, `crossword` untimed + `提交`/`成功`/`失敗` + green hint, `snake` per-kana clock reset, `1分鐘`/`30秒` timers | 53 files / 422 tests + build |
+| 2026-12-04 | Reader TTS pronunciation: tappable `.audio-tap` word & Japanese sentence buttons in `ReaderView.vue` (matching `game-japanese-katsuyou-basic`), browser `ja-JP` Web Speech API player behind swappable `{ play, stop }` contract (`audio.play` / `audio.stop`), `該音頻暫時無法播放` toast | 57 files / 449 tests + build |
+| 2026-12-04 | Home beta notice (`當前是beta版本：`, `1. 語音包正在處理`, `2. 游戲模式可能會有bug`) directly above `單詞` button in `HomeView.vue` | 57 files / 450 tests + build |
 
 ## How to resume a future session
 

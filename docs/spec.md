@@ -30,7 +30,7 @@ A failure names the file, for example `載入失敗（lesson_2.json）`, prints 
 
 A 48×48 icon-only button sits at the top-right corner of the home content area, matching the right-most top-bar button slot in the reader and flashcards. It is the `Grip` portal link (`<a href="/">`, `aria-label="返回應用首頁"`). The loading screen does not show this control.
 
-The head is three lines above the entries: the large title `大家の日本語`, the medium subtitle `單詞練習` under it, and the line `涵蓋初級 1 – 50 課的單詞` under that. The theme switch sits on the subtitle line. On any of the 18 supported holidays (元旦／新年, 情人節, 愚人節, 母親節, 父親節, 勞動節, 耶穌受難日, 諸聖節, 新年前夜, 黑色星期五, 春節, 清明節, 端午節, 中秋節, 重陽節翌日, 聖誕節, 聖誕節翌日, 感恩節 — or an active test preview), a borderless, transparent 400×300 abstract Rough.js whiteboard (`WordWhiteboard` with `transparent`, `:show-replay="false"`, `HOLIDAY_STEP_DELAY_MS = 680`, `HOLIDAY_STROKE_DURATION_MS = 920`, zero `text` primitives) renders between the head and the three buttons so the hidden motif unfolds slowly; tapping it replays the animation (`holiday.replay`). Three large buttons, stacked, in this order, with these exact labels:
+The head is three lines above the entries: the large title `大家の日本語`, the medium subtitle `單詞練習` under it, and the line `涵蓋初級 1 – 50 課的單詞` under that. The theme switch sits on the subtitle line. On any of the 18 supported holidays (元旦／新年, 情人節, 愚人節, 母親節, 父親節, 勞動節, 耶穌受難日, 諸聖節, 新年前夜, 黑色星期五, 春節, 清明節, 端午節, 中秋節, 重陽節翌日, 聖誕節, 聖誕節翌日, 感恩節 — or an active test preview), a borderless, transparent 400×300 abstract Rough.js whiteboard (`WordWhiteboard` with `transparent`, `:show-replay="false"`, `HOLIDAY_STEP_DELAY_MS = 680`, `HOLIDAY_STROKE_DURATION_MS = 920`, zero `text` primitives) renders between the head and the three buttons so the hidden motif unfolds slowly; tapping it replays the animation (`holiday.replay`). Directly above the `單詞` button sits a beta notice block (`role="note"`) reading `當前是beta版本：`, `1. 語音包正在處理`, `2. 游戲模式可能會有bug`. Three large buttons, stacked, in this order, with these exact labels:
 
 1. `單詞` — `nav.go` to `picker` with mode `words`
 2. `練習` — `nav.go` to `picker` with mode `card`
@@ -87,7 +87,13 @@ Paging: see Motion. At 550px or less, swipe right-to-left for the next word and 
 
 The footer is pinned: `上一個` and `下一個`, 50px, disabled at the ends. There is no completion screen. The window keeps 5 words mounted, current item in the 3rd slot.
 
-A tap on a word or a sentence does nothing; a tap on a 字形對照 comparison row opens its details page. There is no audio.
+A tap on the display word or a Japanese example sentence line plays its Japanese pronunciation via `audio.play`; a tap on a `字形對照` comparison row opens its details page. `chinese`, the Chinese sentence line, and `note` are not tappable.
+
+### Voice audio in the reader
+
+Both the display word (`.word.audio-tap`) and every Japanese example sentence line (`.sentence-ja.audio-tap`) in the word reader are `<button type="button">` tap targets using the same subtle styling as the settings icon button (`background: transparent`, `border: 0`, `border-radius: 8px`, `--tint` on fine-pointer hover and while active). Only one target is tinted at a time (`audio-tap--playing`), `.audio-tap--downloading` pulses `--tint` for future downloadable bins (static under `prefers-reduced-motion: reduce`), and navigating to another word or leaving the reader runs `audio.stop`.
+
+Currently, `audio.play` speaks via the browser's built-in Web Speech API (`window.speechSynthesis`, `ja-JP` voice preferred, reading `entry.japanese` for words and `sentence.japanese` for sentences with placeholder symbols stripped) through a swappable `{ play, stop }` player in `src/dict/audio-player.js`, so recorded audio archives (e.g. Opus `lessonX.bin`) can replace TTS later without changing `ReaderView.vue`, `session.audio`, or `src/study/reader-audio.js`. When speech synthesis is unavailable or fails, `session.audio.hint` shows the toast `該音頻暫時無法播放` for 2.2 seconds.
 
 ### 字形對照 details
 

@@ -10,13 +10,14 @@
 4. A command returns `{ ok: true, result }` or `{ ok: false, error }`. Bad params, empty data, and a hash mismatch return `error`; this path must not throw an uncaught exception.
 5. Leave the JSON in `vol/` unchanged (`vol/lesson_1.json` … `vol/lesson_50.json`, plus `vol/schema.json`; `vol/.pi/` is tool state and never read by the app). **Authorized exception (2026-11-30):** generated `"drawing"` (1-element array of 400×300 Rough.js memory whiteboard records) on all 1,747 entries and regenerated `src/data/vol-manifest.json`. Do **not** edit `vol/` outside an explicit user request.
 6. Do not add MCP, a backend, or a model call inside the site. The only third-party runtime scripts are the Google Tag Manager container and the GA4 measurement tag (`src/analytics/gtm.js`, IDs in `src/config/analytics.js`, skipped automatically on `localhost` / `127.0.0.1`); setting either ID to `''` disables it, and do not add another third-party script without a spec entry.
-7. Do not add a text `<input>` or kana typing keyboard to the quiz — the quiz is tap-driven (including the shared 5-column 50-on `KanaPad` and 24 interactive mini-game modes). Do not add audio recording/playback without a spec update.
+7. Do not add a text `<input>` or kana typing keyboard to the quiz — the quiz is tap-driven (including the shared 5-column 50-on `KanaPad` and 24 interactive mini-game modes). Do not add audio recording/playback outside `docs/spec.md` → Voice audio in the reader without a spec update.
 8. When you finish a task, update `docs/progress.md`, `docs/roadmap.md`, and `docs/changelog.md`. Say which commands you ran and which checks you could not run.
 
 ## History (delivered; not pending work)
 
 T1–T9 are complete, along with all post-T9 follow-ups:
 
+- **2026-12-04 (reader TTS pronunciation):** added tappable word and Japanese sentence buttons (`.audio-tap`, matching `/project/game-japanese-katsuyou-basic` button/hover/playing/downloading/toast styles) in `ReaderView.vue`, backed by the browser Web Speech API (`src/dict/audio-player.js`) behind a swappable `{ play, stop }` interface (`audio.play` / `audio.stop` in `src/commands/audio.js`, `src/study/reader-audio.js`, `session.audio`) ready for future recorded audio replacement.
 - **2026-11-30 (home holiday 400×300 abstract whiteboards):** added 18 borderless, transparent 400×300 Rough.js abstract holiday drawings (`src/study/holiday-drawings.js`, `src/study/holidays.js`, slower `680ms`/`920ms` reveal, zero `text` primitives) shown automatically on matching holiday dates between the home head and buttons, plus `holiday.preview` / `holiday.replay` (`src/commands/holiday.js`); the temporary top-right `Sparkles` preview sheet was removed on 2026-12-01 and the `Grip` portal link restored.
 - **2026-11-30 (quiz polish — whack/pairs/accuracy):** reset `打地鼠` remaining timer on correct hit (`initialSeconds`); fixed `翻卡配對` to 6 rows × 4 columns (24 cards / `PAIRS_PAIRS = 12`) with collective 3s peek on `quiz.hint`; and added round-end + final settlement `正確率 <N>%` and 11-tier score emojis (`ACCURACY_EMOJIS`, `accuracyPercent`, `pickAccuracyEmoji`, `recordAttempt`).
 - **2026-11-30 (quiz UX polish — swipe/sushi/falling/streak/memory):** fixed `極速是非` to highlight only the chosen `❌`/`⭕` button on correct judgement; kept `迴轉壽司` 4×4 kana pad stable until the plate advances; upgraded `隕石防禦` to multi-meteor simultaneous waves (`MAX_ACTIVE = 3`) with a 3×3 (9-cannon) grid (`FallingScene.js` multi-rock tracking); added 3s actionable `連擊` decay (`STREAK_DECAY_MS` + `quiz.expireStreak`); and reworked `記憶順序` card dealing (`memory-deal.js`, `game-memory.vue`, `quiz-games.css`) with decoupled GPU flight + flip animations over stationary slots and a fixed-height `.memory-dock`.
@@ -38,10 +39,10 @@ scripts/                  write-sha256.mjs (--check + drawing validation), valid
 src/main.js               boot → settings/theme/analytics → Vue mount
 src/App.vue               screen switch + shared shell
 src/engine/               registry.js (dispatch), session.js, errors.js, settle.js
-src/commands/*.js         one specs() file per area (38 command ids)
-src/dict/                 hash, archive (unzipit), boot, library, ruby, romaji, settings, labels, glyph
+src/commands/*.js         one specs() file per area (40 command ids)
+src/dict/                 hash, archive (unzipit), boot, library, ruby, romaji, settings, labels, glyph, audio-player
 src/study/                items, shuffle, highlight, toc, results, sentence-sample, whiteboard,
-                          holidays, holiday-drawings, window-views, glyph-strokes, quiz/ (24 modes, kana-pad, hint, phaser/)
+                          holidays, holiday-drawings, window-views, glyph-strokes, reader-audio, quiz/ (24 modes, kana-pad, hint, phaser/)
 src/analytics/            page-view.js (pure rules), gtm.js (GTM + gtag.js adapters, skips localhost)
 src/config/analytics.js   GTM_ID / GA4_ID — edit here to change Analytics IDs ('' disables)
 src/data/                 vol-manifest.json (50 lessons, generated, committed)
@@ -59,7 +60,7 @@ vite.config.js            outDir output, base /study-minna-no-nihongo-vocabulary
 output/                   build output, NOT committed; output/dict/vol.bin + phaser chunk
 ```
 
-## Commands (38 ids; all via `dispatch`)
+## Commands (40 ids; all via `dispatch`)
 
 | id | Effect |
 |---|---|
@@ -84,6 +85,7 @@ output/                   build output, NOT committed; output/dict/vol.bin + pha
 | `quiz.hintReady` / `quiz.hint` | Mark 10s hint button available while actionable and apply one-shot `round.hintEffect` |
 | `quiz.expireStreak` | Clear `round.streak` (and `match3` combo) after 3s of actionable inactivity |
 | `holiday.preview` / `holiday.replay` | Set/clear temporary home holiday whiteboard preview (`params.id`) or replay the animation |
+| `audio.play` / `audio.stop` | Play reader word/sentence pronunciation via swappable `{ play, stop }` player (currently browser `ja-JP` TTS) or stop active playback and clear states |
 
 Screens: `loading`, `home`, `picker`, `reader`, `toc`, `glyph`, `card`, `quiz`, `quiz-play`, `settings`. Storage keys: `study-minna-no-nihongo-vocabulary-basic-settings`, `study-minna-no-nihongo-vocabulary-basic-theme`, `study-minna-no-nihongo-vocabulary-basic-quiz` (localStorage), and `study-minna-no-nihongo-vocabulary-basic-dict` (IndexedDB, store `lists`), with one-time migration from `words-*` keys.
 

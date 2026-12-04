@@ -67,6 +67,13 @@ function replayHoliday() {
     </div>
 
     <div class="home-actions">
+      <div class="home-notice" role="note">
+        <p class="home-notice-title">當前是beta版本：</p>
+        <ol class="home-notice-list">
+          <li>語音包正在處理</li>
+          <li>游戲模式可能會有bug</li>
+        </ol>
+      </div>
       <button class="button primary home-button" type="button" @click="enter('words')">單詞</button>
       <button class="button primary home-button" type="button" @click="enter('card')">練習</button>
       <button class="button primary home-button" type="button" @click="openQuiz">測驗</button>
@@ -117,6 +124,30 @@ function replayHoliday() {
   display: flex;
   flex-direction: column;
   gap: 16px;
+}
+
+.home-notice {
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.home-notice-title {
+  margin: 0 0 4px;
+  font-weight: 600;
+  color: var(--note);
+}
+
+.home-notice-list {
+  margin: 0;
+  padding-left: 1.35em;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--ink-soft);
 }
 
 /* The theme switch rides on the head's subtitle line, a short gap after the

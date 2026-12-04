@@ -33,4 +33,14 @@ describe('home page', () => {
     const buttons = [...source.matchAll(/class="button primary home-button"[^>]*>([^<]+)</g)].map((m) => m[1].trim())
     expect(buttons).toEqual(['單詞', '練習', '測驗'])
   })
+
+  it('shows the beta notice directly above the 單詞 button', () => {
+    const source = readView('./HomeView.vue')
+    const actionsMatch = source.match(/<div class="home-actions">([\s\S]*?)<\/div>\s*<BuildFooter/)
+    expect(actionsMatch).not.toBeNull()
+    const actionsBlock = actionsMatch[1]
+    expect(actionsBlock).toMatch(
+      /<div class="home-notice" role="note">[\s\S]*當前是beta版本：[\s\S]*<li>語音包正在處理<\/li>[\s\S]*<li>游戲模式可能會有bug<\/li>[\s\S]*<\/div>[\s\S]*<button[^>]*>單詞<\/button>/,
+    )
+  })
 })
