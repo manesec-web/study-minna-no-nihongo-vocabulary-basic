@@ -1,17 +1,19 @@
 <script setup>
 import { computed, inject, ref } from 'vue'
-import { Grip } from 'lucide-vue-next'
+import { Grip, X } from 'lucide-vue-next'
 import SiteHead from '../components/SiteHead.vue'
 import ThemeToggle from '../components/ThemeToggle.vue'
 import BuildFooter from '../components/BuildFooter.vue'
 import AboutSheet from '../components/AboutSheet.vue'
 import WordWhiteboard from '../components/WordWhiteboard.vue'
+import { isInIframe } from '../ui/iframe.js'
 import { HOLIDAY_STEP_DELAY_MS, HOLIDAY_STROKE_DURATION_MS } from '../study/holiday-drawings.js'
 import { resolveActiveHoliday } from '../study/holidays.js'
 
 const store = inject('store')
 const session = store.session
 const sheetOpen = ref(false)
+const inIframe = isInIframe()
 
 const activeHoliday = computed(() => resolveActiveHoliday(session.holidayPreview))
 
@@ -36,7 +38,8 @@ function replayHoliday() {
       aria-label="返回應用首頁"
       title="返回應用首頁"
     >
-      <Grip :size="22" aria-hidden="true" />
+      <X v-if="inIframe" :size="22" aria-hidden="true" />
+      <Grip v-else :size="22" aria-hidden="true" />
     </a>
 
     <div class="home-head">
