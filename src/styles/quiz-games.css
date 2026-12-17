@@ -2206,3 +2206,413 @@
   border-color: var(--error);
   animation: quiz-shake 240ms ease;
 }
+
+/* --- 6 new arcade & mobile-ad mini-games --- */
+
+.arcade-controls {
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  gap: 8px;
+}
+
+.arcade-controls--two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.arcade-btn {
+  min-height: 48px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 14px;
+}
+
+.arcade-btn--fire {
+  letter-spacing: 0.08em;
+}
+
+/* 太空射擊 */
+.shooter-stage {
+  position: relative;
+  height: 270px;
+  border: 1px solid var(--game-stage-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--game-stage-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.shooter-lanes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+}
+
+.shooter-lane-hit {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.shooter-lane-hit--active {
+  background: var(--accent-tint);
+  opacity: 0.35;
+}
+
+.shooter-enemy {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  padding: 4px 8px;
+  max-width: 90px;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.85rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--shadow-pop);
+  transition: top 750ms linear, left 180ms ease;
+}
+
+.shooter-enemy--danger {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+.shooter-enemy--hint {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  box-shadow: var(--game-shadow-glow);
+}
+
+/* 極速跑酷 */
+.runner-stage {
+  position: relative;
+  height: 270px;
+  border: 1px solid var(--game-stage-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--game-stage-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.runner-lanes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  height: 100%;
+}
+
+.runner-lane-hit {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.runner-lane-hit--active {
+  background: var(--accent-tint);
+  opacity: 0.25;
+}
+
+.runner-gate {
+  position: absolute;
+  z-index: 2;
+  min-width: 84px;
+  max-width: 120px;
+  padding: 7px 10px;
+  border: 2px solid var(--game-stage-border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--game-shadow-arcade);
+  transition: top 650ms linear, left 650ms linear, transform 650ms linear;
+}
+
+.runner-gate--selected {
+  border-color: var(--accent);
+  box-shadow: var(--game-shadow-glow);
+}
+
+.runner-gate--obstacle {
+  border-color: var(--error);
+  background: var(--game-danger-tint);
+}
+
+.runner-gate--hint {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  box-shadow: var(--game-shadow-glow);
+}
+
+/* 接蘋果 */
+.catcher-progress {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.catcher-hint-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--game-gold-tint);
+  border: 1px solid var(--game-gold);
+  color: var(--game-gold);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.catcher-stage {
+  position: relative;
+  height: 270px;
+  border: 1px solid var(--game-stage-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--game-stage-bg);
+  box-shadow: var(--shadow-card);
+}
+
+.catcher-lanes {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+}
+
+.catcher-lane-hit {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.catcher-lane-hit--active {
+  background: var(--accent-tint);
+  opacity: 0.2;
+}
+
+.catcher-apple {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  min-width: 34px;
+  height: 34px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--error);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  pointer-events: none;
+  box-shadow: var(--shadow-pop);
+  transition: top 520ms linear, left 160ms ease;
+}
+
+.catcher-apple--hint {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  box-shadow: var(--game-shadow-glow);
+}
+
+/* 黃金礦工 */
+.miner-stage {
+  position: relative;
+  height: 270px;
+  border: 1px solid var(--game-stage-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--game-burrow);
+  box-shadow: var(--shadow-card);
+}
+
+.miner-vein {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+}
+
+.miner-nugget {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 72px;
+  max-width: 112px;
+  min-height: 46px;
+  padding: 5px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 2px solid var(--game-gold);
+  border-radius: 20px 16px 22px 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  box-shadow: var(--game-shadow-arcade);
+  transition: transform 140ms ease, border-color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.miner-nugget--gem {
+  border-color: var(--highlight);
+  border-radius: 14px 20px 14px 20px;
+}
+
+.miner-nugget--aimed {
+  border-color: var(--accent);
+  background: var(--accent-tint);
+  transform: translate(-50%, -50%) scale(1.06);
+  box-shadow: var(--game-shadow-glow);
+}
+
+.miner-nugget--hint {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  box-shadow: var(--game-shadow-glow);
+}
+
+.miner-nugget--mined {
+  border-color: var(--game-success);
+  background: var(--game-success-tint);
+  transform: translate(-50%, -50%) translateY(-28px) scale(1.06);
+}
+
+.miner-nugget--wrong {
+  border-color: var(--error);
+  background: var(--game-danger-tint);
+  color: var(--error);
+  opacity: 0.68;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.miner-ore {
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.miner-nugget-text {
+  min-width: 0;
+}
+
+.miner-mark {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--game-success);
+  flex-shrink: 0;
+}
+
+.miner-mark--wrong {
+  color: var(--error);
+}
+
+/* 夾娃娃機 */
+.claw-stage {
+  position: relative;
+  height: 250px;
+  border: 1px solid var(--game-stage-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--game-stage-deep);
+  box-shadow: var(--shadow-card);
+}
+
+.claw-capsules {
+  position: absolute;
+  inset: auto 0 12px 0;
+  z-index: 2;
+  height: 76px;
+}
+
+.claw-capsule {
+  position: absolute;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 17.5%;
+  min-height: 62px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--game-plate-rim);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  box-shadow: var(--game-shadow-arcade);
+  transition: transform 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.claw-capsule--aimed {
+  border-color: var(--accent);
+  transform: translateX(-50%) translateY(-4px);
+  box-shadow: var(--game-shadow-glow);
+}
+
+.claw-capsule--hint {
+  border-color: var(--game-gold);
+  background: var(--game-gold-tint);
+  box-shadow: var(--game-shadow-glow);
+}
+
+.claw-capsule--grabbed {
+  border-color: var(--game-success);
+  background: var(--game-success-tint);
+  transform: translateX(-50%) translateY(-28px);
+}
+
+.claw-capsule--wrong {
+  border-color: var(--error);
+  background: var(--game-danger-tint);
+  color: var(--error);
+  opacity: 0.68;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shooter-enemy,
+  .runner-gate,
+  .catcher-apple,
+  .miner-nugget,
+  .claw-capsule {
+    transition: none !important;
+  }
+}

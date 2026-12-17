@@ -181,7 +181,14 @@ watch(
     const mode = round.value?.mode
     const current = round.value?.state?.phase
     if (current === 'correct') {
-      const delay = mode === 'spell' ? 800 : mode === 'swipe' || mode === 'choice' || mode === 'boss' || mode === 'nokanji' || mode === 'kanatrap' ? 500 : 1000
+      const delay =
+        mode === 'spell'
+          ? 800
+          : mode === 'claw' || mode === 'miner'
+            ? 700
+            : mode === 'swipe' || mode === 'choice' || mode === 'boss' || mode === 'nokanji' || mode === 'kanatrap'
+                ? 500
+                : 1000
       advanceTimer = setTimeout(() => store.send('quiz.next'), delay)
     } else if (current === 'wrong') {
       const delay = mode === 'swipe' ? 3000 : 1000

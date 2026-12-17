@@ -20,8 +20,8 @@ describe('quiz setup', () => {
     expect(setup.modes).toEqual([])
   })
 
-  it('drops retired kana/tower modes but keeps still-valid selections', () => {
-    const setup = normalizeQuizSetup({ modes: ['choice', 'kana', 'tower', 'pairs'] })
+  it('drops retired kana/tower/herotower/pinpull modes but keeps still-valid selections', () => {
+    const setup = normalizeQuizSetup({ modes: ['choice', 'kana', 'tower', 'herotower', 'pinpull', 'pairs'] })
     expect(setup.modes).toEqual(['choice', 'pairs'])
   })
 

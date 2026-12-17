@@ -24,6 +24,11 @@ import GameSpottypo from './game-spottypo.vue'
 import GameWordsearch from './game-wordsearch.vue'
 import GameSnake from './game-snake.vue'
 import GameHangman from './game-hangman.vue'
+import GameShooter from './game-shooter.vue'
+import GameRunner from './game-runner.vue'
+import GameCatcher from './game-catcher.vue'
+import GameMiner from './game-miner.vue'
+import GameClaw from './game-claw.vue'
 
 export const GAME_COMPONENTS = {
   choice: GameChoice,
@@ -50,4 +55,9 @@ export const GAME_COMPONENTS = {
   wordsearch: GameWordsearch,
   snake: GameSnake,
   hangman: GameHangman,
+  shooter: GameShooter,
+  runner: GameRunner,
+  catcher: GameCatcher,
+  miner: GameMiner,
+  claw: GameClaw,
 }

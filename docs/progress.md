@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-04 (home beta notice above `單詞` button in `HomeView.vue`).
+Last updated: 2026-12-05 (removed `拉針解謎` `pinpull`; 29 concrete modes and 12 Phaser stages).
 
 **Status: complete.** T1–T9 and all post-T9 follow-ups are delivered. Behavior: [`docs/spec.md`](spec.md); plan/checklist: [`AGENTS.md`](../AGENTS.md); dated history: [`docs/changelog.md`](changelog.md); task evidence: [`docs/roadmap.md`](roadmap.md). Planned live URL: `https://manesec-web.github.io/study-minna-no-nihongo-vocabulary-basic/`.
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-04 (home beta notice above `單詞` button in `HomeView.vu
 
 | Command | Result |
 |---|---|
-| `npm test` | **57 files / 450 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
+| `npm test` | **58 files / 458 tests pass**; `pretest` runs `write-sha256.mjs --check` (`manifest ok: 50 lessons`) |
 | `npm run build` | Succeeds offline (`output/index.html`, `output/dict/vol.bin` 50 entries, separate `phaser` chunk) |
 | `node scripts/write-sha256.mjs --check` | 50-lesson SHA-256 manifest and all 1,747 `drawing` payloads consistent |
 | Browser / Playwright check | Not run in this session |
@@ -20,7 +20,11 @@ Last updated: 2026-12-04 (home beta notice above `單詞` button in `HomeView.vu
 - Browser harness needs Chromium (`CHROMIUM_PATH` when not in the default cache), starts `vite preview` on `PORT` (default `5199`), and accepts `--screenshots` with `SHOT_DIR`.
 - Storage keys: IndexedDB `study-minna-no-nihongo-vocabulary-basic-dict` (`lists`); `localStorage` `study-minna-no-nihongo-vocabulary-basic-settings`, `study-minna-no-nihongo-vocabulary-basic-theme`, `study-minna-no-nihongo-vocabulary-basic-quiz`. Legacy `words-dict` / `words-settings` / `words-theme` keys migrate on first open/read (`LEGACY_*` constants).
 
-## Latest delivered highlights (2026-11-28 – 2026-12-04)
+## Latest delivered highlights (2026-11-28 – 2026-12-05)
+
+- **Removed `拉針解謎` (`pinpull`) (2026-12-05):** deleted `game-pinpull.js`, `PinPullScene.js`, and `game-pinpull.vue`, removed `.pinpull-*` styles and `pinpull` entries from `modes.js`, `games/index.js`, `views/games/index.js`, `hint.js`, `progress.js`, `QuizPlayView.vue`, and updated tests and `docs/spec.md` (now 29 concrete modes and 12 Phaser 3 stages).
+- **Replaced `英雄爬塔` (`herotower`) with `黃金礦工` (`miner`) (2026-12-05):** retired `game-tower.js`, `TowerScene.js`, and `game-tower.vue`, replacing it with `黃金礦工` (`src/study/quiz/games/game-miner.js`, `src/study/quiz/phaser/scenes/MinerScene.js`, `src/views/games/game-miner.vue`), featuring a swinging `-54°..+54°` winch pendulum, 5 staggered underground gold/gem nuggets, empty-cast tolerance, instant wrong-nugget retry, streak `$` gold bonus, `ArrowDown`/`s` cast support in `horizontal-input.js`, token-only `.miner-*` styles in `quiz-games.css`, and updated hint/progress/setup/SSR tests.
+- **5 arcade quiz mini-games (2026-12-05):** expanded `CONCRETE_MODES` (`shooter` `太空射擊`, `runner` `極速跑酷`, `catcher` `接蘋果`, `miner` `黃金礦工`, `claw` `夾娃娃機`), each backed by pure engine modules (`src/study/quiz/games/game-{shooter,runner,catcher,miner,claw}.js`), shared horizontal keyboard/swipe input (`src/study/quiz/horizontal-input.js`), bespoke Phaser 3 stage scenes (`ShooterScene`, `RunnerScene`, `CatcherScene`, `MinerScene`, `ClawScene` — 12 stages total), thin Vue boards (`src/views/games/game-*.vue`), zero-literal token styling in `quiz-games.css`, hints (`hint.js`), progress (`progress.js`), and unit/SSR tests (`new-games-6.test.js`, `scenes.test.js`, `quiz-view.test.js`).
 
 - **Home beta notice (2026-12-04):** added `.home-notice` (`role="note"`) inside `.home-actions` directly above the `單詞` button in `HomeView.vue` displaying `當前是beta版本：`, `1. 語音包正在處理`, `2. 游戲模式可能會有bug` using `--line`, `--surface`, `--note`, and `--ink-soft` tokens (`docs/spec.md`, `src/views/home-view.test.js`).
 

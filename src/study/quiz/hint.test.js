@@ -38,7 +38,7 @@ describe('quiz hints', () => {
   })
 
   it('every remaining concrete mode has a hint rule and a safe hint effect', () => {
-    expect(CONCRETE_MODES.length).toBe(24)
+    expect(CONCRETE_MODES.length).toBe(29)
     for (const mode of CONCRETE_MODES) {
       const round = createRound(mode, refs(12), lib(), refs(12), zeroRandom, 0)
       const rule = hintRule(round)

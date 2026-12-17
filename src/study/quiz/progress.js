@@ -28,6 +28,8 @@ export function roundProgress(round) {
     case 'spell':
     case 'fillblank':
     case 'nokanji':
+    case 'miner':
+    case 'claw':
       ratio = (state.index ?? 0) / Math.max(1, round.faces?.length ?? 1)
       break
     case 'pairs': {
@@ -74,7 +76,9 @@ export function roundProgress(round) {
     case 'crossword':
       ratio = ((state.boardIndex ?? 0) + crosswordBoardRatio(state.layout)) / Math.max(1, state.boardTotal ?? 1)
       break
-    case 'falling': {
+    case 'falling':
+    case 'shooter':
+    case 'runner': {
       const total = Math.max(1, state.total ?? 1)
       const completed = round.done ? total : Math.max(0, state.resolved ?? 0)
       ratio = completed / total
@@ -90,6 +94,7 @@ export function roundProgress(round) {
     }
     case 'sushi':
     case 'snake':
+    case 'catcher':
       ratio = (state.position ?? 0) / Math.max(1, state.queue?.length ?? 1)
       break
     case 'wordsearch': {

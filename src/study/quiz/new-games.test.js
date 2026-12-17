@@ -66,9 +66,9 @@ function seqRandom(values) {
 }
 
 describe('new quiz modes', () => {
-  it('all 24 concrete modes are registered and evaluable', () => {
+  it('all 29 concrete modes are registered and evaluable', () => {
     const eligibility = evaluateEligibility(lib(), [1])
-    expect(Object.keys(eligibility).length).toBe(24)
+    expect(Object.keys(eligibility).length).toBe(29)
     for (const mode of Object.keys(eligibility)) {
       expect(eligibility[mode]).toHaveProperty('ok')
       expect(eligibility[mode]).toHaveProperty('reason')

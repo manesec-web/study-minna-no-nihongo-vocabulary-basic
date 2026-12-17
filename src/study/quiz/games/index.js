@@ -16,6 +16,11 @@ import * as spottypo from './game-spottypo.js'
 import * as wordsearch from './game-wordsearch.js'
 import * as snake from './game-snake.js'
 import * as hangman from './game-hangman.js'
+import * as shooter from './game-shooter.js'
+import * as runner from './game-runner.js'
+import * as catcher from './game-catcher.js'
+import * as miner from './game-miner.js'
+import * as claw from './game-claw.js'
 
 export const NEW_GAMES = {
   swipe,
@@ -33,4 +38,9 @@ export const NEW_GAMES = {
   wordsearch,
   snake,
   hangman,
+  shooter,
+  runner,
+  catcher,
+  miner,
+  claw,
 }

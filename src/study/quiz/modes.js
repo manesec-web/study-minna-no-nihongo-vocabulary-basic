@@ -26,9 +26,14 @@ export const CONCRETE_MODES = [
   'wordsearch',
   'snake',
   'hangman',
+  'shooter',
+  'runner',
+  'catcher',
+  'miner',
+  'claw',
 ]
 
-// Setup lists the 24 concrete modes. Selecting none automatically uses 隨機模式
+// Setup lists the 29 concrete modes. Selecting none automatically uses 隨機模式
 // (the 3×3 draw over every concrete mode); `MODE_LABELS.random` stays here for
 // the draw header in `QuizPlayView`.
 export const SETUP_MODES = [...CONCRETE_MODES]
@@ -59,6 +64,11 @@ export const MODE_LABELS = {
   wordsearch: '尋字迷宮',
   snake: '單字貪食蛇',
   hangman: '五十音劊子手',
+  shooter: '太空射擊',
+  runner: '極速跑酷',
+  catcher: '接蘋果',
+  miner: '黃金礦工',
+  claw: '夾娃娃機',
 }
 
 export const COUNT_OPTIONS = ['all', 100, 50, 30, 10]

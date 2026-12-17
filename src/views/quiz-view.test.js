@@ -93,7 +93,7 @@ describe('the quiz is tap-driven, not a keyboard', () => {
 
   it('removes 隨機模式 from quiz setup chips and exposes 1分鐘 and 30秒 timers', () => {
     expect(SETUP_MODES).not.toContain('random')
-    expect(SETUP_MODES.length).toBe(24)
+    expect(SETUP_MODES.length).toBe(29)
     const text = source('./QuizView.vue')
     expect(text).not.toMatch(/quiz\.toggleRandom/)
     expect(text).toMatch(/\.chip--empty:disabled,\s*\.chip--mode:disabled/)
@@ -105,9 +105,9 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     expect(text).not.toMatch(/卡片塔/)
   })
 
-  it('removes the retired 音拍猜謎 (mora) mode end to end: 24 concrete modes', () => {
+  it('removes the retired 音拍猜謎 (mora) mode end to end: 29 concrete modes', () => {
     expect(CONCRETE_MODES).not.toContain('mora')
-    expect(CONCRETE_MODES.length).toBe(24)
+    expect(CONCRETE_MODES.length).toBe(29)
     expect(SETUP_MODES).not.toContain('mora')
     expect(MODE_LABELS.mora).toBeUndefined()
     expect(Object.values(MODE_LABELS)).not.toContain('音拍猜謎')
@@ -119,6 +119,25 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     }
     expect(source('../study/quiz/hint.js')).not.toMatch(/mora/)
     expect(source('./QuizView.vue')).not.toMatch(/音拍猜謎/)
+    // Retired 英雄爬塔 (herotower) is replaced by 黃金礦工 (miner), and 拉針解謎 (pinpull) is removed.
+    expect(CONCRETE_MODES).not.toContain('herotower')
+    expect(CONCRETE_MODES).not.toContain('pinpull')
+    expect(CONCRETE_MODES).toContain('miner')
+    expect(MODE_LABELS.herotower).toBeUndefined()
+    expect(MODE_LABELS.pinpull).toBeUndefined()
+    expect(MODE_LABELS.miner).toBe('黃金礦工')
+    expect(Object.values(MODE_LABELS)).not.toContain('英雄爬塔')
+    expect(Object.values(MODE_LABELS)).not.toContain('拉針解謎')
+    for (const file of [
+      '../study/quiz/games/game-tower.js',
+      './games/game-tower.vue',
+      '../study/quiz/phaser/scenes/TowerScene.js',
+      '../study/quiz/games/game-pinpull.js',
+      './games/game-pinpull.vue',
+      '../study/quiz/phaser/scenes/PinPullScene.js',
+    ]) {
+      expect(fs.existsSync(new URL(file, import.meta.url)), file).toBe(false)
+    }
     // The remaining modes still build a round and have a hint rule.
     for (const mode of CONCRETE_MODES) {
       const round = createRound(mode, REFS, LIB, REFS, () => 0.3, 0)
@@ -256,7 +275,7 @@ describe('the quiz is tap-driven, not a keyboard', () => {
     for (const mode of CONCRETE_MODES) {
       expect(GAME_COMPONENTS[mode], `missing component for ${mode}`).toBeTruthy()
     }
-    expect(CONCRETE_MODES.length).toBe(24)
+    expect(CONCRETE_MODES.length).toBe(29)
   })
 
   it('the quiz interaction commands are registered', () => {

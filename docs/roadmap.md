@@ -1,6 +1,6 @@
 # Roadmap
 
-Updated 2026-12-04 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](spec.md); plan: [`AGENTS.md`](../AGENTS.md); history: [`changelog.md`](changelog.md); current verification: [`progress.md`](progress.md). The product name is `大家の單詞`, and the word list is `vol/`.
+Updated 2026-12-05 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](spec.md); plan: [`AGENTS.md`](../AGENTS.md); history: [`changelog.md`](changelog.md); current verification: [`progress.md`](progress.md). The product name is `大家の單詞`, and the word list is `vol/`.
 
 ## Ground rules
 
@@ -12,7 +12,7 @@ Updated 2026-12-04 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 - Leave `vol/lesson_*.json` and `vol/schema.json` unchanged outside an explicit user request (one-time authorized `drawing` field added 2026-11-30).
 - No MCP, no backend, no model/LLM call inside the site.
 - Colours come from [`theme.md`](theme.md).
-- Do not add a text `<input>` or kana typing keyboard to the quiz (tap-driven `KanaPad` and 24 mini-games only).
+- Do not add a text `<input>` or kana typing keyboard to the quiz (tap-driven `KanaPad` and 29 mini-games only).
 
 ## Task board (T1–T9: all done)
 
@@ -34,7 +34,7 @@ Updated 2026-12-04 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 - B1 Recordings for `word` and `sentences[].japanese`: **TTS delivered** (2026-12-04; tappable `.audio-tap` buttons in `ReaderView.vue` + `audio.play`/`audio.stop` + swappable `src/dict/audio-player.js` using browser Web Speech API `ja-JP`; awaiting recorded Opus audio archive swap).
 - B2 Logo under `docs/img/`, icon links in `index.html`, and `public/logo/` output: **done** (2026-11-26 / 2026-11-29).
 - B3 Google Analytics (`GTM_ID` and `GA4_ID` in `src/config/analytics.js` with localhost skip): **done** (2026-11-29).
-- B4 Quiz (24 tap-driven mini-games + `隨機模式`, Phaser 3 stages & FX, 10s hint button, 10–20 word batching, 50-on `KanaPad`, HUD & mistake settlement): **done** (2026-11-25 – 2026-11-29).
+- B4 Quiz (29 tap-driven mini-games + `隨機模式`, 12 Phaser 3 stages & FX, 10s hint button, 10–20 word batching, 50-on `KanaPad`, HUD & mistake settlement): **done** (2026-11-25 – 2026-12-05).
 - B5 Draw `image` if a later revision stores a real path instead of `null`: pending.
 
 ## Follow-up acceptance (all done)
@@ -56,6 +56,9 @@ Updated 2026-12-04 (T1–T9 and all follow-ups complete). Behavior: [`spec.md`](
 | 2026-12-01 | Quiz batch polish: removed `隨機模式` setup button, `match3` no life loss, `answerKana` symbol stripping, `hangman` 5×5 pad, ended clock hidden, `crossword` untimed + `提交`/`成功`/`失敗` + green hint, `snake` per-kana clock reset, `1分鐘`/`30秒` timers | 53 files / 422 tests + build |
 | 2026-12-04 | Reader TTS pronunciation: tappable `.audio-tap` word & Japanese sentence buttons in `ReaderView.vue` (matching `game-japanese-katsuyou-basic`), browser `ja-JP` Web Speech API player behind swappable `{ play, stop }` contract (`audio.play` / `audio.stop`), `該音頻暫時無法播放` toast | 57 files / 449 tests + build |
 | 2026-12-04 | Home beta notice (`當前是beta版本：`, `1. 語音包正在處理`, `2. 游戲模式可能會有bug`) directly above `單詞` button in `HomeView.vue` | 57 files / 450 tests + build |
+| 2026-12-05 | 6 new arcade & mobile-ad quiz mini-games (`shooter` `太空射擊`, `runner` `極速跑酷`, `catcher` `接蘋果`, `pinpull` `拉針解謎`, `herotower` `英雄爬塔`, `claw` `夾娃娃機`), expanding to 30 concrete modes and 13 Phaser 3 stages | 58 files / 459 tests + build |
+| 2026-12-05 | Replaced `英雄爬塔` (`herotower`) with `黃金礦工` (`miner`, `MinerScene`, `game-miner.{js,vue}`) | 58 files / 459 tests + build |
+| 2026-12-05 | Removed `拉針解謎` (`pinpull`, `PinPullScene`, `game-pinpull.{js,vue}`), leaving 29 concrete modes and 12 Phaser 3 stages | 58 files / 458 tests + build |
 
 ## How to resume a future session
 

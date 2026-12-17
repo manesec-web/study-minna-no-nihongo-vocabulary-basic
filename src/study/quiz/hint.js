@@ -64,7 +64,14 @@ function keyFor(mode, state) {
     case 'wordle':
     case 'hangman':
     case 'spottypo':
+    case 'miner':
+    case 'claw':
       return `${mode}:${state?.index ?? 0}`
+    case 'shooter':
+    case 'runner':
+      return `${mode}:${state?.resolved ?? 0}`
+    case 'catcher':
+      return `catcher:${state?.position ?? 0}:${state?.charIndex ?? 0}`
     case 'columns':
     case 'pairs':
       return `${mode}:board`
@@ -107,6 +114,11 @@ function activeFor(mode, state, done) {
     case 'wordsearch':
     case 'snake':
     case 'hangman':
+    case 'shooter':
+    case 'runner':
+    case 'catcher':
+    case 'miner':
+    case 'claw':
       return phase === 'play'
     case 'whack':
       return phase === 'play' && state?.cycle === 'up' && (state?.visibleIndex ?? -1) >= 0
@@ -360,6 +372,30 @@ export function applyHint(round) {
     case 'snake':
       if (state?.foodAt != null) effect = { kind: 'index', index: state.foodAt }
       break
+    case 'shooter': {
+      const target = (state?.enemies ?? []).find((e) => e.correct)
+      if (target) effect = { kind: 'index', index: target.lane }
+      break
+    }
+    case 'runner':
+      if (state?.correctLane != null && state.correctLane >= 0) {
+        effect = { kind: 'index', index: state.correctLane }
+      }
+      break
+    case 'catcher': {
+      const word = state?.queue?.[state?.position]
+      const chars = Array.from(word?.inputKana ?? word?.kana ?? '')
+      const char = chars[state?.charIndex ?? 0] ?? ''
+      const apple = (state?.apples ?? []).find((a) => a.char === char)
+      if (char) effect = { kind: 'kana', char, lane: apple?.lane ?? null }
+      break
+    }
+    case 'miner':
+    case 'claw': {
+      const idx = state?.question?.correctIndex
+      if (idx != null && idx >= 0) effect = { kind: 'index', index: idx }
+      break
+    }
     default:
       effect = null
   }

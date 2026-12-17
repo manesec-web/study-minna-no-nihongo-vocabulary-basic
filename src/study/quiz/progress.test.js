@@ -45,7 +45,7 @@ describe('quiz progress and mistakes', () => {
     expect(roundsRemaining({ batches: [[], [], []], roundIndex: 3 })).toBe(0)
   })
 
-  it('computes integer 0..99 progress mid-round and 100 on clear for all 24 modes', () => {
+  it('computes integer 0..99 progress mid-round and 100 on clear for all 29 modes', () => {
     for (const mode of CONCRETE_MODES) {
       const round = createRound(mode, refs(13), LIB, refs(13), () => 0.3, 0)
       const pct = roundProgress(round)

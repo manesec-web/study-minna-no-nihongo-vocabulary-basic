@@ -14,6 +14,11 @@ import { createSnakeScene } from './scenes/SnakeScene.js'
 import { createSushiScene } from './scenes/SushiScene.js'
 import { createHangmanScene } from './scenes/HangmanScene.js'
 import { createMahjongScene } from './scenes/MahjongScene.js'
+import { createShooterScene, shooterLaneX, shooterWaveY } from './scenes/ShooterScene.js'
+import { createRunnerScene, runnerGateY, runnerLaneX } from './scenes/RunnerScene.js'
+import { catcherAppleY, catcherLaneX, createCatcherScene } from './scenes/CatcherScene.js'
+import { createMinerScene, minerSlotAt } from './scenes/MinerScene.js'
+import { clawSlotX, createClawScene } from './scenes/ClawScene.js'
 
 const WORDS = [
   { japanese: 'たべます', kanji: '食べます', chinese: '吃' },
@@ -49,6 +54,11 @@ describe('Phaser loader and scenes', () => {
       createSushiScene,
       createHangmanScene,
       createMahjongScene,
+      createShooterScene,
+      createRunnerScene,
+      createCatcherScene,
+      createMinerScene,
+      createClawScene,
     ]) {
       expect(typeof factory).toBe('function')
     }
@@ -59,6 +69,15 @@ describe('Phaser loader and scenes', () => {
       const x = laneX(lane)
       expect(x).toBeGreaterThan(0)
       expect(x).toBeLessThan(1)
+    }
+    for (let count = 1; count <= 5; count += 1) {
+      for (let i = 0; i < count; i += 1) {
+        const slot = minerSlotAt(i, count)
+        expect(slot.x).toBeGreaterThan(0)
+        expect(slot.x).toBeLessThan(1)
+        expect(slot.y).toBeGreaterThan(0)
+        expect(slot.y).toBeLessThan(1)
+      }
     }
     for (const y of [-10, 0, 50, 100, 120]) {
       const ny = laneY(y)
@@ -80,7 +99,39 @@ describe('Phaser loader and scenes', () => {
     expect(calls).toEqual([['celebrate']])
   })
 
-  it('SSR-renders every one of the 24 game components without touching browser globals', async () => {
+  it('keeps new arcade coordinate helpers inside [0, 1]', () => {
+    for (let lane = -1; lane <= 6; lane += 1) {
+      expect(shooterLaneX(lane)).toBeGreaterThan(0)
+      expect(shooterLaneX(lane)).toBeLessThan(1)
+      expect(catcherLaneX(lane)).toBeGreaterThan(0)
+      expect(catcherLaneX(lane)).toBeLessThan(1)
+      expect(clawSlotX(lane)).toBeGreaterThan(0)
+      expect(clawSlotX(lane)).toBeLessThan(1)
+    }
+    for (let lane = -1; lane <= 4; lane += 1) {
+      expect(runnerLaneX(lane, 50)).toBeGreaterThan(0)
+      expect(runnerLaneX(lane, 50)).toBeLessThan(1)
+    }
+    for (let count = 1; count <= 5; count += 1) {
+      for (let i = 0; i < count; i += 1) {
+        const slot = minerSlotAt(i, count)
+        expect(slot.x).toBeGreaterThan(0)
+        expect(slot.x).toBeLessThan(1)
+        expect(slot.y).toBeGreaterThan(0)
+        expect(slot.y).toBeLessThan(1)
+      }
+    }
+    for (const y of [-10, 0, 50, 100, 120]) {
+      expect(shooterWaveY(y)).toBeGreaterThan(0)
+      expect(shooterWaveY(y)).toBeLessThan(1)
+      expect(runnerGateY(y)).toBeGreaterThan(0)
+      expect(runnerGateY(y)).toBeLessThan(1)
+      expect(catcherAppleY(y)).toBeGreaterThan(0)
+      expect(catcherAppleY(y)).toBeLessThan(1)
+    }
+  })
+
+  it('SSR-renders every one of the 29 game components without touching browser globals', async () => {
     for (const mode of CONCRETE_MODES) {
       const round = createRound(mode, REFS, LIB, REFS, () => 0.3, 0)
       const app = createSSRApp(GAME_COMPONENTS[mode], { round })
